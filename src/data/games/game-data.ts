@@ -4,7 +4,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-1",
-    title: "Standard 1",
+   title: "ધોરણ 1",
     slug: "standard-1",
     subjects: [
       {
@@ -38,6 +38,21 @@ export const gameData = [
             thumbnail: "",
             isActive: true,
           },
+          {
+  title: "Odd and Even Numbers (1–20)",
+  slug: "odd-even-numbers",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+{
+  title: "આગળ અને પાછળની સંખ્યા (૧–૨૦)",
+  slug: "next-previous-numbers",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
         ],
       },
       {
@@ -61,7 +76,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-2",
-    title: "Standard 2",
+    title: "ધોરણ 2",
     slug: "standard-2",
     subjects: [
       {
@@ -102,6 +117,13 @@ export const gameData = [
             thumbnail: "",
             isActive: true,
           },
+          {
+  title: "Odd and Even Numbers (1–30)",
+  slug: "odd-even-numbers",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
         ],
       },
       {
@@ -125,7 +147,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-3",
-    title: "Standard 3",
+   title: "ધોરણ 3",
     slug: "standard-3",
     subjects: [
       {
@@ -166,6 +188,14 @@ export const gameData = [
   thumbnail: "",
   isActive: true,
 },
+
+{
+  title: "૧૦૧ થી ૨૦૦ સંખ્યા જોડો",
+  slug: "number-match-101-200",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
   ],
 },
       {
@@ -191,7 +221,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-4",
-    title: "Standard 4",
+   title: "ધોરણ 4",
     slug: "standard-4",
     subjects: [
       {
@@ -227,7 +257,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-5",
-    title: "Standard 5",
+   title: "ધોરણ 5",
     slug: "standard-5",
     subjects: [
       {
@@ -263,7 +293,7 @@ export const gameData = [
 // =========================
 {
   standard: "standard-6",
-  title: "Standard 6",
+  title: "ધોરણ 6",
   slug: "standard-6",
   subjects: [
     {
@@ -339,7 +369,7 @@ export const gameData = [
 // =========================
 {
   standard: "standard-7",
-  title: "Standard 7",
+ title: "ધોરણ 7",
   slug: "standard-7",
   subjects: [
     {
@@ -392,7 +422,7 @@ export const gameData = [
   // =========================
   {
     standard: "standard-8",
-    title: "Standard 8",
+    title: "ધોરણ 8",
     slug: "standard-8",
     subjects: [
       {

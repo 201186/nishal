@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>સરળ સમીકરણ | ધોરણ 7 ગણિત | નિશાળ</title>
+  <meta name="description" content="ધોરણ 7 ગણિતમાં સરળ સમીકરણ સમજવા માટે સરળ ઉદાહરણો, પગલાં અને ઇન્ટરેક્ટિવ પ્રેક્ટિસ.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Gujarati", "Nirmala UI", Arial, sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+      line-height: 1.8;
+    }
+    .container {
+      width: min(100% - 28px, 980px);
+      margin: auto;
+    }
+    header {
+      background: linear-gradient(135deg, #5b3fd3, #377fe8);
+      color: white;
+      padding: 42px 0 48px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border: 1px solid rgba(255,255,255,.45);
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    h1 {
+      margin: 14px 0 8px;
+      font-size: clamp(30px, 6vw, 48px);
+      line-height: 1.25;
+    }
+    .lead {
+      max-width: 760px;
+      margin: 0;
+      font-size: 17px;
+      color: rgba(255,255,255,.95);
+    }
+    main { padding: 28px 0 60px; }
+    .card {
+      background: white;
+      border: 1px solid #e3e7ef;
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 5px 18px rgba(30,40,70,.05);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 25px;
+      color: #1b2450;
+    }
+    h3 {
+      color: #4631b8;
+      margin-bottom: 8px;
+    }
+    .formula {
+      margin: 18px 0;
+      padding: 18px;
+      border-radius: 14px;
+      background: #f0edff;
+      color: #4a32bd;
+      text-align: center;
+      font-size: 25px;
+      font-weight: 800;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      margin: 14px 0;
+    }
+    .num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #eeeaff;
+      color: #4b35c5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+    }
+    .example {
+      border-left: 4px solid #5b3fd3;
+      background: #faf9ff;
+      padding: 16px 18px;
+      margin: 16px 0;
+      border-radius: 0 12px 12px 0;
+    }
+    .answer {
+      color: #197044;
+      font-weight: 800;
+    }
+    ul { padding-left: 24px; }
+    .practice {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 14px;
+    }
+    .question {
+      border: 1px solid #e1e5ee;
+      border-radius: 14px;
+      padding: 16px;
+      background: #fff;
+    }
+    input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 11px 12px;
+      border: 1px solid #ccd3df;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 18px;
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 18px;
+      background: #563bd0;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { opacity: .92; }
+    #result {
+      margin-top: 14px;
+      font-weight: 700;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #687286;
+      font-size: 14px;
+    }
+    @media (max-width: 650px) {
+      .card { padding: 18px; }
+      .practice { grid-template-columns: 1fr; }
+      .lead { font-size: 15px; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <span class="badge">ધોરણ 7 • ગણિત</span>
+      <h1>સરળ સમીકરણ</h1>
+      <p class="lead">
+        અજ્ઞાત સંખ્યા શોધવા માટે સમીકરણને પગલું દર પગલું કેવી રીતે ઉકેલવું તે
+        સરળ ઉદાહરણો સાથે શીખો.
+      </p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="card">
+      <h2>સરળ સમીકરણ શું છે?</h2>
+      <p>
+        જે ગણિતીય વાક્યમાં અજ્ઞાત સંખ્યા હોય અને બે બાજુ વચ્ચે સમાનતાનો સંબંધ
+        દર્શાવવામાં આવે તેને સમીકરણ કહી શકાય. સામાન્ય રીતે અજ્ઞાત સંખ્યા માટે
+        <strong>x</strong> અથવા કોઈ બીજા અક્ષરનો ઉપયોગ કરવામાં આવે છે.
+      </p>
+
+      <div class="formula">x + 5 = 12</div>
+
+      <p>
+        અહીં <strong>x</strong> અજ્ઞાત સંખ્યા છે. આપણું કામ x ની એવી કિંમત શોધવાનું
+        છે જેના કારણે સમીકરણની બંને બાજુ સમાન થાય.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>સમીકરણ ઉકેલવાની સરળ રીત</h2>
+
+      <div class="step">
+        <div class="num">1</div>
+        <div>
+          <strong>અજ્ઞાત સંખ્યા ઓળખો.</strong><br>
+          ઉદાહરણમાં x અજ્ઞાત સંખ્યા છે.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">2</div>
+        <div>
+          <strong>અજ્ઞાત સંખ્યાને એકલી કરવાનો પ્રયત્ન કરો.</strong><br>
+          x સાથે જે સંખ્યા ઉમેરાઈ કે બાદ થઈ છે તેને યોગ્ય ક્રિયા કરીને દૂર કરો.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <strong>બંને બાજુ સમાન ક્રિયા કરો.</strong><br>
+          સમીકરણની સમાનતા જાળવવા માટે એક બાજુ જે કરો તે જ બીજી બાજુ પણ કરો.
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="num">4</div>
+        <div>
+          <strong>જવાબ ચકાસો.</strong><br>
+          મળેલી કિંમત મૂળ સમીકરણમાં મૂકીને બંને બાજુ સરખી થાય છે કે નહીં તે તપાસો.
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ઉદાહરણ 1: સરવાળાવાળું સમીકરણ</h2>
+
+      <div class="example">
+        <strong>સમીકરણ:</strong>
+        <div class="formula">x + 7 = 15</div>
+
+        <p>બંને બાજુમાંથી 7 બાદ કરીએ:</p>
+
+        <div class="formula">x + 7 − 7 = 15 − 7</div>
+
+        <div class="formula">x = 8</div>
+
+        <p class="answer">અટલે x = 8</p>
+      </div>
+
+      <p>
+        ચકાસણી: x ની જગ્યાએ 8 મૂકીએ તો 8 + 7 = 15 મળે છે. એટલે જવાબ સાચો છે.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>ઉદાહરણ 2: બાદબાકીવાળું સમીકરણ</h2>
+
+      <div class="example">
+        <strong>સમીકરણ:</strong>
+        <div class="formula">x − 4 = 11</div>
+
+        <p>બંને બાજુ 4 ઉમેરીએ:</p>
+
+        <div class="formula">x − 4 + 4 = 11 + 4</div>
+
+        <div class="formula">x = 15</div>
+
+        <p class="answer">અટલે x = 15</p>
+      </div>
+
+      <p>
+        ચકાસણી: 15 − 4 = 11. બંને બાજુ સમાન હોવાથી જવાબ સાચો છે.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>ઉદાહરણ 3: ગુણાકારવાળું સમીકરણ</h2>
+
+      <div class="example">
+        <strong>સમીકરણ:</strong>
+        <div class="formula">3x = 18</div>
+
+        <p>બંને બાજુ 3 વડે ભાગ કરીએ:</p>
+
+        <div class="formula">3x ÷ 3 = 18 ÷ 3</div>
+
+        <div class="formula">x = 6</div>
+
+        <p class="answer">અટલે x = 6</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>ઉદાહરણ 4: ભાગાકારવાળું સમીકરણ</h2>
+
+      <div class="example">
+        <strong>સમીકરણ:</strong>
+        <div class="formula">x ÷ 5 = 4</div>
+
+        <p>બંને બાજુ 5 વડે ગુણાકાર કરીએ:</p>
+
+        <div class="formula">x = 4 × 5</div>
+
+        <div class="formula">x = 20</div>
+
+        <p class="answer">અટલે x = 20</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>યાદ રાખવાની મહત્વની વાતો</h2>
+
+      <ul>
+        <li>સમીકરણની બંને બાજુ સમાનતા જાળવવી જરૂરી છે.</li>
+        <li>અજ્ઞાત સંખ્યાને એકલી કરવાનો પ્રયત્ન કરો.</li>
+        <li>એક બાજુ જે ક્રિયા કરો તે જ ક્રિયા બીજી બાજુ પણ કરો.</li>
+        <li>જવાબ મળ્યા પછી તેને મૂળ સમીકરણમાં મૂકીને ચકાસો.</li>
+        <li>ગણતરી કરતા પહેલાં પ્રશ્નને ધ્યાનથી વાંચો.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>થોડી પ્રેક્ટિસ કરો</h2>
+
+      <div class="practice">
+        <div class="question">
+          <strong>1. x + 6 = 14</strong>
+          <input id="q1" type="number" placeholder="x ની કિંમત">
+        </div>
+
+        <div class="question">
+          <strong>2. x − 5 = 9</strong>
+          <input id="q2" type="number" placeholder="x ની કિંમત">
+        </div>
+
+        <div class="question">
+          <strong>3. 4x = 28</strong>
+          <input id="q3" type="number" placeholder="x ની કિંમત">
+        </div>
+
+        <div class="question">
+          <strong>4. x ÷ 6 = 3</strong>
+          <input id="q4" type="number" placeholder="x ની કિંમત">
+        </div>
+      </div>
+
+      <button onclick="checkAnswers()">જવાબ ચકાસો</button>
+      <div id="result"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    નિશાળ • ધોરણ 7 ગણિત માટે શૈક્ષણિક પ્રવૃત્તિ
+  </footer>
+
+  <script>
+    function checkAnswers() {
+      const answers = [8, 14, 7, 18];
+      let score = 0;
+
+      answers.forEach((answer, index) => {
+        const value = Number(document.getElementById("q" + (index + 1)).value);
+        if (value === answer) score++;
+      });
+
+      document.getElementById("result").textContent =
+        "તમારો સ્કોર: " + score + " / 4";
+    }
+  </script>
+</body>
+</html>

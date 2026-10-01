@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>સંમેય સંખ્યાઓ | ધોરણ 8 ગણિત | Nishal</title>
+<meta name="description" content="ધોરણ 8 માટે સંમેય સંખ્યાઓ, પ્રમાણિત સ્વરૂપ, સંખ્યારેખા, સરખામણી, સરવાળો, બાદબાકી, ગુણાકાર, ભાગાકાર, ગુણધર્મો અને બે સંમેય સંખ્યાઓ વચ્ચેની સંખ્યાઓ ઉદાહરણો સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#20243a;--muted:#687086;--line:#e4e8f0;--bg:#f5f7fb;--p:#6547dc;--b:#2784e8;--g:#15966d;--o:#ef9218;--r:#e55378}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.page{max-width:1140px;margin:auto;padding:20px 14px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:48px 34px;color:#fff;background:linear-gradient(135deg,#4e3fc7,#704fe0 52%,#2784e8);box-shadow:0 20px 50px rgba(78,63,199,.22)}
+.hero:after{content:"ℚ";position:absolute;right:30px;bottom:-115px;font-size:320px;font-weight:900;opacity:.08}
+.badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff50;font-weight:850}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.2;margin:13px 0}.hero p{max-width:820px;font-size:18px}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:800;font-size:14px}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:25px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px #1f26460d}.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#6547dc,#2784e8,#15a374,#f1a020,#e55378)}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:18px}.num{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:15px;background:#f0ecff;color:var(--p);font-size:21px;font-weight:900}.title h2{font-size:clamp(23px,4vw,33px);line-height:1.35}
+.lead{font-size:18px;color:#424a60}.begin,.note,.warning{margin:20px 0;padding:19px;border-radius:18px}.begin{background:linear-gradient(135deg,#fffbe8,#fff);border:2px solid #efd66c}.note{background:#eef8ff;border:2px solid #cce7ff}.warning{background:#fff1f5;border:2px solid #f2c5d4}.begin h3{color:#795900;margin-bottom:7px}.note strong{color:#1467b5}.warning strong{color:#bd315e}
+.formula{margin:20px 0;padding:20px;text-align:center;border-radius:18px;background:#f1edff;border:2px solid #d8d0ff;color:#5137c7;font-size:clamp(21px,4vw,31px);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.card{padding:20px;border-radius:20px;border:2px solid var(--line)}.card:nth-child(5n+1){background:#f3f0ff;border-color:#d8d0ff}.card:nth-child(5n+2){background:#eef8ff;border-color:#cce7ff}.card:nth-child(5n+3){background:#effbf5;border-color:#c6ead8}.card:nth-child(5n+4){background:#fff7e9;border-color:#ffdda0}.card:nth-child(5n){background:#fff1f6;border-color:#f2c5d5}.card h3{font-size:20px;margin-bottom:7px}
+.frac{display:inline-grid;grid-template-rows:auto auto;text-align:center;vertical-align:middle;line-height:1.15;margin:0 4px;font-weight:900}.frac span:first-child{border-bottom:2px solid currentColor;padding:0 5px 3px}.frac span:last-child{padding:3px 5px 0}
+.example{margin:18px 0;padding:20px;border-radius:18px;background:#fafbff;border:2px solid #dedff4;border-left:6px solid var(--p)}.example.green{background:#f5fffa;border-color:#c9ebdd;border-left-color:var(--g)}.example.orange{background:#fffaf1;border-color:#ffe0ad;border-left-color:var(--o)}.label{font-size:14px;font-weight:900;color:var(--p);margin-bottom:8px}.math{font-size:20px;font-weight:900;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.step{padding:18px;border-radius:18px;border:2px solid var(--line)}.step:nth-child(1){background:#f1efff;border-color:#d8d0ff}.step:nth-child(2){background:#eef8ff;border-color:#cce7ff}.step:nth-child(3){background:#fff7e9;border-color:#ffdda1}.step:nth-child(4){background:#effbf4;border-color:#c6ead5}.stepno{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--p);font-weight:900;margin-bottom:12px}.step:nth-child(2) .stepno{background:var(--b)}.step:nth-child(3) .stepno{background:var(--o)}.step:nth-child(4) .stepno{background:var(--g)}
+.numberline{margin:22px 0;padding:20px;border-radius:20px;background:linear-gradient(145deg,#f7f5ff,#eef8ff);border:2px solid #d9d8f4;overflow:auto}.numberline svg{min-width:700px;width:100%;height:auto;display:block}
+.operation-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.op-card{padding:20px;border-radius:20px;border:2px solid var(--line)}.op-card:nth-child(1){background:#f3f0ff;border-color:#d8d0ff}.op-card:nth-child(2){background:#eef8ff;border-color:#cce7ff}.op-card:nth-child(3){background:#effbf5;border-color:#c6ead8}.op-card:nth-child(4){background:#fff7e9;border-color:#ffdda0}.op-card h3{font-size:22px;margin-bottom:10px}
+.table-wrap{overflow:auto;margin-top:20px;border:1px solid var(--line);border-radius:18px}table{width:100%;border-collapse:collapse;min-width:780px}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center}th{background:#f1edff;color:#5137c7}td:first-child,th:first-child{text-align:left;font-weight:850}
+.property-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}.property{padding:20px;border-radius:20px;border:2px solid var(--line)}.property:nth-child(4n+1){background:#f3f0ff;border-color:#d8d0ff}.property:nth-child(4n+2){background:#eef8ff;border-color:#cce7ff}.property:nth-child(4n+3){background:#effbf5;border-color:#c6ead8}.property:nth-child(4n){background:#fff7e9;border-color:#ffdda0}.property h3{font-size:20px;margin-bottom:8px}
+.question{padding:18px;margin:12px 0;border:1px solid var(--line);border-radius:17px;background:#fff}.qrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.qtext{font-size:18px;font-weight:800}.btn{border:0;padding:9px 14px;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:850;cursor:pointer;white-space:nowrap}.ans{display:none;margin-top:13px;padding:14px;border-radius:12px;background:#ecfbf5;color:#086147;font-weight:750}.ans.show{display:block}
+@media(max-width:850px){.cards,.steps{grid-template-columns:repeat(2,1fr)}.operation-grid,.property-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.section{padding:23px 16px}.hero{padding:35px 22px}.cards,.steps{grid-template-columns:1fr}.qrow{align-items:flex-start;flex-direction:column}.math{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero"><span class="badge">ધોરણ 8 • ગણિત</span><h1>સંમેય સંખ્યાઓ</h1><p>સંમેય સંખ્યા શું છે તે એકદમ શરૂઆતથી સમજો. પ્રમાણિત સ્વરૂપ, સંખ્યારેખા, સરખામણી, ચાર ક્રિયાઓ, ગુણધર્મો, વ્યસ્ત અને બે સંમેય સંખ્યાઓ વચ્ચે નવી સંખ્યાઓ શોધવાની રીત ઉદાહરણો સાથે શીખો.</p></section>
+<nav class="nav"><a href="#basic">સંમેય સંખ્યા</a><a href="#standard">પ્રમાણિત સ્વરૂપ</a><a href="#line">સંખ્યારેખા</a><a href="#compare">સરખામણી</a><a href="#operations">ક્રિયાઓ</a><a href="#properties">ગુણધર્મો</a><a href="#inverse">વ્યસ્ત</a><a href="#between">વચ્ચેની સંખ્યાઓ</a><a href="#practice">અભ્યાસ</a></nav>
+
+<section class="section" id="basic">
+<div class="title"><div class="num">1</div><h2>સંમેય સંખ્યા શું છે?</h2></div>
+<p class="lead">જે સંખ્યાને <strong>p/q</strong>ના સ્વરૂપમાં લખી શકાય, જ્યાં <strong>p અને q પૂર્ણાંક</strong> હોય અને <strong>q ≠ 0</strong> હોય, તેને સંમેય સંખ્યા કહે છે.</p>
+<div class="formula">p/q &nbsp; જ્યાં &nbsp; p, q ∈ પૂર્ણાંક &nbsp; અને &nbsp; q ≠ 0</div>
+<div class="begin"><h3>એકદમ સરળ ભાષામાં</h3><p>ઉપરની સંખ્યા <strong>અંશ</strong> અને નીચેની સંખ્યા <strong>છેદ</strong> કહેવાય. છેદ ક્યારેય 0 હોઈ શકતો નથી, કારણ કે કોઈ સંખ્યાને 0 વડે ભાગી શકાતી નથી.</p></div>
+<div class="cards">
+<div class="card"><h3>3/5</h3><p>p = 3 અને q = 5. બંને પૂર્ણાંક છે અને 5 ≠ 0. તેથી આ સંમેય સંખ્યા છે.</p></div>
+<div class="card"><h3>−7/4</h3><p>ઋણ સંખ્યા પણ સંમેય હોઈ શકે છે. અહીં છેદ 4 છે.</p></div>
+<div class="card"><h3>5</h3><p>5 = 5/1. તેથી દરેક પૂર્ણાંક પણ સંમેય સંખ્યા છે.</p></div>
+<div class="card"><h3>0</h3><p>0 = 0/1. તેથી 0 પણ સંમેય સંખ્યા છે.</p></div>
+<div class="card"><h3>2/0</h3><p>આ સંમેય સંખ્યા નથી, કારણ કે છેદ 0 છે.</p></div>
+<div class="card"><h3>−3 = −3/1</h3><p>ઋણ પૂર્ણાંકને પણ p/q સ્વરૂપમાં લખી શકાય છે.</p></div>
+</div>
+<div class="note"><strong>યાદ રાખો:</strong> પ્રાકૃતિક સંખ્યાઓ, પૂર્ણ સંખ્યાઓ અને પૂર્ણાંકો — બધા સંમેય સંખ્યાઓના સમૂહમાં આવે છે.</div>
+</section>
+
+<section class="section" id="standard">
+<div class="title"><div class="num">2</div><h2>પ્રમાણિત સ્વરૂપ અને સમાન સંમેય સંખ્યાઓ</h2></div>
+<p class="lead">સંમેય સંખ્યા <strong>પ્રમાણિત સ્વરૂપમાં</strong> ત્યારે કહેવાય જ્યારે અંશ અને છેદનો સામાન્ય અવયવ માત્ર 1 હોય અને છેદ ધન હોય.</p>
+<div class="example"><div class="label">ઉદાહરણ: 12/18 ને પ્રમાણિત સ્વરૂપમાં લખો</div><div class="math">12 અને 18 નો મહત્તમ સામાન્ય અવયવ = 6</div><div class="math">12/18 = (12 ÷ 6)/(18 ÷ 6) = 2/3</div><p>તેથી <strong>2/3</strong> પ્રમાણિત સ્વરૂપ છે.</p></div>
+<div class="example green"><div class="label">સમાન સંમેય સંખ્યાઓ</div><div class="math">2/3 = 4/6 = 6/9 = 8/12</div><p>અંશ અને છેદ બંનેને એક જ શૂન્ય સિવાયની સંખ્યાથી ગુણવાથી અથવા ભાગવાથી સંખ્યાનું મૂલ્ય બદલાતું નથી.</p></div>
+<div class="warning"><strong>ચિહ્નનો નિયમ:</strong> −3/5, 3/−5 અને −(3/5)નું મૂલ્ય સમાન છે. પ્રમાણિત સ્વરૂપમાં સામાન્ય રીતે ઋણ ચિહ્ન અંશ પાસે રાખીએ: <strong>−3/5</strong>.</div>
+</section>
+
+<section class="section" id="line">
+<div class="title"><div class="num">3</div><h2>સંખ્યારેખા પર સંમેય સંખ્યા</h2></div>
+<p class="lead">અપૂર્ણાંકને સંખ્યારેખા પર દર્શાવવા માટે બે પૂર્ણાંકો વચ્ચેના અંતરને છેદ જેટલા <strong>સમાન ભાગોમાં</strong> વહેંચીએ.</p>
+<div class="example orange"><div class="label">ઉદાહરણ: 3/4 દર્શાવો</div><p>0 અને 1 વચ્ચેના અંતરને 4 સમાન ભાગોમાં વહેંચો. 0થી ત્રીજા નિશાન પર 3/4 મળશે.</p></div>
+<div class="numberline"><svg viewBox="0 0 900 230">
+<line x1="70" y1="120" x2="830" y2="120" stroke="#29324d" stroke-width="5"/>
+<polygon points="830,120 810,108 810,132" fill="#29324d"/>
+<g stroke="#29324d" stroke-width="4"><line x1="130" y1="95" x2="130" y2="145"/><line x1="290" y1="95" x2="290" y2="145"/><line x1="450" y1="95" x2="450" y2="145"/><line x1="610" y1="95" x2="610" y2="145"/><line x1="770" y1="95" x2="770" y2="145"/></g>
+<circle cx="610" cy="120" r="13" fill="#e55378"/>
+<g font-size="23" font-weight="900" fill="#20243a"><text x="120" y="180">0</text><text x="270" y="180">1/4</text><text x="430" y="180">2/4</text><text x="585" y="180" fill="#d53668">3/4</text><text x="755" y="180">1</text></g>
+</svg></div>
+<div class="note"><strong>ઋણ સંમેય સંખ્યા:</strong> −3/4, 0ની ડાબી બાજુ આવે છે; +3/4, 0ની જમણી બાજુ આવે છે.</div>
+</section>
+
+<section class="section" id="compare">
+<div class="title"><div class="num">4</div><h2>સંમેય સંખ્યાઓની સરખામણી</h2></div>
+<p class="lead">બે સંમેય સંખ્યાઓમાં કઈ મોટી કે નાની છે તે જાણવા માટે છેદ સમાન કરી શકાય અથવા cross multiplication કરી શકાય.</p>
+<div class="steps">
+<div class="step"><div class="stepno">1</div><h3>છેદ જુઓ</h3><p>છેદ સમાન હોય તો અંશની સરખામણી કરો.</p></div>
+<div class="step"><div class="stepno">2</div><h3>LCM લો</h3><p>છેદ જુદા હોય તો બંનેનો LCM શોધો.</p></div>
+<div class="step"><div class="stepno">3</div><h3>સમાન છેદ</h3><p>બંને સંખ્યાઓને સમાન છેદમાં ફેરવો.</p></div>
+<div class="step"><div class="stepno">4</div><h3>અંશ સરખાવો</h3><p>મોટો અંશ ધરાવતી સંખ્યા મોટી.</p></div>
+</div>
+<div class="example"><div class="label">ઉદાહરણ: 3/4 અને 5/6માંથી મોટી સંખ્યા શોધો</div><div class="math">4 અને 6 નો LCM = 12</div><div class="math">3/4 = 9/12 &nbsp;&nbsp; અને &nbsp;&nbsp; 5/6 = 10/12</div><div class="math">10/12 &gt; 9/12</div><p>તેથી <strong>5/6 &gt; 3/4</strong>.</p></div>
+<div class="note"><strong>ઝડપી રીત:</strong> 3/4 અને 5/6 માટે 3 × 6 = 18 અને 5 × 4 = 20. કારણ કે 20 મોટું છે, તેથી 5/6 મોટી છે.</div>
+</section>
+
+<section class="section" id="operations">
+<div class="title"><div class="num">5</div><h2>સંમેય સંખ્યાઓ પર ચાર ક્રિયાઓ</h2></div>
+<div class="operation-grid">
+<div class="op-card"><h3>સરવાળો</h3><p>છેદ સમાન કરો અને પછી અંશ ઉમેરો.</p><div class="math">2/3 + 1/4</div><div class="math">= 8/12 + 3/12 = 11/12</div></div>
+<div class="op-card"><h3>બાદબાકી</h3><p>છેદ સમાન કરો અને પછી અંશ બાદ કરો.</p><div class="math">5/6 − 1/4</div><div class="math">= 10/12 − 3/12 = 7/12</div></div>
+<div class="op-card"><h3>ગુણાકાર</h3><p>અંશ સાથે અંશ અને છેદ સાથે છેદ ગુણો.</p><div class="math">2/3 × 5/7</div><div class="math">= 10/21</div></div>
+<div class="op-card"><h3>ભાગાકાર</h3><p>બીજી સંખ્યાનો વ્યસ્ત લો અને ગુણાકાર કરો.</p><div class="math">2/3 ÷ 5/7</div><div class="math">= 2/3 × 7/5 = 14/15</div></div>
+</div>
+<div class="warning"><strong>ભાગાકારમાં ખાસ:</strong> a/b ÷ c/d = a/b × d/c. એટલે બીજી સંખ્યાને ઊંધી કરીને ગુણાકાર કરવો. પરંતુ જે સંખ્યાથી ભાગીએ છીએ તે 0 ન હોવી જોઈએ.</div>
+</section>
+
+<section class="section" id="properties">
+<div class="title"><div class="num">6</div><h2>સંમેય સંખ્યાઓના મુખ્ય ગુણધર્મો</h2></div>
+<p class="lead">ગુણધર્મો માત્ર યાદ ન કરો; કઈ ક્રિયામાં લાગુ પડે છે અને કઈમાં નથી તે સમજો.</p>
+<div class="property-grid">
+<div class="property"><h3>1. બંધતા</h3><p>બે સંમેય સંખ્યાનો સરવાળો, બાદબાકી અને ગુણાકાર ફરી સંમેય સંખ્યા જ આપે છે. ભાગાકારમાં શૂન્ય વડે ભાગ કરી શકાતો નથી.</p><div class="math">1/2 + 1/3 = 5/6</div></div>
+<div class="property"><h3>2. ક્રમવિનિમય</h3><p>સરવાળો અને ગુણાકારમાં ક્રમ બદલવાથી જવાબ બદલાતો નથી.</p><div class="math">a + b = b + a</div><div class="math">a × b = b × a</div><p>બાદબાકી અને ભાગાકારમાં આ ગુણધર્મ નથી.</p></div>
+<div class="property"><h3>3. જૂથ ગુણધર્મ</h3><p>સરવાળો અને ગુણાકારમાં જૂથ બદલવાથી જવાબ બદલાતો નથી.</p><div class="math">(a+b)+c = a+(b+c)</div><div class="math">(a×b)×c = a×(b×c)</div></div>
+<div class="property"><h3>4. વિતરણ ગુણધર્મ</h3><p>ગુણાકારનું સરવાળા અથવા બાદબાકી પર વિતરણ થાય છે.</p><div class="math">a(b+c)=ab+ac</div><div class="math">a(b−c)=ab−ac</div></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>ક્રિયા</th><th>બંધતા</th><th>ક્રમવિનિમય</th><th>જૂથ</th></tr></thead><tbody>
+<tr><td>સરવાળો</td><td>હા</td><td>હા</td><td>હા</td></tr>
+<tr><td>બાદબાકી</td><td>હા</td><td>ના</td><td>ના</td></tr>
+<tr><td>ગુણાકાર</td><td>હા</td><td>હા</td><td>હા</td></tr>
+<tr><td>ભાગાકાર</td><td>શૂન્યથી ભાગ સિવાય</td><td>ના</td><td>ના</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="inverse">
+<div class="title"><div class="num">7</div><h2>તટસ્થ તત્વ અને વ્યસ્ત</h2></div>
+<div class="cards">
+<div class="card"><h3>સરવાળાનું તટસ્થ તત્વ: 0</h3><p>કોઈપણ a માટે a + 0 = a. તેથી 0 ઉમેરવાથી સંખ્યા બદલાતી નથી.</p></div>
+<div class="card"><h3>ગુણાકારનું તટસ્થ તત્વ: 1</h3><p>કોઈપણ a માટે a × 1 = a. તેથી 1થી ગુણવાથી સંખ્યા બદલાતી નથી.</p></div>
+<div class="card"><h3>ઉમેરણનો વ્યસ્ત</h3><p>a/b નો ઉમેરણનો વ્યસ્ત −a/b છે.</p><div class="math">3/5 + (−3/5) = 0</div></div>
+<div class="card"><h3>ગુણાકારનો વ્યસ્ત</h3><p>a/b નો ગુણાકારનો વ્યસ્ત b/a છે, જો a ≠ 0.</p><div class="math">3/5 × 5/3 = 1</div></div>
+<div class="card"><h3>0નો ગુણાકારનો વ્યસ્ત?</h3><p>હોતો નથી, કારણ કે 1/0 વ્યાખ્યાયિત નથી.</p></div>
+<div class="card"><h3>−2/7નો ગુણાકારનો વ્યસ્ત</h3><p>અંશ અને છેદ બદલો: <strong>−7/2</strong>.</p></div>
+</div>
+</section>
+
+<section class="section" id="between">
+<div class="title"><div class="num">8</div><h2>બે સંમેય સંખ્યાઓ વચ્ચે સંમેય સંખ્યાઓ</h2></div>
+<p class="lead">કોઈપણ બે જુદી સંમેય સંખ્યાઓ વચ્ચે <strong>અનંત સંમેય સંખ્યાઓ</strong> હોય છે.</p>
+<div class="example green"><div class="label">રીત 1: સરેરાશની રીત</div><p>1/2 અને 3/4 વચ્ચે એક સંમેય સંખ્યા શોધો.</p><div class="math">(1/2 + 3/4) ÷ 2</div><div class="math">= (2/4 + 3/4) ÷ 2 = 5/4 ÷ 2 = 5/8</div><p>તેથી <strong>1/2 &lt; 5/8 &lt; 3/4</strong>.</p></div>
+<div class="example orange"><div class="label">રીત 2: સમાન છેદ મોટો બનાવો</div><p>1/3 અને 1/2 વચ્ચે ત્રણ સંમેય સંખ્યાઓ શોધો.</p><div class="math">1/3 = 8/24 &nbsp;&nbsp; અને &nbsp;&nbsp; 1/2 = 12/24</div><div class="math">વચ્ચે: 9/24, 10/24, 11/24</div><p>અટલે 1/3 અને 1/2 વચ્ચે આ ત્રણેય સંમેય સંખ્યાઓ છે.</p></div>
+<div class="note"><strong>મહત્વનું:</strong> જો વચ્ચે પૂરતી સંખ્યાઓ દેખાતી ન હોય તો અંશ અને છેદને એક જ મોટી સંખ્યાથી ગુણો. મૂલ્ય બદલાશે નહીં, પરંતુ વચ્ચે વધુ અંશો મળશે.</div>
+</section>
+
+<section class="section" id="practice">
+<div class="title"><div class="num">9</div><h2>હવે તમારી સમજ તપાસો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. શું −7 સંમેય સંખ્યા છે?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">હા. −7 = −7/1, તેથી તે p/q સ્વરૂપમાં છે.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. 18/24 ને પ્રમાણિત સ્વરૂપમાં લખો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">18 અને 24નો HCF 6 છે. 18/24 = 3/4. જવાબ: <strong>3/4</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. 2/3 + 5/6 શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">2/3 = 4/6. તેથી 4/6 + 5/6 = <strong>9/6 = 3/2</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. 3/5 ÷ 9/10 શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">3/5 × 10/9 = 30/45 = <strong>2/3</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. −4/7નો ઉમેરણનો વ્યસ્ત અને ગુણાકારનો વ્યસ્ત લખો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">ઉમેરણનો વ્યસ્ત = <strong>4/7</strong>. ગુણાકારનો વ્યસ્ત = <strong>−7/4</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">6. 1/4 અને 1/2 વચ્ચે એક સંમેય સંખ્યા શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">સરેરાશ: (1/4 + 1/2) ÷ 2 = (3/4) ÷ 2 = <strong>3/8</strong>.</div></div>
+</section>
+</main>
+<script>function showA(b){const a=b.closest(".question").querySelector(".ans");a.classList.toggle("show");b.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}</script>
+</body>
+</html>

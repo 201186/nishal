@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ઘન અને ઘનમૂળ | ધોરણ 8 ગણિત | Nishal</title>
+<meta name="description" content="ધોરણ 8 માટે ઘન, પૂર્ણઘન, ઘનમૂળ, અવિભાજ્ય અવયવોની રીત અને 20, 30, 40, 50 જેવી સંખ્યાના ઘન કાઢવાની ટૂંકી રીત ઉદાહરણો સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--p:#6d4aff;--pl:#f1edff;--b:#2583e8;--bl:#edf7ff;--g:#15966d;--gl:#ecfbf5;--o:#ef9218;--ol:#fff7e8;--pk:#dc4f86;--pkl:#fff0f6;--text:#202436;--muted:#667085;--border:#e5e8ef;--bg:#f6f8fc}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.75}
+.page{max-width:1100px;margin:auto;padding:22px 14px 70px}
+.hero{position:relative;overflow:hidden;padding:46px 32px;border-radius:28px;color:#fff;background:linear-gradient(135deg,#5b45d6,#7a4de8 55%,#a24fd0);box-shadow:0 18px 45px rgba(91,69,214,.22)}
+.hero:after{content:"³";position:absolute;right:35px;bottom:-85px;font-size:270px;font-weight:900;opacity:.08}
+.badge{display:inline-block;padding:7px 14px;border:1px solid rgba(255,255,255,.3);border-radius:999px;background:rgba(255,255,255,.15);font-weight:800}
+.hero h1{font-size:clamp(34px,6vw,58px);line-height:1.2;margin:14px 0 10px}
+.hero p{max-width:730px;font-size:17px;opacity:.95}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:999px;padding:9px 14px;font-weight:800;font-size:14px}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--border);border-radius:24px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px rgba(31,38,70,.06)}
+.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,var(--p),var(--b),var(--g),var(--o),var(--pk))}
+.title{display:flex;gap:14px;align-items:center;margin-bottom:20px}.num{width:46px;height:46px;min-width:46px;border-radius:15px;display:grid;place-items:center;background:var(--pl);color:var(--p);font-size:20px;font-weight:900}.title h2{font-size:clamp(23px,4vw,32px);line-height:1.35}
+.lead{font-size:18px;color:#424a5e}.formula{margin:20px 0;padding:20px;border-radius:18px;text-align:center;background:var(--pl);border:2px solid #dcd3ff;color:#5237c9;font-size:clamp(22px,5vw,32px);font-weight:900}
+.begin{margin:20px 0;padding:20px;border-radius:18px;background:linear-gradient(135deg,#fffbea,#fff);border:2px solid #efd76f}.begin h3{margin-bottom:8px;color:#7a5a00}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.card{padding:20px;border-radius:19px;border:2px solid var(--border)}.card:nth-child(5n+1){background:var(--pl);border-color:#d8d0ff}.card:nth-child(5n+2){background:var(--bl);border-color:#cce7ff}.card:nth-child(5n+3){background:var(--gl);border-color:#c7eadc}.card:nth-child(5n+4){background:var(--ol);border-color:#ffdda3}.card:nth-child(5n){background:var(--pkl);border-color:#f4c7d9}.card h3{font-size:19px;margin-bottom:7px}
+.cube-visual{display:flex;justify-content:center;align-items:center;gap:22px;flex-wrap:wrap;margin:26px 0}.cube-box{position:relative;width:125px;height:125px;background:linear-gradient(135deg,#8c73ff,#5f47d6);border-radius:18px;box-shadow:16px -14px 0 #c2b6ff}.cube-box:before{content:"";position:absolute;inset:14px;border:2px dashed rgba(255,255,255,.55);border-radius:10px}.cube-label{text-align:center}.cube-label strong{display:block;font-size:31px;color:var(--p)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:18px}.ncard{text-align:center;padding:13px 7px;border-radius:14px;border:2px solid var(--border)}.ncard:nth-child(5n+1){background:#f2efff;border-color:#d9d1ff}.ncard:nth-child(5n+2){background:#eef8ff;border-color:#cce8ff}.ncard:nth-child(5n+3){background:#effbf5;border-color:#c8ecd9}.ncard:nth-child(5n+4){background:#fff8e9;border-color:#ffe0a2}.ncard:nth-child(5n){background:#fff1f7;border-color:#f5cadb}.ncard span{display:block;color:var(--muted);font-size:13px}.ncard strong{font-size:18px;color:var(--p)}
+.example{margin:18px 0;padding:20px;border-radius:18px;background:#fafbff;border:2px solid #dedff4;border-left:6px solid var(--p)}.example.green{background:#f5fffa;border-color:#c9ebdd;border-left-color:var(--g)}.example.orange{background:#fffaf1;border-color:#ffe0ad;border-left-color:var(--o)}.label{font-size:14px;font-weight:900;color:var(--p);margin-bottom:8px}.math{font-size:20px;font-weight:850;margin:7px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.step{padding:18px;border-radius:18px;border:2px solid var(--border)}.step:nth-child(1){background:#f1efff;border-color:#d8d0ff}.step:nth-child(2){background:#eef8ff;border-color:#cce7ff}.step:nth-child(3){background:#fff7e9;border-color:#ffdda1}.step:nth-child(4){background:#effbf4;border-color:#c6ead5}.stepno{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--p);font-weight:900;margin-bottom:12px}.step:nth-child(2) .stepno{background:var(--b)}.step:nth-child(3) .stepno{background:var(--o)}.step:nth-child(4) .stepno{background:var(--g)}
+.factor-example{border:2px solid #e8c4d2;border-radius:22px;overflow:hidden;margin-top:22px}.factor-head{padding:18px 20px;background:linear-gradient(90deg,#fff0f6,#fff);display:flex;justify-content:space-between;gap:12px;align-items:center}.factor-head h3{font-size:22px}.qchip{padding:8px 13px;border:2px solid var(--pk);border-radius:12px;color:#c52f68;font-weight:900;font-size:20px}
+.factor-grid{display:grid;grid-template-columns:repeat(4,1fr)}.fcard{padding:19px;min-height:330px;border-right:1px solid var(--border)}.fcard:last-child{border-right:0}.fcard:nth-child(1){background:#f8fff5}.fcard:nth-child(2){background:#f5f9ff}.fcard:nth-child(3){background:#fff9f0}.fcard:nth-child(4){background:#fbf7ff}.fcard h4{margin:10px 0 15px}
+.ladder{width:145px;margin:10px auto;font-weight:850;font-size:18px}.lrow{display:grid;grid-template-columns:42px 1fr;min-height:34px;align-items:center}.lrow span:first-child{text-align:center;border-right:2px solid #55705b}.lrow span:last-child{padding-left:14px;border-bottom:1px solid #a5b5a8}
+.result{padding:12px;border-radius:13px;text-align:center;background:#eaffdf;border:1px solid #a8d68f;font-weight:850}.groups{display:grid;gap:12px;margin-top:22px}.group{padding:11px;border-radius:12px;text-align:center;background:#edf5ff;border:2px solid #7eacec;color:#235da9;font-size:19px;font-weight:900}.take{display:grid;gap:12px;margin-top:22px}.take div{text-align:center;font-size:18px;font-weight:900}.circle{display:inline-grid;place-items:center;width:38px;height:38px;border:2px solid var(--o);border-radius:50%;color:#c96d00}.final{text-align:center;font-size:21px;font-weight:900;line-height:2;margin-top:22px}.answer{padding:14px;border-radius:15px;background:#e9f9e4;border:2px solid #82bf6d;color:#267023;font-size:25px;font-weight:900;text-align:center;margin-top:14px}
+.shortcut{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}.shortcut-card{padding:20px;border-radius:20px;border:2px solid var(--border);text-align:center}.shortcut-card:nth-child(1){background:#eef5ff;border-color:#bfd9ff}.shortcut-card:nth-child(2){background:#effbf4;border-color:#c5ead5}.shortcut-card:nth-child(3){background:#fff8e9;border-color:#ffdda0}.shortcut-card:nth-child(4){background:#fff0f6;border-color:#f3c4d7}.shortcut-card .big{font-size:30px;font-weight:900;color:var(--p)}.shortcut-card .work{margin-top:10px;font-weight:800;line-height:1.9}
+.note{margin:20px 0;padding:17px;border-radius:16px;background:#edf7ff;border:2px solid #cce8ff}.note strong{color:#1266b4}
+.question{padding:18px;margin:12px 0;border-radius:16px;background:#fff;border:1px solid var(--border)}.qrow{display:flex;justify-content:space-between;align-items:center;gap:14px}.qtext{font-size:18px;font-weight:800}.btn{border:0;border-radius:10px;padding:9px 14px;background:var(--p);color:#fff;font-family:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.ans{display:none;margin-top:14px;padding:14px;border-radius:12px;background:var(--gl);color:#086147;font-weight:700}.ans.show{display:block}
+@media(max-width:900px){.cards,.steps,.shortcut{grid-template-columns:repeat(2,1fr)}.factor-grid{grid-template-columns:repeat(2,1fr)}.fcard{border-bottom:1px solid var(--border)}}
+@media(max-width:650px){.section{padding:22px 16px}.hero{padding:34px 22px}.grid{grid-template-columns:repeat(3,1fr)}.cards,.steps,.shortcut,.factor-grid{grid-template-columns:1fr}.fcard{border-right:0}.factor-head,.qrow{align-items:flex-start;flex-direction:column}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero">
+<div class="badge">ધોરણ 8 • ગણિત</div>
+<h1>ઘન અને ઘનમૂળ</h1>
+<p>ઘન શું છે, પૂર્ણઘન કેવી રીતે ઓળખવું, ઘનમૂળ કેવી રીતે શોધવું, અવિભાજ્ય અવયવોની રીત અને 20, 30, 40, 50 જેવી સંખ્યાના ઘન ઝડપથી કેવી રીતે કાઢવા — બધું એકદમ શરૂઆતથી સમજીએ.</p>
+</section>
+
+<nav class="nav">
+<a href="#cube">ઘન</a><a href="#perfect-cube">પૂર્ણઘન</a><a href="#shortcut">ટૂંકી રીત</a><a href="#cube-root">ઘનમૂળ</a><a href="#factor">અવિભાજ્ય અવયવો</a><a href="#make">પૂર્ણઘન બનાવવું</a><a href="#practice">અભ્યાસ</a>
+</nav>
+
+<section class="section" id="cube">
+<div class="title"><div class="num">1</div><h2>ઘન એટલે શું?</h2></div>
+<p class="lead">કોઈ સંખ્યાને <strong>ત્રણ વખત ગુણાકારમાં લેતાં</strong> મળતી સંખ્યાને તે સંખ્યાનો <strong>ઘન</strong> કહે છે.</p>
+<div class="begin"><h3>એકદમ શરૂઆતથી સમજીએ</h3><p><strong>5 નો ઘન</strong> એટલે 5 × 3 નથી. તેનો અર્થ છે <strong>5 × 5 × 5</strong>.</p><p>પહેલા 5 × 5 = 25 અને પછી 25 × 5 = 125. તેથી <strong>5³ = 125</strong>.</p></div>
+<div class="formula">a³ = a × a × a</div>
+<div class="cube-visual"><div class="cube-box"></div><div class="cube-label"><strong>4³ = 64</strong><span>4 × 4 × 4 = 64</span></div></div>
+<div class="example"><div class="label">ઉદાહરણ</div><div class="math">3³ = 3 × 3 × 3</div><div class="math">= 9 × 3 = 27</div><p>તેથી <strong>3 નો ઘન 27 છે.</strong></p></div>
+<h3>1 થી 20 સુધીના ઘન</h3>
+<div class="grid">
+<div class="ncard"><span>1³</span><strong>1</strong></div><div class="ncard"><span>2³</span><strong>8</strong></div><div class="ncard"><span>3³</span><strong>27</strong></div><div class="ncard"><span>4³</span><strong>64</strong></div><div class="ncard"><span>5³</span><strong>125</strong></div><div class="ncard"><span>6³</span><strong>216</strong></div><div class="ncard"><span>7³</span><strong>343</strong></div><div class="ncard"><span>8³</span><strong>512</strong></div><div class="ncard"><span>9³</span><strong>729</strong></div><div class="ncard"><span>10³</span><strong>1000</strong></div><div class="ncard"><span>11³</span><strong>1331</strong></div><div class="ncard"><span>12³</span><strong>1728</strong></div><div class="ncard"><span>13³</span><strong>2197</strong></div><div class="ncard"><span>14³</span><strong>2744</strong></div><div class="ncard"><span>15³</span><strong>3375</strong></div><div class="ncard"><span>16³</span><strong>4096</strong></div><div class="ncard"><span>17³</span><strong>4913</strong></div><div class="ncard"><span>18³</span><strong>5832</strong></div><div class="ncard"><span>19³</span><strong>6859</strong></div><div class="ncard"><span>20³</span><strong>8000</strong></div>
+</div>
+</section>
+
+<section class="section" id="perfect-cube">
+<div class="title"><div class="num">2</div><h2>પૂર્ણઘન સંખ્યા</h2></div>
+<p class="lead">જે સંખ્યા કોઈ પૂર્ણ સંખ્યાના ઘન તરીકે લખી શકાય તેને <strong>પૂર્ણઘન સંખ્યા</strong> કહે છે.</p>
+<div class="cards">
+<div class="card"><h3>8</h3><p>8 = 2 × 2 × 2 = 2³<br>તેથી 8 પૂર્ણઘન છે.</p></div>
+<div class="card"><h3>27</h3><p>27 = 3 × 3 × 3 = 3³<br>તેથી 27 પૂર્ણઘન છે.</p></div>
+<div class="card"><h3>64</h3><p>64 = 4 × 4 × 4 = 4³<br>તેથી 64 પૂર્ણઘન છે.</p></div>
+</div>
+<div class="formula">1, 8, 27, 64, 125, 216, 343, 512, 729, 1000...</div>
+<div class="note"><strong>મુખ્ય તફાવત:</strong> વર્ગ માટે સંખ્યા 2 વખત આવે છે: 5² = 5 × 5. ઘન માટે સંખ્યા 3 વખત આવે છે: 5³ = 5 × 5 × 5.</div>
+</section>
+
+<section class="section" id="shortcut">
+<div class="title"><div class="num">3</div><h2>20, 30, 40, 50... નો ઘન કાઢવાની ટૂંકી રીત</h2></div>
+<p class="lead">10ના ગુણિત જેવી સંખ્યાઓનો ઘન ખૂબ ઝડપથી કાઢી શકાય છે. પહેલા શૂન્ય વગરની સંખ્યાનો ઘન કાઢો અને પછી <strong>મૂળ સંખ્યામાં જેટલા શૂન્ય હોય તેના ત્રણ ગણા શૂન્ય</strong> જવાબના અંતે મૂકો.</p>
+<div class="begin"><h3>નિયમ કેમ કામ કરે છે?</h3><p>20 = 2 × 10, તેથી 20³ = 2³ × 10³ = 8 × 1000 = 8000.</p><p>એક શૂન્યનો ઘન કરતાં <strong>ત્રણ શૂન્ય</strong> થાય છે.</p></div>
+<div class="shortcut">
+<div class="shortcut-card"><div class="big">20³</div><div class="work">2³ = 8<br>પછી 3 શૂન્ય<br><strong>20³ = 8000</strong></div></div>
+<div class="shortcut-card"><div class="big">30³</div><div class="work">3³ = 27<br>પછી 3 શૂન્ય<br><strong>30³ = 27000</strong></div></div>
+<div class="shortcut-card"><div class="big">40³</div><div class="work">4³ = 64<br>પછી 3 શૂન્ય<br><strong>40³ = 64000</strong></div></div>
+<div class="shortcut-card"><div class="big">50³</div><div class="work">5³ = 125<br>પછી 3 શૂન્ય<br><strong>50³ = 125000</strong></div></div>
+</div>
+<h3>વધુ ઉદાહરણો</h3>
+<div class="example orange"><div class="math">60³ = 6³ પછી 3 શૂન્ય = 216000</div><div class="math">70³ = 7³ પછી 3 શૂન્ય = 343000</div><div class="math">100³ = (10 × 10)³ = 1,000,000</div><p><strong>100માં 2 શૂન્ય છે, તેથી ઘનમાં 2 × 3 = 6 શૂન્ય આવે છે.</strong></p></div>
+<div class="note"><strong>ઝડપી નિયમ:</strong> (a × 10ⁿ)³ = a³ × 10³ⁿ. એટલે મૂળ સંખ્યાના દરેક શૂન્ય માટે જવાબમાં 3 શૂન્ય આવે છે.</div>
+</section>
+
+<section class="section" id="cube-root">
+<div class="title"><div class="num">4</div><h2>ઘનમૂળ એટલે શું?</h2></div>
+<p class="lead">કઈ સંખ્યાને પોતાની સાથે <strong>ત્રણ વખત ગુણવાથી</strong> આપેલી સંખ્યા મળે છે, તે સંખ્યા આપેલી સંખ્યાનું <strong>ઘનમૂળ</strong> છે.</p>
+<div class="begin"><h3>ઘનમૂળ શોધતી વખતે આ પ્રશ્ન પૂછો</h3><p>“કઈ સંખ્યા × એ જ સંખ્યા × એ જ સંખ્યા = આપેલી સંખ્યા?”</p><p>125 માટે: 5 × 5 × 5 = 125, તેથી <strong>∛125 = 5</strong>.</p></div>
+<div class="formula">5³ = 125 &nbsp; ⇄ &nbsp; ∛125 = 5</div>
+<div class="cards">
+<div class="card"><h3>∛8 = 2</h3><p>કારણ કે 2 × 2 × 2 = 8</p></div>
+<div class="card"><h3>∛216 = 6</h3><p>કારણ કે 6 × 6 × 6 = 216</p></div>
+<div class="card"><h3>∛1000 = 10</h3><p>કારણ કે 10 × 10 × 10 = 1000</p></div>
+</div>
+</section>
+
+<section class="section" id="factor">
+<div class="title"><div class="num">5</div><h2>અવિભાજ્ય અવયવોની રીતથી ઘનમૂળ</h2></div>
+<p class="lead">વર્ગમૂળમાં <strong>2-2 સમાન અવયવોની જોડી</strong> બનાવીએ છીએ. પરંતુ ઘનમૂળમાં <strong>3-3 સમાન અવયવોનું જૂથ</strong> બનાવવું પડે છે.</p>
+<div class="steps">
+<div class="step"><div class="stepno">1</div><h3>અવયવો શોધો</h3><p>સંખ્યાને 2, 3, 5, 7... વડે ભાગીને અવિભાજ્ય અવયવો શોધો.</p></div>
+<div class="step"><div class="stepno">2</div><h3>ત્રણ-ત્રણનું જૂથ</h3><p>ત્રણ સમાન અવયવોને એક જૂથમાં ગોઠવો.</p></div>
+<div class="step"><div class="stepno">3</div><h3>એક અવયવ લો</h3><p>દરેક ત્રણના જૂથમાંથી એક અવયવ બહાર લો.</p></div>
+<div class="step"><div class="stepno">4</div><h3>ગુણાકાર કરો</h3><p>બહાર લીધેલા અવયવોનો ગુણાકાર ઘનમૂળ છે.</p></div>
+</div>
+<div class="factor-example">
+<div class="factor-head"><h3>ઉદાહરણ: ∛1728 શોધો</h3><div class="qchip">∛1728 = ?</div></div>
+<div class="factor-grid">
+<div class="fcard"><h4>પગલું 1: અવયવો</h4><div class="ladder">
+<div class="lrow"><span>2</span><span>1728</span></div><div class="lrow"><span>2</span><span>864</span></div><div class="lrow"><span>2</span><span>432</span></div><div class="lrow"><span>2</span><span>216</span></div><div class="lrow"><span>2</span><span>108</span></div><div class="lrow"><span>2</span><span>54</span></div><div class="lrow"><span>3</span><span>27</span></div><div class="lrow"><span>3</span><span>9</span></div><div class="lrow"><span>3</span><span>3</span></div><div class="lrow"><span></span><span>1</span></div>
+</div><div class="result">1728 = 2 × 2 × 2 × 2 × 2 × 2 × 3 × 3 × 3</div></div>
+<div class="fcard"><h4>પગલું 2: ત્રણ-ત્રણના જૂથ</h4><div class="groups"><div class="group">2 × 2 × 2</div><div class="group">2 × 2 × 2</div><div class="group">3 × 3 × 3</div></div></div>
+<div class="fcard"><h4>પગલું 3: દરેક જૂથમાંથી એક</h4><div class="take"><div>2 × 2 × 2 → <span class="circle">2</span></div><div>2 × 2 × 2 → <span class="circle">2</span></div><div>3 × 3 × 3 → <span class="circle">3</span></div></div></div>
+<div class="fcard"><h4>પગલું 4: ગુણાકાર</h4><div class="final">∛1728 = 2 × 2 × 3<br>= 4 × 3<br>= 12</div><div class="answer">∛1728 = 12</div></div>
+</div></div>
+<div class="note"><strong>યાદ રાખો:</strong> ઘનમૂળમાં જોડી નહીં, પરંતુ ત્રણ સમાન અવયવોનું જૂથ બનાવવાનું છે.</div>
+</section>
+
+<section class="section" id="make">
+<div class="title"><div class="num">6</div><h2>પૂર્ણઘન બનાવવા માટે ગુણવું અથવા ભાગવું</h2></div>
+<div class="example orange"><div class="label">ઉદાહરણ 1: 72 ને કઈ નાનામાં નાની સંખ્યાથી ગુણવાથી પૂર્ણઘન બને?</div><div class="math">72 = 2 × 2 × 2 × 3 × 3</div><p>(2 × 2 × 2)નું જૂથ પૂર્ણ છે, પરંતુ 3 × 3 સાથે એક 3 ઓછો છે.</p><div class="math">72 × 3 = 216 = 6³</div><p>જવાબ: <strong>3</strong></p></div>
+<div class="example green"><div class="label">ઉદાહરણ 2: 108 ને કઈ નાનામાં નાની સંખ્યાથી ભાગવાથી પૂર્ણઘન મળે?</div><div class="math">108 = 2 × 2 × 3 × 3 × 3</div><p>3 × 3 × 3નું જૂથ પૂર્ણ છે. બે 2 વધારાના છે. તેમને દૂર કરવા 2 × 2 = 4 વડે ભાગીએ.</p><div class="math">108 ÷ 4 = 27 = 3³</div><p>જવાબ: <strong>4</strong></p></div>
+</section>
+
+<section class="section" id="practice">
+<div class="title"><div class="num">7</div><h2>હવે તમે ઉકેલો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. 8 નો ઘન શોધો.</div><button class="btn" onclick="toggle(this)">જવાબ જુઓ</button></div><div class="ans">8³ = 8 × 8 × 8 = <strong>512</strong></div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. 30³ ટૂંકી રીતથી શોધો.</div><button class="btn" onclick="toggle(this)">જવાબ જુઓ</button></div><div class="ans">3³ = 27 અને પછી 3 શૂન્ય. તેથી <strong>30³ = 27000</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. ∛343 શોધો.</div><button class="btn" onclick="toggle(this)">જવાબ જુઓ</button></div><div class="ans">7 × 7 × 7 = 343, તેથી <strong>∛343 = 7</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. અવિભાજ્ય અવયવોની રીતથી ∛216 શોધો.</div><button class="btn" onclick="toggle(this)">જવાબ જુઓ</button></div><div class="ans">216 = 2 × 2 × 2 × 3 × 3 × 3 = (2 × 2 × 2) × (3 × 3 × 3). તેથી ∛216 = 2 × 3 = <strong>6</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. 250 ને કઈ નાનામાં નાની સંખ્યાથી ગુણવાથી પૂર્ણઘન બને?</div><button class="btn" onclick="toggle(this)">જવાબ જુઓ</button></div><div class="ans">250 = 2 × 5 × 5 × 5. 5નું જૂથ પૂર્ણ છે અને 2 માટે વધુ બે 2 જોઈએ. તેથી 2 × 2 = <strong>4</strong> વડે ગુણવું. 250 × 4 = 1000 = 10³.</div></div>
+</section>
+</main>
+<script>
+function toggle(btn){const a=btn.closest(".question").querySelector(".ans");a.classList.toggle("show");btn.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}
+</script>
+</body>
+</html>

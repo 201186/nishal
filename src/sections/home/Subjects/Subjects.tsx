@@ -14,8 +14,6 @@ export default function Subjects() {
   }
 
   const subjects = subjectsByStandard[selectedStandard];
-  console.log("selectedStandard:", selectedStandard);
-console.log("subjects:", subjects);
 
   return (
     <section id="subjects" className="py-24">
@@ -31,8 +29,8 @@ console.log("subjects:", subjects);
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
-            Select a subject to access notes, MCQ tests, PDFs and previous
-            papers.
+            Select a subject to explore the available educational content and
+            learning resources.
           </p>
         </div>
 
@@ -42,7 +40,7 @@ console.log("subjects:", subjects);
             <SubjectCard
               key={subject.id}
               title={subject.title}
-              description="Explore notes, MCQs and study materials."
+              description="Explore available learning resources."
               href={subject.href}
               icon={subject.icon}
               color={subject.color}

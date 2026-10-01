@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 7 ગણિત — પૂર્ણાંક સંખ્યાઓ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:"Noto Sans Gujarati","Nirmala UI",sans-serif;line-height:1.75}
+.hero{background:linear-gradient(135deg,#2563eb,#7c3aed);color:white;padding:32px 18px 65px}
+.container{max-width:1080px;margin:auto}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 15px;font-weight:700}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:12px 0 5px;font-weight:800}
+.hero p{font-size:18px;margin:0;opacity:.94}
+main{max-width:1080px;margin:-34px auto 45px;padding:0 15px}
+.card{background:#fff;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #17203312}
+h2{margin:0 0 14px;color:#1d4ed8;font-size:26px}
+h3{font-size:20px;margin:20px 0 8px;color:#334155}
+.box{border-radius:15px;padding:16px 18px;margin:13px 0}
+.green{background:#ecfdf5;border-left:6px solid #16a34a}
+.blue{background:#eff6ff;border-left:6px solid #2563eb}
+.orange{background:#fff7ed;border-left:6px solid #f97316}
+.purple{background:#f5f3ff;border-left:6px solid #7c3aed}
+.red{background:#fff1f2;border-left:6px solid #e11d48}
+.example{background:#fafafa;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:12px 0}
+.example strong{color:#7c3aed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:17px}
+.numberline{overflow-x:auto;padding:18px 5px}
+.line{min-width:650px;position:relative;height:90px;margin:10px auto}
+.line:before{content:"";position:absolute;left:3%;right:3%;top:45px;height:4px;background:#334155}
+.point{position:absolute;top:35px;width:24px;height:24px;border-radius:50%;background:#2563eb;transform:translateX(-50%);border:4px solid white;box-shadow:0 0 0 2px #2563eb}
+.label{position:absolute;top:0;transform:translateX(-50%);font-weight:800}
+.nlabel{position:absolute;top:57px;transform:translateX(-50%);font-weight:700}
+.arrow{font-size:28px;color:#2563eb;font-weight:800}
+.steps{counter-reset:step}
+.step{display:flex;gap:12px;margin:11px 0}
+.step:before{counter-increment:step;content:counter(step);min-width:32px;height:32px;border-radius:50%;background:#2563eb;color:#fff;text-align:center;font-weight:800}
+.rule{font-size:20px;font-weight:800;text-align:center;background:#f1f5f9;border-radius:14px;padding:15px}
+.question{border:1px solid #dbe2ea;border-radius:15px;padding:15px;margin:12px 0}
+button{border:0;border-radius:9px;background:#2563eb;color:#fff;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.answer{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border-radius:10px}
+.footer{text-align:center;color:#64748b;padding:18px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:20px}.hero{padding-bottom:55px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="container">
+<span class="badge">ધોરણ 7 • ગણિત • શીખો અને સમજો</span>
+<h1>પૂર્ણાંક સંખ્યાઓ</h1>
+<p>પ્રાકૃતિક સંખ્યાથી શરૂઆત કરો અને સરવાળા-બાદબાકી સુધી પગલું દર પગલું શીખો.</p>
+</div>
+</header>
+
+<main>
+
+<section class="card">
+<h2>આ પાઠમાં આપણે શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>① પ્રાકૃતિક સંખ્યાઓ</b><br>1, 2, 3, 4, ...</div>
+<div class="mini"><b>② પૂર્ણ સંખ્યાઓ</b><br>0, 1, 2, 3, ...</div>
+<div class="mini"><b>③ પૂર્ણાંક સંખ્યાઓ</b><br>..., −2, −1, 0, +1, +2, ...</div>
+<div class="mini"><b>④ સંખ્યારેખા</b><br>ધન અને ઋણ સંખ્યાઓની સ્થિતિ</div>
+<div class="mini"><b>⑤ સરવાળો</b><br>ચિહ્ન પ્રમાણે સરળ નિયમો</div>
+<div class="mini"><b>⑥ બાદબાકી</b><br>સરવાળામાં ફેરવીને સમજ</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. પ્રાકૃતિક સંખ્યાઓની સમજ</h2>
+<p>વસ્તુઓની ગણતરી કરવા માટે આપણે જે સંખ્યાઓનો ઉપયોગ કરીએ છીએ તેને <b>પ્રાકૃતિક સંખ્યાઓ</b> કહેવામાં આવે છે.</p>
+<div class="box blue"><b>પ્રાકૃતિક સંખ્યાઓ:</b> 1, 2, 3, 4, 5, 6, ...</div>
+
+<h3>ઉદાહરણ</h3>
+<p>વર્ગમાં 5 વિદ્યાર્થીઓ બેઠા છે.</p>
+<div class="example">વિદ્યાર્થીઓની સંખ્યા = <strong>5</strong> → 5 એક પ્રાકૃતિક સંખ્યા છે.</div>
+
+<p>બીજું ઉદાહરણ: તમારી પાસે 12 પેન્સિલ છે.</p>
+<div class="example">પેન્સિલની સંખ્યા = <strong>12</strong> → 12 પણ પ્રાકૃતિક સંખ્યા છે.</div>
+
+<div class="box orange"><b>યાદ રાખો:</b> સામાન્ય રીતે પ્રાકૃતિક સંખ્યાઓ 1થી શરૂ થાય છે. 0ને પ્રાકૃતિક સંખ્યામાં સામેલ કરવું કે નહીં તે પરંપરા/પાઠ્યક્રમ પ્રમાણે બદલાઈ શકે છે; અહીં આપણે 1થી શરૂ થતી સંખ્યાઓ લઈએ છીએ.</div>
+</section>
+
+<section class="card">
+<h2>2. પૂર્ણ સંખ્યાઓની સમજ</h2>
+<p>પ્રાકૃતિક સંખ્યાઓમાં <b>0</b> ઉમેરવાથી મળતી સંખ્યાઓને પૂર્ણ સંખ્યાઓ કહે છે.</p>
+<div class="box green"><b>પૂર્ણ સંખ્યાઓ:</b> 0, 1, 2, 3, 4, 5, ...</div>
+
+<h3>ઉદાહરણ</h3>
+<p>એક ટોપલીમાં એક પણ સફરજન નથી.</p>
+<div class="example">સફરજનની સંખ્યા = <strong>0</strong>. તેથી 0 પૂર્ણ સંખ્યા છે.</div>
+
+<p>જો ટોપલીમાં 4 સફરજન હોય:</p>
+<div class="example">સફરજનની સંખ્યા = <strong>4</strong>. 4 પણ પૂર્ણ સંખ્યા છે.</div>
+
+<div class="rule">પ્રાકૃતિક સંખ્યાઓ + 0 = પૂર્ણ સંખ્યાઓ</div>
+</section>
+
+<section class="card">
+<h2>3. પૂર્ણાંક સંખ્યાઓની સમજ</h2>
+<p>ધન પૂર્ણાંક, ઋણ પૂર્ણાંક અને 0 — આ ત્રણેયને મળીને <b>પૂર્ણાંક સંખ્યાઓ</b> કહે છે.</p>
+
+<div class="grid">
+<div class="mini">
+<h3>ધન પૂર્ણાંક</h3>
+<p>+1, +2, +3, +4, ...</p>
+<p>ઉદાહરણ: ₹5 નો નફો → <b>+5</b></p>
+</div>
+<div class="mini">
+<h3>ઋણ પૂર્ણાંક</h3>
+<p>−1, −2, −3, −4, ...</p>
+<p>ઉદાહરણ: ₹5નું દેવું → <b>−5</b></p>
+</div>
+<div class="mini">
+<h3>શૂન્ય</h3>
+<p><b>0</b></p>
+<p>ન નફો, ન નુકસાન → <b>0</b></p>
+</div>
+</div>
+
+<div class="box purple">
+<b>પૂર્ણાંક સંખ્યાઓ:</b><br>
+..., −5, −4, −3, −2, −1, 0, +1, +2, +3, +4, +5, ...
+</div>
+
+<h3>વાસ્તવિક જીવનનું ઉદાહરણ</h3>
+<p>તાપમાન 3°C છે → <b>+3°C</b></p>
+<p>તાપમાન 3°C નીચે છે → <b>−3°C</b></p>
+<p>તાપમાન 0°C છે → <b>0°C</b></p>
+</section>
+
+<section class="card">
+<h2>4. સંખ્યારેખા</h2>
+<p>પૂર્ણાંક સંખ્યાઓને સરળતાથી સમજવા અને તેમની સરખામણી કરવા માટે <b>સંખ્યારેખા</b> ખૂબ ઉપયોગી છે.</p>
+
+<div class="numberline">
+<div class="line">
+<div class="label" style="left:3%">−4</div><div class="point" style="left:3%"></div><div class="nlabel" style="left:3%">−4</div>
+<div class="label" style="left:19%">−3</div><div class="point" style="left:19%"></div><div class="nlabel" style="left:19%">−3</div>
+<div class="label" style="left:35%">−2</div><div class="point" style="left:35%"></div><div class="nlabel" style="left:35%">−2</div>
+<div class="label" style="left:50%">−1</div><div class="point" style="left:50%"></div><div class="nlabel" style="left:50%">−1</div>
+<div class="label" style="left:65%">0</div><div class="point" style="left:65%"></div><div class="nlabel" style="left:65%">0</div>
+<div class="label" style="left:81%">+1</div><div class="point" style="left:81%"></div><div class="nlabel" style="left:81%">+1</div>
+<div class="label" style="left:97%">+2</div><div class="point" style="left:97%"></div><div class="nlabel" style="left:97%">+2</div>
+</div>
+</div>
+
+<div class="box blue">
+<b>નિયમ:</b> સંખ્યારેખા પર જમણી બાજુની સંખ્યા હંમેશા ડાબી બાજુની સંખ્યા કરતાં મોટી હોય છે.
+<br>ઉદાહરણ: +2 > +1 અને −1 > −3.
+</div>
+
+<h3>સંખ્યારેખા પર આગળ વધવું</h3>
+<p>જમણી તરફ 1 પગલું = <b>+1</b><br>ડાબી તરફ 1 પગલું = <b>−1</b></p>
+
+<div class="example">
+ઉદાહરણ: 2થી શરૂ કરીને 3 પગલાં ડાબી તરફ જાઓ.<br>
+2 → 1 → 0 → −1<br>
+અંતિમ સંખ્યા = <strong>−1</strong>
+</div>
+</section>
+
+<section class="card">
+<h2>5. પૂર્ણાંક સંખ્યાઓનો સરવાળો</h2>
+
+<h3>કેસ 1: બંને સંખ્યાઓ ધન હોય</h3>
+<div class="example">(+3) + (+2) = <strong>+5</strong></div>
+<div class="box blue">સંખ્યારેખા પર 0થી 3 પગલાં જમણે, પછી 2 પગલાં જમણે → 5.</div>
+
+<h3>કેસ 2: બંને સંખ્યાઓ ઋણ હોય</h3>
+<div class="example">(-3) + (-2) = <strong>-5</strong></div>
+<div class="box blue">3 પગલાં ડાબે અને વધુ 2 પગલાં ડાબે → કુલ 5 પગલાં ડાબે → −5.</div>
+
+<h3>કેસ 3: એક ધન અને એક ઋણ</h3>
+<div class="example">(+5) + (-2) = <strong>+3</strong></div>
+<div class="steps">
+<div class="step">5થી શરૂ કરો.</div>
+<div class="step">−2 એટલે 2 પગલાં ડાબી તરફ જાઓ.</div>
+<div class="step">5 → 4 → 3.</div>
+</div>
+
+<div class="box orange"><b>મુખ્ય નિયમ:</b> અલગ ચિહ્ન હોય ત્યારે મોટી સંખ્યાના પરમ મૂલ્યમાંથી નાની સંખ્યાના પરમ મૂલ્યને બાદ કરો અને મોટી સંખ્યાનું ચિહ્ન રાખો.</div>
+
+<div class="example">(-8) + (+3) = -(8−3) = <strong>−5</strong></div>
+</section>
+
+<section class="card">
+<h2>6. પૂર્ણાંક સંખ્યાઓની બાદબાકી</h2>
+<p>બાદબાકી કરતી વખતે સૌથી ઉપયોગી નિયમ છે:</p>
+<div class="rule">a − b = a + (−b)</div>
+
+<p>અર્થાત્ <b>બાદબાકીને સરવાળામાં ફેરવો અને બીજી સંખ્યાનું ચિહ્ન બદલો.</b></p>
+
+<h3>ઉદાહરણ 1</h3>
+<div class="example">5 − 3 = 5 + (−3) = <strong>2</strong></div>
+<div class="box blue">5થી શરૂ કરો અને 3 પગલાં ડાબી તરફ જાઓ → 2.</div>
+
+<h3>ઉદાહરણ 2</h3>
+<div class="example">3 − 5 = 3 + (−5) = <strong>−2</strong></div>
+<div class="box blue">3થી શરૂ કરો અને 5 પગલાં ડાબી તરફ જાઓ → −2.</div>
+
+<h3>ઉદાહરણ 3: ઋણ સંખ્યાની બાદબાકી</h3>
+<div class="example">4 − (−3) = 4 + 3 = <strong>7</strong></div>
+<div class="box green">ઋણ સંખ્યા બાદ કરવાથી તે ધન બને છે: −(−3) → +3.</div>
+
+<h3>ઉદાહરણ 4</h3>
+<div class="example">−2 − (+4) = −2 + (−4) = <strong>−6</strong></div>
+</section>
+
+<section class="card">
+<h2>7. ખૂબ જ સરળ રીતે યાદ રાખો ⭐</h2>
+<div class="grid">
+<div class="mini"><b>ધન + ધન</b><br>સંખ્યા ઉમેરો<br>+3 + +2 = +5</div>
+<div class="mini"><b>ઋણ + ઋણ</b><br>સંખ્યા ઉમેરો અને ઋણ ચિહ્ન<br>−3 + −2 = −5</div>
+<div class="mini"><b>ધન + ઋણ</b><br>મોટામાંથી નાનું બાદ<br>+5 + −2 = +3</div>
+</div>
+<div class="box red"><b>બાદબાકી માટે:</b> બીજી સંખ્યાનું ચિહ્ન બદલો અને પછી સરવાળો કરો.</div>
+</section>
+
+<section class="card">
+<h2>8. હવે તમે જાતે કરો ✏️</h2>
+
+<div class="question"><b>પ્રશ્ન 1:</b> 0, 1, 2, 3, ... કયા પ્રકારની સંખ્યાઓ છે?
+<button onclick="ans('a1')">જવાબ જુઓ</button><div id="a1" class="answer">પૂર્ણ સંખ્યાઓ.</div></div>
+
+<div class="question"><b>પ્રશ્ન 2:</b> −7 ધન પૂર્ણાંક છે કે ઋણ પૂર્ણાંક?
+<button onclick="ans('a2')">જવાબ જુઓ</button><div id="a2" class="answer">ઋણ પૂર્ણાંક.</div></div>
+
+<div class="question"><b>પ્રશ્ન 3:</b> −2 અને +3માંથી મોટી સંખ્યા કઈ?
+<button onclick="ans('a3')">જવાબ જુઓ</button><div id="a3" class="answer">+3.</div></div>
+
+<div class="question"><b>પ્રશ્ન 4:</b> (+6) + (−4) = ?
+<button onclick="ans('a4')">જવાબ જુઓ</button><div id="a4" class="answer">+2.</div></div>
+
+<div class="question"><b>પ્રશ્ન 5:</b> (−5) + (−3) = ?
+<button onclick="ans('a5')">જવાબ જુઓ</button><div id="a5" class="answer">−8.</div></div>
+
+<div class="question"><b>પ્રશ્ન 6:</b> 7 − 10 = ?
+<button onclick="ans('a6')">જવાબ જુઓ</button><div id="a6" class="answer">−3.</div></div>
+
+<div class="question"><b>પ્રશ્ન 7:</b> 5 − (−2) = ?
+<button onclick="ans('a7')">જવાબ જુઓ</button><div id="a7" class="answer">7.</div></div>
+
+<div class="question"><b>પ્રશ્ન 8:</b> −4 − (+3) = ?
+<button onclick="ans('a8')">જવાબ જુઓ</button><div id="a8" class="answer">−7.</div></div>
+</section>
+
+<section class="card">
+<h2>ઝડપી પુનરાવર્તન 📚</h2>
+<ul>
+<li>પ્રાકૃતિક સંખ્યાઓ: <b>1, 2, 3, ...</b></li>
+<li>પૂર્ણ સંખ્યાઓ: <b>0, 1, 2, 3, ...</b></li>
+<li>પૂર્ણાંક સંખ્યાઓમાં <b>ધન, ઋણ અને 0</b> આવે છે.</li>
+<li>સંખ્યારેખા પર જમણી બાજુની સંખ્યા મોટી હોય છે.</li>
+<li>બાદબાકી: <b>બીજી સંખ્યાનું ચિહ્ન બદલીને સરવાળો કરો.</b></li>
+</ul>
+<div class="box green"><b>આજનું મુખ્ય સૂત્ર:</b><br>સરવાળો સમજવો હોય તો સંખ્યારેખા જુઓ; બાદબાકી કરવી હોય તો બીજી સંખ્યાનું ચિહ્ન બદલો.</div>
+</section>
+
+<div class="footer">ધોરણ 7 • ગણિત • પૂર્ણાંક સંખ્યાઓ</div>
+</main>
+
+<script>
+function ans(id){
+  const e=document.getElementById(id);
+  e.style.display=e.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>

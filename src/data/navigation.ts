@@ -9,15 +9,15 @@ export const navigation: NavigationItem[] = [
     href: "/",
   },
   {
-    label: "MCQ Tests",
-    href: "/mcq-tests",
-  },
-  {
     label: "Learning",
     href: "/learning",
   },
   {
     label: "Games",
     href: "/games",
+  },
+  {
+    label: "Blog",
+    href: "/blog",
   },
 ];

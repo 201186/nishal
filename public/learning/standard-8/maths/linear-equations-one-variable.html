@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>એક ચલ સુરેખ સમીકરણ | ધોરણ 8 ગણિત | Nishal</title>
+<meta name="description" content="ધોરણ 8 માટે એક ચલ સુરેખ સમીકરણને મૂળભૂત સમજથી લઈને ઉકેલ, પક્ષાંતર, કૌંસ, અપૂર્ણાંક અને શબ્દપ્રશ્નો સુધી ઘણા ઉદાહરણો સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#20243a;--muted:#687086;--line:#e4e8f0;--bg:#f5f7fb;--p:#6547dc;--b:#2784e8;--g:#15966d;--o:#ef9218;--r:#e55378}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.page{max-width:1140px;margin:auto;padding:20px 14px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:48px 34px;color:#fff;background:linear-gradient(135deg,#5140c8,#7550e5 52%,#2587e5);box-shadow:0 20px 50px rgba(78,63,199,.22)}
+.hero:after{content:"x";position:absolute;right:45px;bottom:-145px;font-size:390px;font-weight:900;opacity:.08}
+.badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff50;font-weight:850}
+.hero h1{font-size:clamp(33px,6vw,59px);line-height:1.2;margin:13px 0}.hero p{max-width:850px;font-size:18px}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:800;font-size:14px}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:25px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px #1f26460d}.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#6547dc,#2784e8,#15a374,#f1a020,#e55378)}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:18px}.num{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:15px;background:#f0ecff;color:var(--p);font-size:21px;font-weight:900}.title h2{font-size:clamp(23px,4vw,33px);line-height:1.35}
+.lead{font-size:18px;color:#424a60}.begin,.note,.warning{margin:20px 0;padding:19px;border-radius:18px}.begin{background:linear-gradient(135deg,#fffbe8,#fff);border:2px solid #efd66c}.note{background:#eef8ff;border:2px solid #cce7ff}.warning{background:#fff1f5;border:2px solid #f2c5d4}.begin h3{color:#795900;margin-bottom:7px}.note strong{color:#1467b5}.warning strong{color:#bd315e}
+.formula{margin:20px 0;padding:20px;text-align:center;border-radius:18px;background:#f1edff;border:2px solid #d8d0ff;color:#5137c7;font-size:clamp(21px,4vw,31px);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.card{padding:20px;border-radius:20px;border:2px solid var(--line)}.card:nth-child(5n+1){background:#f3f0ff;border-color:#d8d0ff}.card:nth-child(5n+2){background:#eef8ff;border-color:#cce7ff}.card:nth-child(5n+3){background:#effbf5;border-color:#c6ead8}.card:nth-child(5n+4){background:#fff7e9;border-color:#ffdda0}.card:nth-child(5n){background:#fff1f6;border-color:#f2c5d5}.card h3{font-size:20px;margin-bottom:7px}
+.balance{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin:24px 0}.pan{padding:22px;border-radius:20px;text-align:center;border:2px solid #d8d0ff;background:#f3f0ff;font-size:24px;font-weight:900}.eq{font-size:34px;font-weight:900;color:var(--p)}
+.example{margin:18px 0;padding:20px;border-radius:18px;background:#fafbff;border:2px solid #dedff4;border-left:6px solid var(--p)}.example.green{background:#f5fffa;border-color:#c9ebdd;border-left-color:var(--g)}.example.orange{background:#fffaf1;border-color:#ffe0ad;border-left-color:var(--o)}.example.red{background:#fff5f7;border-color:#f1ccd7;border-left-color:var(--r)}.label{font-size:14px;font-weight:900;color:var(--p);margin-bottom:8px}.math{font-size:20px;font-weight:900;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.step{padding:18px;border-radius:18px;border:2px solid var(--line)}.step:nth-child(1){background:#f1efff;border-color:#d8d0ff}.step:nth-child(2){background:#eef8ff;border-color:#cce7ff}.step:nth-child(3){background:#fff7e9;border-color:#ffdda1}.step:nth-child(4){background:#effbf4;border-color:#c6ead5}.stepno{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--p);font-weight:900;margin-bottom:12px}.step:nth-child(2) .stepno{background:var(--b)}.step:nth-child(3) .stepno{background:var(--o)}.step:nth-child(4) .stepno{background:var(--g)}
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rule{padding:20px;border-radius:20px;border:2px solid var(--line)}.rule:nth-child(4n+1){background:#f3f0ff;border-color:#d8d0ff}.rule:nth-child(4n+2){background:#eef8ff;border-color:#cce7ff}.rule:nth-child(4n+3){background:#effbf5;border-color:#c6ead8}.rule:nth-child(4n){background:#fff7e9;border-color:#ffdda0}.rule h3{font-size:21px;margin-bottom:8px}
+.flow{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;margin:20px 0}.flowbox{padding:13px 17px;border-radius:14px;background:#fff;border:2px solid #d9ddef;font-weight:900}.arrow{font-size:24px;color:#8b93a7;font-weight:900}
+.question{padding:18px;margin:12px 0;border:1px solid var(--line);border-radius:17px;background:#fff}.qrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.qtext{font-size:18px;font-weight:800}.btn{border:0;padding:9px 14px;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:850;cursor:pointer;white-space:nowrap}.ans{display:none;margin-top:13px;padding:14px;border-radius:12px;background:#ecfbf5;color:#086147;font-weight:750}.ans.show{display:block}
+@media(max-width:850px){.cards,.steps{grid-template-columns:repeat(2,1fr)}.rule-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.section{padding:23px 16px}.hero{padding:35px 22px}.cards,.steps{grid-template-columns:1fr}.balance{grid-template-columns:1fr}.eq{transform:rotate(90deg);text-align:center}.qrow{align-items:flex-start;flex-direction:column}.math{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero"><span class="badge">ધોરણ 8 • ગણિત</span><h1>એક ચલ સુરેખ સમીકરણ</h1><p>“x શું છે?”થી શરૂઆત કરીએ. સમીકરણનો અર્થ, ચલ, અચલ, બંને પક્ષનું સંતુલન, પક્ષાંતર, કૌંસ, અપૂર્ણાંક અને શબ્દપ્રશ્નો — બધું ઘણા ઉકેલેલા ઉદાહરણો સાથે શીખો.</p></section>
+<nav class="nav"><a href="#basic">મૂળભૂત સમજ</a><a href="#solution">ઉકેલ</a><a href="#rules">નિયમો</a><a href="#examples">ઉદાહરણો</a><a href="#brackets">કૌંસ</a><a href="#fractions">અપૂર્ણાંક</a><a href="#words">શબ્દપ્રશ્નો</a><a href="#practice">અભ્યાસ</a></nav>
+
+<section class="section" id="basic">
+<div class="title"><div class="num">1</div><h2>સૌ પ્રથમ: ચલ અને સમીકરણ શું છે?</h2></div>
+<p class="lead">જે સંખ્યાનું મૂલ્ય આપણને ખબર નથી અને જેને શોધવાનું હોય, તેને અક્ષરથી દર્શાવીએ છીએ. આ અક્ષરને <strong>ચલ</strong> કહે છે.</p>
+<div class="cards">
+<div class="card"><h3>x એક ચલ છે</h3><p>x કોઈ અજાણી સંખ્યા દર્શાવે છે. ઉદાહરણ: x + 5 = 12માં xનું મૂલ્ય શોધવાનું છે.</p></div>
+<div class="card"><h3>5, 12 અચલ છે</h3><p>જે સંખ્યાનું મૂલ્ય નક્કી હોય તેને અચલ કહે છે.</p></div>
+<div class="card"><h3>= એટલે સમાન</h3><p>સમાનતાની ડાબી અને જમણી બાજુનું મૂલ્ય સરખું છે.</p></div>
+</div>
+<div class="begin"><h3>એક સરળ વાર્તાથી સમજીએ</h3><p>એક ડબ્બામાં કેટલીક પેન્સિલ છે. તેમાં 5 પેન્સિલ વધુ નાખતાં કુલ 12 થાય છે. ડબ્બામાં શરૂઆતમાં કેટલી પેન્સિલ હતી?</p><div class="math">x + 5 = 12</div><p>અહીં અજાણી પેન્સિલોની સંખ્યા <strong>x</strong> છે.</p></div>
+<div class="balance"><div class="pan">ડાબો પક્ષ<br>x + 5</div><div class="eq">=</div><div class="pan">જમણો પક્ષ<br>12</div></div>
+<div class="note"><strong>તરાજુનો નિયમ:</strong> સમીકરણને સંતુલિત તરાજુ સમજો. એક પક્ષમાં જે ક્રિયા કરો, સમાનતાનું સંતુલન જાળવવા બીજા પક્ષમાં પણ તે જ ક્રિયા કરી શકાય.</div>
+</section>
+
+<section class="section" id="solution">
+<div class="title"><div class="num">2</div><h2>સમીકરણનો ઉકેલ એટલે શું?</h2></div>
+<p class="lead">ચલનું એવું મૂલ્ય જે મૂકવાથી સમીકરણ સાચું બને, તેને સમીકરણનો <strong>ઉકેલ</strong> કહે છે.</p>
+<div class="example"><div class="label">ઉદાહરણ: x + 5 = 12</div><div class="math">x + 5 = 12</div><div class="math">x = 12 − 5</div><div class="math">x = 7</div><p><strong>ચકાસણી:</strong> xની જગ્યાએ 7 મૂકીએ: 7 + 5 = 12 ✓</p></div>
+<div class="formula">ઉદ્દેશ: ચલ xને એકલું પાડવું</div>
+<div class="steps">
+<div class="step"><div class="stepno">1</div><h3>ચલ ઓળખો</h3><p>કયું અક્ષર અજાણી સંખ્યા દર્શાવે છે?</p></div>
+<div class="step"><div class="stepno">2</div><h3>અન્ય પદ દૂર કરો</h3><p>x સાથે જોડાયેલી ક્રિયાની વિરુદ્ધ ક્રિયા કરો.</p></div>
+<div class="step"><div class="stepno">3</div><h3>x એકલું કરો</h3><p>સમીકરણને સરળ કરતાં xનું મૂલ્ય મેળવો.</p></div>
+<div class="step"><div class="stepno">4</div><h3>ચકાસણી કરો</h3><p>મળેલું મૂલ્ય મૂળ સમીકરણમાં મૂકો.</p></div>
+</div>
+</section>
+
+<section class="section" id="rules">
+<div class="title"><div class="num">3</div><h2>પક્ષાંતરના સરળ નિયમો</h2></div>
+<p class="lead">કોઈ પદને સમાનતાની બીજી બાજુ લઈ જતાં તેની ક્રિયા વિરુદ્ધ બને છે. આ “જાદુ” નથી; બંને પક્ષે સમાન વિરુદ્ધ ક્રિયા કરવાનું ટૂંકું લખાણ છે.</p>
+<div class="rule-grid">
+<div class="rule"><h3>+ બીજી બાજુ જાય → −</h3><div class="math">x + 8 = 15</div><div class="math">x = 15 − 8 = 7</div></div>
+<div class="rule"><h3>− બીજી બાજુ જાય → +</h3><div class="math">x − 6 = 10</div><div class="math">x = 10 + 6 = 16</div></div>
+<div class="rule"><h3>× બીજી બાજુ જાય → ÷</h3><div class="math">5x = 35</div><div class="math">x = 35 ÷ 5 = 7</div></div>
+<div class="rule"><h3>÷ બીજી બાજુ જાય → ×</h3><div class="math">x/4 = 6</div><div class="math">x = 6 × 4 = 24</div></div>
+</div>
+<div class="warning"><strong>ખાસ ધ્યાન:</strong> −3x = 15 હોય તો x = 15 ÷ (−3) = −5. ઋણ ચિહ્ન ભૂલશો નહીં.</div>
+</section>
+
+<section class="section" id="examples">
+<div class="title"><div class="num">4</div><h2>સરળથી થોડાં મુશ્કેલ ઉદાહરણો</h2></div>
+<div class="example"><div class="label">ઉદાહરણ 1</div><div class="math">x + 13 = 25</div><div class="math">x = 25 − 13 = 12</div><p>જવાબ: <strong>x = 12</strong></p></div>
+<div class="example green"><div class="label">ઉદાહરણ 2</div><div class="math">x − 9 = 17</div><div class="math">x = 17 + 9 = 26</div><p>જવાબ: <strong>x = 26</strong></p></div>
+<div class="example orange"><div class="label">ઉદાહરણ 3</div><div class="math">7x = 56</div><div class="math">x = 56 ÷ 7 = 8</div><p>જવાબ: <strong>x = 8</strong></p></div>
+<div class="example red"><div class="label">ઉદાહરણ 4</div><div class="math">3x + 5 = 20</div><div class="math">3x = 20 − 5 = 15</div><div class="math">x = 15 ÷ 3 = 5</div><p>ચકાસણી: 3(5)+5 = 20 ✓</p></div>
+<div class="example"><div class="label">ઉદાહરણ 5: ચલ બંને બાજુ</div><div class="math">5x + 3 = 2x + 18</div><div class="math">5x − 2x = 18 − 3</div><div class="math">3x = 15</div><div class="math">x = 5</div></div>
+<div class="example green"><div class="label">ઉદાહરણ 6: ઋણ સંખ્યા</div><div class="math">4x − 7 = −19</div><div class="math">4x = −19 + 7 = −12</div><div class="math">x = −12 ÷ 4 = −3</div></div>
+</section>
+
+<section class="section" id="brackets">
+<div class="title"><div class="num">5</div><h2>કૌંસવાળા સમીકરણો</h2></div>
+<p class="lead">કૌંસ પહેલાંની સંખ્યાનો કૌંસની અંદરના દરેક પદ સાથે ગુણાકાર કરો.</p>
+<div class="formula">a(b + c) = ab + ac</div>
+<div class="example orange"><div class="label">ઉદાહરણ 1</div><div class="math">3(x + 4) = 24</div><div class="math">3x + 12 = 24</div><div class="math">3x = 12</div><div class="math">x = 4</div></div>
+<div class="example green"><div class="label">ઉદાહરણ 2</div><div class="math">2(x − 3) + 5 = 15</div><div class="math">2x − 6 + 5 = 15</div><div class="math">2x − 1 = 15</div><div class="math">2x = 16</div><div class="math">x = 8</div></div>
+<div class="example"><div class="label">ઉદાહરણ 3: બંને બાજુ કૌંસ</div><div class="math">3(x + 2) = 2(x + 7)</div><div class="math">3x + 6 = 2x + 14</div><div class="math">3x − 2x = 14 − 6</div><div class="math">x = 8</div></div>
+</section>
+
+<section class="section" id="fractions">
+<div class="title"><div class="num">6</div><h2>અપૂર્ણાંકવાળા સમીકરણો</h2></div>
+<p class="lead">અપૂર્ણાંક હોય ત્યારે છેદ દૂર કરવા માટે બધા છેદનો LCM લઈ સમગ્ર સમીકરણને તેનાથી ગુણવું સરળ રીત છે.</p>
+<div class="example"><div class="label">ઉદાહરણ 1</div><div class="math">x/5 + 3 = 7</div><div class="math">x/5 = 4</div><div class="math">x = 20</div></div>
+<div class="example green"><div class="label">ઉદાહરણ 2</div><div class="math">x/3 + x/6 = 9</div><p>3 અને 6નો LCM = 6. સમગ્ર સમીકરણને 6થી ગુણીએ.</p><div class="math">2x + x = 54</div><div class="math">3x = 54</div><div class="math">x = 18</div></div>
+<div class="example orange"><div class="label">ઉદાહરણ 3</div><div class="math">(x − 2)/4 = 5</div><div class="math">x − 2 = 20</div><div class="math">x = 22</div></div>
+</section>
+
+<section class="section" id="words">
+<div class="title"><div class="num">7</div><h2>શબ્દપ્રશ્નને સમીકરણમાં કેવી રીતે ફેરવવું?</h2></div>
+<div class="flow"><div class="flowbox">અજાણી સંખ્યા = x</div><div class="arrow">→</div><div class="flowbox">વાક્યને ગણિતમાં લખો</div><div class="arrow">→</div><div class="flowbox">સમીકરણ ઉકેલો</div><div class="arrow">→</div><div class="flowbox">ચકાસો</div></div>
+<div class="example"><div class="label">ઉદાહરણ 1: એક સંખ્યામાં 8 ઉમેરતાં 23 મળે છે.</div><p>સંખ્યા = x માનીએ.</p><div class="math">x + 8 = 23</div><div class="math">x = 15</div><p>જવાબ: <strong>15</strong></p></div>
+<div class="example green"><div class="label">ઉદાહરણ 2: એક સંખ્યાના 3 ગણામાં 5 ઉમેરતાં 26 મળે છે.</div><p>સંખ્યા = x.</p><div class="math">3x + 5 = 26</div><div class="math">3x = 21</div><div class="math">x = 7</div></div>
+<div class="example orange"><div class="label">ઉદાહરણ 3: એક સંખ્યાનો અડધો ભાગ 12 છે.</div><div class="math">x/2 = 12</div><div class="math">x = 24</div></div>
+<div class="example red"><div class="label">ઉદાહરણ 4: પિતાની ઉંમર પુત્રની ઉંમરના 3 ગણા કરતાં 4 વર્ષ વધુ છે. પિતાની ઉંમર 40 વર્ષ છે.</div><p>પુત્રની ઉંમર = x વર્ષ.</p><div class="math">3x + 4 = 40</div><div class="math">3x = 36</div><div class="math">x = 12</div><p>પુત્રની ઉંમર <strong>12 વર્ષ</strong>.</p></div>
+<div class="example"><div class="label">ઉદાહરણ 5: બે ક્રમિક સંખ્યાઓનો સરવાળો 41 છે.</div><p>પહેલી સંખ્યા = x, બીજી = x + 1.</p><div class="math">x + (x + 1) = 41</div><div class="math">2x + 1 = 41</div><div class="math">2x = 40 → x = 20</div><p>સંખ્યાઓ: <strong>20 અને 21</strong>.</p></div>
+</section>
+
+<section class="section" id="practice">
+<div class="title"><div class="num">8</div><h2>હવે તમે ઉકેલો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. x + 17 = 30</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">x = 30 − 17 = <strong>13</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. 6x = 54</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">x = 54 ÷ 6 = <strong>9</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. 4x + 7 = 31</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">4x = 24, તેથી x = <strong>6</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. 7x − 5 = 3x + 19</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">7x − 3x = 19 + 5 → 4x = 24 → <strong>x = 6</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. 5(x − 2) = 35</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">x − 2 = 7 → <strong>x = 9</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">6. x/4 + 3 = 8</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">x/4 = 5 → <strong>x = 20</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">7. એક સંખ્યાના 5 ગણામાંથી 7 ઘટાડતાં 38 મળે છે. સંખ્યા શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">5x − 7 = 38 → 5x = 45 → <strong>x = 9</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">8. બે ક્રમિક સંખ્યાઓનો સરવાળો 63 છે. બંને સંખ્યાઓ શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">x + (x+1)=63 → 2x=62 → x=31. સંખ્યાઓ <strong>31 અને 32</strong>.</div></div>
+</section>
+</main>
+<script>function showA(b){const a=b.closest(".question").querySelector(".ans");a.classList.toggle("show");b.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}</script>
+</body>
+</html>

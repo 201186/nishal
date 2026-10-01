@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 7 ગણિત — રેખા અને ખૂણાઓ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:"Noto Sans Gujarati","Nirmala UI",sans-serif;line-height:1.75}
+.hero{background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;padding:32px 18px 65px}
+.wrap,main{max-width:1080px;margin:auto}.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 15px;font-weight:700}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:12px 0 5px;font-weight:800}.hero p{font-size:18px;margin:0;opacity:.94}
+main{margin-top:-34px;padding:0 15px 45px}.card{background:#fff;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #17203312}
+h2{margin:0 0 14px;color:#6d28d9;font-size:26px}h3{font-size:20px;margin:20px 0 8px;color:#334155}
+.box{border-radius:15px;padding:16px 18px;margin:13px 0}.blue{background:#eff6ff;border-left:6px solid #2563eb}.green{background:#ecfdf5;border-left:6px solid #16a34a}.orange{background:#fff7ed;border-left:6px solid #f97316}.purple{background:#f5f3ff;border-left:6px solid #7c3aed}.red{background:#fff1f2;border-left:6px solid #e11d48}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:17px}
+.example{background:#fafafa;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:12px 0}
+.diagram{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin:14px 0;text-align:center}
+svg{max-width:100%;height:auto}
+.steps{counter-reset:s}.step{display:flex;gap:12px;margin:11px 0}.step:before{counter-increment:s;content:counter(s);min-width:32px;height:32px;border-radius:50%;background:#6d28d9;color:#fff;text-align:center;font-weight:800}
+.question{border:1px solid #dbe2ea;border-radius:15px;padding:15px;margin:12px 0}button{border:0;border-radius:9px;background:#6d28d9;color:#fff;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}.answer{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border-radius:10px}
+.angle-card{display:flex;align-items:center;gap:18px;background:#fafafa;border:1px solid #e5e7eb;border-radius:16px;padding:16px;margin:12px 0}
+.angle-icon{min-width:100px;text-align:center;font-size:54px;color:#6d28d9;font-weight:800}
+.footer{text-align:center;color:#64748b;padding:18px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:20px}.angle-card{display:block}.angle-icon{margin-bottom:8px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<span class="badge">ધોરણ 7 • ગણિત</span>
+<h1>રેખા અને ખૂણાઓ</h1>
+<p>રેખા, રેખાખંડ, કિરણ અને વિવિધ પ્રકારના ખૂણાઓને ચિત્રો અને ઉદાહરણો સાથે શીખો.</p>
+</div>
+</header>
+
+<main>
+
+<section class="card">
+<h2>આ પાઠમાં શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>① બિંદુ</b><br>બિંદુ શું છે?</div>
+<div class="mini"><b>② રેખા</b><br>રેખા, રેખાખંડ અને કિરણ</div>
+<div class="mini"><b>③ રેખાઓના પ્રકાર</b><br>સમાંતર, છેદતી અને લંબ</div>
+<div class="mini"><b>④ ખૂણો</b><br>શિરોબિંદુ અને બાજુઓ</div>
+<div class="mini"><b>⑤ ખૂણાના પ્રકાર</b><br>લઘુ, સમ, ગુરુ અને સરળ</div>
+<div class="mini"><b>⑥ ખૂણાની માપણી</b><br>ડિગ્રી અને પ્રોટ્રેક્ટર</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. બિંદુની સમજ</h2>
+<p>કોઈ સ્થાન દર્શાવવા માટે ભૂમિતિમાં એક નાનું નિશાન કરીએ છીએ તેને <b>બિંદુ</b> કહે છે. બિંદુને સામાન્ય રીતે અંગ્રેજીના મોટા અક્ષરથી નામ આપવામાં આવે છે.</p>
+<div class="diagram">
+<svg width="420" height="100" viewBox="0 0 420 100">
+<circle cx="210" cy="45" r="6" fill="#6d28d9"/>
+<text x="222" y="52" font-size="22" font-weight="700">A</text>
+</svg>
+<p><b>A</b> એક બિંદુ છે.</p>
+</div>
+<div class="box blue"><b>ઉદાહરણ:</b> નકશામાં કોઈ ચોક્કસ સ્થાન બતાવવા માટે બિંદુનો વિચાર કરી શકાય.</div>
+</section>
+
+<section class="card">
+<h2>2. રેખા, રેખાખંડ અને કિરણ</h2>
+
+<h3>રેખા</h3>
+<p>રેખા બંને દિશામાં અનંત સુધી વિસ્તરે છે. તેને બંને છેડે તીરથી દર્શાવીએ છીએ.</p>
+<div class="diagram">
+<svg width="650" height="100" viewBox="0 0 650 100">
+<line x1="55" y1="50" x2="595" y2="50" stroke="#2563eb" stroke-width="5"/>
+<polygon points="35,50 60,38 60,62" fill="#2563eb"/><polygon points="615,50 590,38 590,62" fill="#2563eb"/>
+<text x="315" y="35" font-size="22" font-weight="700">રેખા AB</text>
+<text x="80" y="82" font-size="20">A</text><text x="570" y="82" font-size="20">B</text>
+</svg>
+</div>
+
+<h3>રેખાખંડ</h3>
+<p>રેખાનો બે નિશ્ચિત બિંદુઓ વચ્ચેનો ભાગ <b>રેખાખંડ</b> કહેવાય. તેના બે છેડા હોય છે.</p>
+<div class="diagram">
+<svg width="650" height="100" viewBox="0 0 650 100">
+<line x1="100" y1="50" x2="550" y2="50" stroke="#16a34a" stroke-width="6"/>
+<circle cx="100" cy="50" r="7" fill="#16a34a"/><circle cx="550" cy="50" r="7" fill="#16a34a"/>
+<text x="90" y="82" font-size="20">A</text><text x="540" y="82" font-size="20">B</text>
+</svg>
+</div>
+
+<h3>કિરણ</h3>
+<p>એક છેડેથી શરૂ થઈને એક જ દિશામાં અનંત સુધી વિસ્તરતો ભાગ <b>કિરણ</b> કહેવાય.</p>
+<div class="diagram">
+<svg width="650" height="100" viewBox="0 0 650 100">
+<line x1="100" y1="50" x2="570" y2="50" stroke="#f97316" stroke-width="6"/>
+<circle cx="100" cy="50" r="7" fill="#f97316"/><polygon points="600,50 570,35 570,65" fill="#f97316"/>
+<text x="90" y="82" font-size="20">A</text><text x="560" y="82" font-size="20">B</text>
+</svg>
+</div>
+
+<div class="grid">
+<div class="mini"><b>રેખા</b><br>બંને બાજુ અનંત.</div>
+<div class="mini"><b>રેખાખંડ</b><br>બે નિશ્ચિત છેડા.</div>
+<div class="mini"><b>કિરણ</b><br>એક છેડો, એક દિશામાં અનંત.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>3. રેખાઓના પ્રકાર</h2>
+
+<h3>સમાંતર રેખાઓ</h3>
+<p>બે રેખાઓ એકબીજાને ક્યારેય ન મળે અને તેમની વચ્ચેનું અંતર સમાન રહે તો તે <b>સમાંતર રેખાઓ</b> કહેવાય.</p>
+<div class="diagram">
+<svg width="500" height="150" viewBox="0 0 500 150">
+<line x1="60" y1="45" x2="440" y2="45" stroke="#2563eb" stroke-width="5"/>
+<line x1="60" y1="105" x2="440" y2="105" stroke="#2563eb" stroke-width="5"/>
+<text x="215" y="30" font-size="20">l</text><text x="215" y="138" font-size="20">m</text>
+</svg>
+</div>
+<div class="example">ઉદાહરણ: રેલવેના બે પાટા લગભગ સમાંતર હોય છે.</div>
+
+<h3>છેદતી રેખાઓ</h3>
+<p>બે રેખાઓ એકબીજાને એક બિંદુએ મળે તો તે <b>છેદતી રેખાઓ</b> કહેવાય.</p>
+<div class="diagram">
+<svg width="500" height="150" viewBox="0 0 500 150">
+<line x1="100" y1="125" x2="400" y2="25" stroke="#7c3aed" stroke-width="5"/>
+<line x1="100" y1="25" x2="400" y2="125" stroke="#7c3aed" stroke-width="5"/>
+<circle cx="250" cy="75" r="6" fill="#e11d48"/>
+</svg>
+</div>
+
+<h3>લંબ રેખાઓ</h3>
+<p>બે રેખાઓ 90°ના ખૂણે મળે તો તે <b>લંબ રેખાઓ</b> કહેવાય.</p>
+<div class="diagram">
+<svg width="350" height="180" viewBox="0 0 350 180">
+<line x1="175" y1="25" x2="175" y2="155" stroke="#16a34a" stroke-width="6"/>
+<line x1="70" y1="90" x2="280" y2="90" stroke="#16a34a" stroke-width="6"/>
+<rect x="175" y="90" width="22" height="22" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="205" y="80" font-size="22">90°</text>
+</svg>
+</div>
+</section>
+
+<section class="card">
+<h2>4. ખૂણાની સમજ</h2>
+<p>એક જ બિંદુ પરથી નીકળતી બે કિરણો વચ્ચેનો ફેલાવો <b>ખૂણો</b> કહેવાય.</p>
+<div class="diagram">
+<svg width="400" height="250" viewBox="0 0 400 250">
+<line x1="180" y1="200" x2="180" y2="55" stroke="#2563eb" stroke-width="6"/>
+<line x1="180" y1="200" x2="330" y2="200" stroke="#2563eb" stroke-width="6"/>
+<path d="M180 155 A45 45 0 0 1 225 200" fill="none" stroke="#e11d48" stroke-width="4"/>
+<circle cx="180" cy="200" r="7" fill="#6d28d9"/>
+<text x="160" y="225" font-size="21" font-weight="700">O</text>
+<text x="170" y="45" font-size="20">A</text><text x="335" y="205" font-size="20">B</text>
+<text x="210" y="170" font-size="20">∠AOB</text>
+</svg>
+</div>
+<div class="grid">
+<div class="mini"><b>શિરોબિંદુ</b><br>બંને કિરણોનું સામાન્ય બિંદુ. અહીં O.</div>
+<div class="mini"><b>બાજુઓ</b><br>OA અને OB બે કિરણો.</div>
+<div class="mini"><b>ખૂણાનું નામ</b><br>∠AOB અથવા ∠BOA.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. ખૂણાના પ્રકારો</h2>
+
+<div class="angle-card">
+<div class="angle-icon">∠</div>
+<div><h3>લઘુકોણ (Acute Angle)</h3><p>0° કરતાં મોટો અને 90° કરતાં નાનો ખૂણો.</p><b>ઉદાહરણ: 30°, 45°, 60°</b></div>
+</div>
+
+<div class="angle-card">
+<div class="angle-icon">∟</div>
+<div><h3>સમકોણ (Right Angle)</h3><p>બરાબર 90°નો ખૂણો.</p><b>ઉદાહરણ: 90°</b></div>
+</div>
+
+<div class="angle-card">
+<div class="angle-icon">⌞</div>
+<div><h3>ગુરુકોણ (Obtuse Angle)</h3><p>90° કરતાં મોટો અને 180° કરતાં નાનો ખૂણો.</p><b>ઉદાહરણ: 120°, 150°</b></div>
+</div>
+
+<div class="angle-card">
+<div class="angle-icon">—</div>
+<div><h3>સરળ ખૂણો (Straight Angle)</h3><p>બરાબર 180°નો ખૂણો.</p><b>ઉદાહરણ: 180°</b></div>
+</div>
+
+<div class="angle-card">
+<div class="angle-icon">↻</div>
+<div><h3>પૂર્ણ ખૂણો (Complete Angle)</h3><p>એક સંપૂર્ણ ફેરો એટલે 360°.</p><b>ઉદાહરણ: 360°</b></div>
+</div>
+
+<div class="box orange"><b>યાદ રાખવાની રીત:</b> 90°થી નાનો → લઘુ, 90° → સમ, 90°થી મોટો અને 180°થી નાનો → ગુરુ, 180° → સરળ, 360° → પૂર્ણ.</div>
+</section>
+
+<section class="card">
+<h2>6. ખૂણાની માપણી</h2>
+<p>ખૂણાનું માપ <b>ડિગ્રી (°)</b>માં થાય છે. ખૂણો માપવા માટે <b>પ્રોટ્રેક્ટર</b>નો ઉપયોગ કરીએ છીએ.</p>
+<div class="steps">
+<div class="step">પ્રોટ્રેક્ટરનું કેન્દ્ર ખૂણાના શિરોબિંદુ પર મૂકો.</div>
+<div class="step">પ્રોટ્રેક્ટરની 0° રેખા ખૂણાની એક બાજુ સાથે મેળવો.</div>
+<div class="step">બીજી બાજુ જ્યાં સંખ્યાને મળે ત્યાંનું માપ વાંચો.</div>
+<div class="step">સાચા 0° સ્કેલથી વાંચવાનું ધ્યાન રાખો.</div>
+</div>
+<div class="example"><b>ઉદાહરણ:</b> જો ખૂણાની બીજી બાજુ 60° પર મળે → ખૂણો = <b>60°</b>, એટલે લઘુકોણ.</div>
+</section>
+
+<section class="card">
+<h2>7. ખૂણાઓની સરખામણી</h2>
+<div class="example">35° અને 70° → <b>70° &gt; 35°</b>.</div>
+<div class="example">90° અને 120° → <b>120° &gt; 90°</b>.</div>
+<div class="example">45° અને 45° → <b>45° = 45°</b>.</div>
+<div class="box blue"><b>યુક્તિ:</b> ડિગ્રીનું માપ મોટું એટલે ખૂણો મોટો.</div>
+</section>
+
+<section class="card">
+<h2>8. આસપાસના જીવનમાં ખૂણાઓ</h2>
+<div class="grid">
+<div class="mini"><b>કિતાબનો ખૂણો</b><br>લગભગ સમકોણ</div>
+<div class="mini"><b>ઘડિયાળ</b><br>કાંટાઓ વિવિધ ખૂણાઓ બનાવે છે</div>
+<div class="mini"><b>દરવાજો</b><br>ખુલતાં ખૂણો બને છે</div>
+<div class="mini"><b>રસ્તાનો વળાંક</b><br>દિશામાં ખૂણો બને છે</div>
+<div class="mini"><b>કાતર</b><br>બે બાજુ વચ્ચે ખૂણો</div>
+<div class="mini"><b>ટેબલનો ખૂણો</b><br>લંબ રેખાઓનો વિચાર</div>
+</div>
+</section>
+
+<section class="card">
+<h2>9. Practice ✏️</h2>
+
+<div class="question"><b>1.</b> બે નિશ્ચિત છેડા ધરાવતો રેખાનો ભાગ શું કહેવાય?<button onclick="a('q1')">જવાબ જુઓ</button><div id="q1" class="answer">રેખાખંડ.</div></div>
+
+<div class="question"><b>2.</b> એક છેડેથી શરૂ થઈ એક જ દિશામાં અનંત સુધી જતો ભાગ શું કહેવાય?<button onclick="a('q2')">જવાબ જુઓ</button><div id="q2" class="answer">કિરણ.</div></div>
+
+<div class="question"><b>3.</b> 90°નો ખૂણો કયો પ્રકારનો છે?<button onclick="a('q3')">જવાબ જુઓ</button><div id="q3" class="answer">સમકોણ.</div></div>
+
+<div class="question"><b>4.</b> 45° કયા પ્રકારનો ખૂણો છે?<button onclick="a('q4')">જવાબ જુઓ</button><div id="q4" class="answer">લઘુકોણ.</div></div>
+
+<div class="question"><b>5.</b> 135° કયા પ્રકારનો ખૂણો છે?<button onclick="a('q5')">જવાબ જુઓ</button><div id="q5" class="answer">ગુરુકોણ.</div></div>
+
+<div class="question"><b>6.</b> 180°નો ખૂણો શું કહેવાય?<button onclick="a('q6')">જવાબ જુઓ</button><div id="q6" class="answer">સરળ ખૂણો.</div></div>
+
+<div class="question"><b>7.</b> 360°નો ખૂણો શું કહેવાય?<button onclick="a('q7')">જવાબ જુઓ</button><div id="q7" class="answer">પૂર્ણ ખૂણો.</div></div>
+
+<div class="question"><b>8.</b> 60° અને 90°માંથી મોટો ખૂણો કયો?<button onclick="a('q8')">જવાબ જુઓ</button><div id="q8" class="answer">90°.</div></div>
+</section>
+
+<section class="card">
+<h2>ઝડપી પુનરાવર્તન ⭐</h2>
+<ul>
+<li>બિંદુ કોઈ સ્થાન દર્શાવે છે.</li>
+<li>રેખા બંને દિશામાં અનંત સુધી જાય છે.</li>
+<li>રેખાખંડના બે નિશ્ચિત છેડા હોય છે.</li>
+<li>કિરણનો એક છેડો હોય છે અને તે એક દિશામાં અનંત જાય છે.</li>
+<li>90° = સમકોણ.</li>
+<li>90° કરતાં નાનો = લઘુકોણ.</li>
+<li>90°થી મોટો અને 180°થી નાનો = ગુરુકોણ.</li>
+<li>180° = સરળ ખૂણો.</li>
+<li>360° = પૂર્ણ ખૂણો.</li>
+</ul>
+<div class="box green"><b>મુખ્ય વાત:</b> રેખાના પ્રકારો ઓળખો અને ખૂણાનું માપ જોઈને તેનો પ્રકાર નક્કી કરો.</div>
+</section>
+
+<div class="footer">ધોરણ 7 • ગણિત • રેખા અને ખૂણાઓ</div>
+</main>
+
+<script>
+function a(id){
+ const e=document.getElementById(id);
+ e.style.display=e.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>

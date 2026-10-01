@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>પેટર્નના પ્રકારો | ધોરણ 6 ગણિત | Nishal</title>
+<meta name="description" content="ધોરણ 6 માટે સંખ્યાત્મક પેટર્ન, આકૃતિ પેટર્ન, વધતી-ઘટતી શ્રેણી, ગુણાકાર, વર્ગ, ત્રિકોણાકાર, ફિબોનાકી અને મિશ્ર પેટર્ન ઉદાહરણો સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0} :root{--ink:#20243a;--line:#e5e8f1;--bg:#f6f8fc;--p:#6747dd;--b:#2486e8;--g:#159b70;--o:#ef951e;--r:#e55378}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.page{max-width:1160px;margin:auto;padding:18px 14px 70px}.hero{position:relative;overflow:hidden;padding:48px 34px;border-radius:30px;color:#fff;background:linear-gradient(135deg,#6043d6,#3483e9 55%,#15a579);box-shadow:0 20px 50px #4e3fc72c}.hero:after{content:"● ▲ ■";position:absolute;right:20px;bottom:-25px;font-size:70px;font-weight:900;opacity:.1;transform:rotate(-8deg)}.badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff55;font-weight:900}.hero h1{font-size:clamp(35px,6vw,61px);line-height:1.2;margin:12px 0}.hero p{max-width:850px;font-size:18px}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);padding:9px 14px;border-radius:999px;font-weight:850}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:25px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px #1f26460d}.section:before{content:"";position:absolute;top:0;left:0;width:100%;height:5px;background:linear-gradient(90deg,#6747dd,#2486e8,#15a579,#ef951e,#e55378)}
+.title{display:flex;gap:14px;align-items:center;margin-bottom:18px}.num{width:48px;height:48px;min-width:48px;border-radius:15px;display:grid;place-items:center;background:#f0ecff;color:var(--p);font-size:21px;font-weight:900}.title h2{font-size:clamp(23px,4vw,33px);line-height:1.35}.lead{font-size:18px;color:#424a60}
+.begin,.note,.tip{margin:20px 0;padding:19px;border-radius:18px}.begin{background:#fffbea;border:2px solid #efd66c}.note{background:#eef8ff;border:2px solid #cce7ff}.tip{background:#effbf5;border:2px solid #c6ead8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:20px}.card{padding:20px;border-radius:21px;border:2px solid var(--line)}.card:nth-child(5n+1){background:#f3f0ff;border-color:#d8d0ff}.card:nth-child(5n+2){background:#eef8ff;border-color:#cce7ff}.card:nth-child(5n+3){background:#effbf5;border-color:#c6ead8}.card:nth-child(5n+4){background:#fff7e9;border-color:#ffdda0}.card:nth-child(5n){background:#fff1f6;border-color:#f2c5d5}.card h3{font-size:20px;margin-bottom:8px}
+.pattern{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0;font-size:25px;font-weight:900}.item{min-width:48px;min-height:48px;padding:5px 10px;display:grid;place-items:center;border-radius:13px;background:#fff;border:2px solid #d9ddef}.arrow{color:#9aa1b2}
+.example{margin:18px 0;padding:20px;border-radius:18px;background:#fafbff;border:2px solid #dedff4;border-left:6px solid var(--p)}.example.green{background:#f5fffa;border-color:#c9ebdd;border-left-color:var(--g)}.example.orange{background:#fffaf1;border-color:#ffe0ad;border-left-color:var(--o)}.label{font-size:14px;font-weight:900;color:var(--p)}.math{font-size:21px;font-weight:900;margin:8px 0}
+.visual{overflow:auto;margin:20px 0;padding:22px;border-radius:22px;background:linear-gradient(145deg,#f8f6ff,#eef8ff);border:2px solid #d9d8f4}.visual svg{min-width:680px;width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.rule{padding:20px;border-radius:20px;border:2px solid var(--line)}.rule:nth-child(odd){background:#f3f0ff;border-color:#d8d0ff}.rule:nth-child(even){background:#effbf5;border-color:#c6ead8}
+.table-wrap{overflow:auto;margin:20px 0;border:1px solid var(--line);border-radius:18px}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:13px;border-bottom:1px solid var(--line);text-align:center}th{background:#f1edff;color:#5137c7}td:first-child,th:first-child{text-align:left;font-weight:850}
+.question{padding:18px;margin:12px 0;border:1px solid var(--line);border-radius:17px}.qrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.qtext{font-size:18px;font-weight:850}.btn{border:0;padding:9px 14px;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:850;cursor:pointer}.ans{display:none;margin-top:13px;padding:14px;border-radius:12px;background:#ecfbf5;color:#086147;font-weight:750}.ans.show{display:block}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}@media(max-width:600px){.hero{padding:35px 22px}.section{padding:23px 16px}.cards{grid-template-columns:1fr}.qrow{flex-direction:column;align-items:flex-start}}
+</style></head>
+<body><main class="page">
+<section class="hero"><span class="badge">ધોરણ 6 • ગણિત</span><h1>પેટર્નના પ્રકારો</h1><p>પેટર્ન એટલે શું? નિયમ કેવી રીતે ઓળખવો? સંખ્યાશ્રેણી, આકૃતિ પેટર્ન, રંગ પેટર્ન, વધતી-ઘટતી શ્રેણી, ગુણાકાર, વર્ગ સંખ્યાઓ, ત્રિકોણાકાર અને ફિબોનાકી પેટર્ન — બધું આકૃતિ અને ઘણા ઉદાહરણો સાથે.</p></section>
+<nav class="nav"><a href="#basic">પેટર્ન શું?</a><a href="#number">સંખ્યાશ્રેણી</a><a href="#shape">આકૃતિ પેટર્ન</a><a href="#special">ખાસ પેટર્ન</a><a href="#mixed">મિશ્ર પેટર્ન</a><a href="#rule">નિયમ શોધો</a><a href="#practice">અભ્યાસ</a></nav>
+
+<section class="section" id="basic"><div class="title"><div class="num">1</div><h2>પેટર્ન શું છે?</h2></div><p class="lead">સંખ્યાઓ, આકૃતિઓ, રંગો અથવા વસ્તુઓ કોઈ ચોક્કસ <strong>નિયમ પ્રમાણે</strong> ગોઠવાય અથવા બદલાય તેને પેટર્ન કહે છે.</p>
+<div class="begin"><h3>નિયમ શોધવો એ જ મુખ્ય કામ</h3><p>જેમ કે 2, 4, 6, 8, ... માં દરેક વખતે 2 ઉમેરાય છે. એટલે આગળની સંખ્યા 10. પેટર્ન જોતી વખતે પૂછો: <strong>શું ઉમેરાય છે? શું ઘટે છે? શું ગુણાય છે? કે આકૃતિ કેવી રીતે બદલાય છે?</strong></p></div>
+<div class="cards"><div class="card"><h3>પુનરાવર્તિત પેટર્ન</h3><div class="pattern"><span>●</span><span>▲</span><span>●</span><span>▲</span><span>?</span></div><p>●, ▲ વારંવાર પુનરાવર્તિત થાય છે. જવાબ: ●</p></div><div class="card"><h3>વધતું પેટર્ન</h3><div class="pattern"><span>2</span><span>5</span><span>8</span><span>11</span><span>?</span></div><p>દર વખતે +3. જવાબ: 14</p></div><div class="card"><h3>ઘટતું પેટર્ન</h3><div class="pattern"><span>30</span><span>25</span><span>20</span><span>15</span><span>?</span></div><p>દર વખતે −5. જવાબ: 10</p></div></div></section>
+
+<section class="section" id="number"><div class="title"><div class="num">2</div><h2>જુદી જુદી સંખ્યાશ્રેણીઓ</h2></div>
+<div class="cards">
+<div class="card"><h3>દર વખતે સમાન ઉમેરો</h3><div class="pattern"><span class="item">4</span><span>→</span><span class="item">8</span><span>→</span><span class="item">12</span><span>→</span><span class="item">16</span></div><p>નિયમ: દરેક વખતે <strong>+4</strong>.</p></div>
+<div class="card"><h3>દર વખતે સમાન ઘટાડો</h3><div class="pattern"><span class="item">50</span><span>→</span><span class="item">43</span><span>→</span><span class="item">36</span><span>→</span><span class="item">29</span></div><p>નિયમ: દરેક વખતે <strong>−7</strong>.</p></div>
+<div class="card"><h3>ગુણાકાર શ્રેણી</h3><div class="pattern"><span class="item">3</span><span>→</span><span class="item">6</span><span>→</span><span class="item">12</span><span>→</span><span class="item">24</span></div><p>નિયમ: દરેક વખતે <strong>×2</strong>.</p></div>
+<div class="card"><h3>ભાગાકાર શ્રેણી</h3><div class="pattern"><span class="item">160</span><span>→</span><span class="item">80</span><span>→</span><span class="item">40</span><span>→</span><span class="item">20</span></div><p>નિયમ: દરેક વખતે <strong>÷2</strong>.</p></div>
+<div class="card"><h3>બદલાતો વધારો</h3><div class="pattern"><span class="item">1</span><span>→</span><span class="item">3</span><span>→</span><span class="item">6</span><span>→</span><span class="item">10</span></div><p>+2, +3, +4; આગળ +5 એટલે <strong>15</strong>.</p></div>
+<div class="card"><h3>એકાંતર પેટર્ન</h3><div class="pattern"><span class="item">2</span><span>→</span><span class="item">5</span><span>→</span><span class="item">4</span><span>→</span><span class="item">7</span><span>→</span><span class="item">6</span></div><p>બે અલગ શ્રેણી: 2,4,6 અને 5,7,9.</p></div>
+</div>
+<div class="table-wrap"><table><thead><tr><th>શ્રેણી</th><th>નિયમ</th><th>આગળની બે સંખ્યાઓ</th></tr></thead><tbody><tr><td>7, 14, 21, 28</td><td>+7</td><td>35, 42</td></tr><tr><td>100, 90, 80, 70</td><td>−10</td><td>60, 50</td></tr><tr><td>2, 6, 18, 54</td><td>×3</td><td>162, 486</td></tr><tr><td>243, 81, 27, 9</td><td>÷3</td><td>3, 1</td></tr><tr><td>1, 4, 9, 16, 25</td><td>વર્ગ સંખ્યાઓ</td><td>36, 49</td></tr><tr><td>1, 1, 2, 3, 5, 8</td><td>પાછલી બેનો સરવાળો</td><td>13, 21</td></tr></tbody></table></div></section>
+
+<section class="section" id="shape"><div class="title"><div class="num">3</div><h2>આકૃતિ દ્વારા પેટર્ન સમજીએ</h2></div><p class="lead">પેટર્ન માત્ર સંખ્યામાં જ નહીં, બિંદુઓ, ચોરસ, ત્રિકોણ, રંગ અને ગોઠવણીમાં પણ હોય છે.</p>
+<div class="visual"><svg viewBox="0 0 950 390">
+<g fill="#6547dc"><circle cx="90" cy="120" r="14"/><circle cx="250" cy="120" r="14"/><circle cx="285" cy="120" r="14"/><circle cx="430" cy="120" r="14"/><circle cx="465" cy="120" r="14"/><circle cx="500" cy="120" r="14"/><circle cx="650" cy="120" r="14"/><circle cx="685" cy="120" r="14"/><circle cx="720" cy="120" r="14"/><circle cx="755" cy="120" r="14"/></g>
+<g font-size="21" font-weight="900" text-anchor="middle"><text x="90" y="175">આકૃતિ 1</text><text x="268" y="175">આકૃતિ 2</text><text x="465" y="175">આકૃતિ 3</text><text x="703" y="175">આકૃતિ 4</text></g>
+<g stroke="#2784e8" stroke-width="7" fill="#dceeff"><rect x="55" y="240" width="55" height="55"/><rect x="235" y="240" width="55" height="55"/><rect x="290" y="240" width="55" height="55"/><rect x="425" y="240" width="55" height="55"/><rect x="480" y="240" width="55" height="55"/><rect x="535" y="240" width="55" height="55"/><rect x="650" y="240" width="55" height="55"/><rect x="705" y="240" width="55" height="55"/><rect x="760" y="240" width="55" height="55"/><rect x="815" y="240" width="55" height="55"/></g>
+<g font-size="20" font-weight="900" text-anchor="middle"><text x="82" y="335">1 ચોરસ</text><text x="290" y="335">2 ચોરસ</text><text x="480" y="335">3 ચોરસ</text><text x="760" y="335">4 ચોરસ</text></g></svg></div>
+<div class="example"><div class="label">બિંદુ પેટર્ન</div><div class="math">આકૃતિ 1 → 1 બિંદુ, આકૃતિ 2 → 2, આકૃતિ 3 → 3</div><p>દરેક નવી આકૃતિમાં 1 બિંદુ વધે છે. આકૃતિ 10માં <strong>10 બિંદુ</strong> હશે.</p></div>
+<div class="example green"><div class="label">ચોરસની કતાર</div><p>દરેક નવી આકૃતિમાં એક નવો ચોરસ ઉમેરાય છે. આકૃતિ ક્રમાંક અને ચોરસોની સંખ્યા સમાન છે.</p></div></section>
+
+<section class="section" id="special"><div class="title"><div class="num">4</div><h2>ખાસ સંખ્યાત્મક પેટર્ન</h2></div>
+<div class="grid2">
+<div class="rule"><h3>સમ સંખ્યાઓ</h3><div class="math">2, 4, 6, 8, 10, 12...</div><p>દર વખતે +2. દરેક સંખ્યા 2થી નિઃશેષ ભાગાય.</p></div>
+<div class="rule"><h3>વિષમ સંખ્યાઓ</h3><div class="math">1, 3, 5, 7, 9, 11...</div><p>દર વખતે +2, પરંતુ 2થી નિઃશેષ ભાગાતી નથી.</p></div>
+<div class="rule"><h3>વર્ગ સંખ્યાઓ</h3><div class="math">1, 4, 9, 16, 25, 36...</div><p>1², 2², 3², 4², 5², 6²...</p></div>
+<div class="rule"><h3>ત્રિકોણાકાર સંખ્યાઓ</h3><div class="math">1, 3, 6, 10, 15, 21...</div><p>ક્રમશઃ +2, +3, +4, +5, +6...</p></div>
+<div class="rule"><h3>2ની ઘાતનું પેટર્ન</h3><div class="math">1, 2, 4, 8, 16, 32...</div><p>દર વખતે ×2.</p></div>
+<div class="rule"><h3>ફિબોનાકી પ્રકાર</h3><div class="math">1, 1, 2, 3, 5, 8, 13...</div><p>દરેક નવી સંખ્યા = તેની પહેલાંની બે સંખ્યાનો સરવાળો.</p></div>
+</div>
+<div class="visual"><svg viewBox="0 0 900 430">
+<g fill="#e55378"><circle cx="100" cy="70" r="12"/></g>
+<g fill="#2784e8"><circle cx="280" cy="55" r="12"/><circle cx="255" cy="95" r="12"/><circle cx="305" cy="95" r="12"/></g>
+<g fill="#15966d"><circle cx="500" cy="40" r="12"/><circle cx="475" cy="80" r="12"/><circle cx="525" cy="80" r="12"/><circle cx="450" cy="120" r="12"/><circle cx="500" cy="120" r="12"/><circle cx="550" cy="120" r="12"/></g>
+<g fill="#ef951e"><circle cx="735" cy="25" r="12"/><circle cx="710" cy="65" r="12"/><circle cx="760" cy="65" r="12"/><circle cx="685" cy="105" r="12"/><circle cx="735" cy="105" r="12"/><circle cx="785" cy="105" r="12"/><circle cx="660" cy="145" r="12"/><circle cx="710" cy="145" r="12"/><circle cx="760" cy="145" r="12"/><circle cx="810" cy="145" r="12"/></g>
+<g font-size="21" font-weight="900" text-anchor="middle"><text x="100" y="200">1</text><text x="280" y="200">3</text><text x="500" y="200">6</text><text x="735" y="200">10</text></g>
+<text x="450" y="270" text-anchor="middle" font-size="28" font-weight="900" fill="#5137c7">1, 3, 6, 10, 15...</text><text x="450" y="315" text-anchor="middle" font-size="22" font-weight="800">+2, પછી +3, પછી +4, પછી +5...</text>
+</svg></div></section>
+
+<section class="section" id="mixed"><div class="title"><div class="num">5</div><h2>મિશ્ર અને થોડાં પડકારરૂપ પેટર્ન</h2></div>
+<div class="example"><div class="label">ઉદાહરણ 1</div><div class="math">2, 5, 10, 17, 26, ?</div><p>ફરક જુઓ: +3, +5, +7, +9. આગળ +11.</p><div class="math">26 + 11 = 37</div></div>
+<div class="example green"><div class="label">ઉદાહરણ 2</div><div class="math">3, 6, 5, 10, 9, 18, ?</div><p>એકાંતરે ×2 અને −1: 3×2=6, 6−1=5, 5×2=10...</p><div class="math">18 − 1 = 17</div></div>
+<div class="example orange"><div class="label">ઉદાહરણ 3</div><div class="math">1, 4, 10, 19, 31, ?</div><p>ફરક: +3, +6, +9, +12. આગળ +15.</p><div class="math">31 + 15 = 46</div></div>
+<div class="example"><div class="label">ઉદાહરણ 4</div><div class="math">100, 50, 25, 12.5, ?</div><p>દર વખતે ÷2. જવાબ: <strong>6.25</strong>.</p></div></section>
+
+<section class="section" id="rule"><div class="title"><div class="num">6</div><h2>કોઈપણ પેટર્નનો નિયમ કેવી રીતે શોધવો?</h2></div>
+<div class="cards"><div class="card"><h3>1. ફરક તપાસો</h3><p>પાસપાસેની સંખ્યાઓ વચ્ચે કેટલો વધારો કે ઘટાડો છે?</p></div><div class="card"><h3>2. ગુણાકાર તપાસો</h3><p>દરેક સંખ્યા અગાઉની સંખ્યાની 2, 3 કે અન્ય ગણી છે?</p></div><div class="card"><h3>3. એકાંતર પદ જુઓ</h3><p>1લું, 3જું, 5મું અને 2જું, 4થું, 6ઠ્ઠું અલગ શ્રેણી હોઈ શકે.</p></div><div class="card"><h3>4. ફરકનો પણ ફરક</h3><p>ફરક 2, 4, 6, 8 જેવી પોતાની પેટર્ન બનાવી શકે.</p></div><div class="card"><h3>5. આકૃતિ ગણો</h3><p>દરેક પગથિયામાં કેટલા બિંદુ, લાકડીઓ કે ચોરસ ઉમેરાય છે?</p></div><div class="card"><h3>6. નિયમ ચકાસો</h3><p>મળેલો નિયમ દરેક પદ પર સાચો પડે છે કે નહીં તે તપાસો.</p></div></div>
+<div class="tip"><strong>સારી ટેવ:</strong> માત્ર જવાબ ન શોધો. “મારો નિયમ શું છે?” તે એક વાક્યમાં લખો. ઉદાહરણ: “દરેક પદમાં 5 ઉમેરાય છે.”</div></section>
+
+<section class="section" id="practice"><div class="title"><div class="num">7</div><h2>હવે તમે પેટર્ન શોધો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. 5, 10, 15, 20, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">દર વખતે +5. જવાબ: <strong>25</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. 81, 27, 9, 3, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">દર વખતે ÷3. જવાબ: <strong>1</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. 1, 4, 9, 16, 25, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">વર્ગ સંખ્યાઓ: 1²,2²,3²,4²,5²; આગળ 6² = <strong>36</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. 2, 3, 5, 8, 13, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">પાછલી બે સંખ્યાનો સરવાળો: 8+13 = <strong>21</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. 4, 8, 7, 14, 13, 26, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">એકાંતરે ×2 અને −1. 26−1 = <strong>25</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">6. 3, 7, 13, 21, 31, ?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">ફરક +4,+6,+8,+10; આગળ +12. 31+12 = <strong>43</strong>.</div></div>
+</section></main>
+<script>function showA(b){const a=b.closest(".question").querySelector(".ans");a.classList.toggle("show");b.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}</script>
+</body></html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 7 ગણિત — માહિતીનું નિયમન</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:"Noto Sans Gujarati","Nirmala UI",sans-serif;line-height:1.75}
+.hero{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;padding:32px 18px 65px}
+.wrap,main{max-width:1080px;margin:auto}.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 15px;font-weight:700}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:12px 0 5px;font-weight:800}.hero p{font-size:18px;margin:0;opacity:.94}
+main{margin-top:-34px;padding:0 15px 45px}.card{background:#fff;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #17203312}
+h2{margin:0 0 14px;color:#0f766e;font-size:26px}h3{font-size:20px;margin:20px 0 8px;color:#334155}
+.box{border-radius:15px;padding:16px 18px;margin:13px 0}.blue{background:#eff6ff;border-left:6px solid #2563eb}.green{background:#ecfdf5;border-left:6px solid #16a34a}.orange{background:#fff7ed;border-left:6px solid #f97316}.purple{background:#f5f3ff;border-left:6px solid #7c3aed}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:17px}
+.example{background:#fafafa;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:12px 0}
+table{width:100%;border-collapse:collapse;margin:14px 0;background:#fff}th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}th{background:#e0f2fe;font-weight:800}
+.bar-area{display:flex;align-items:flex-end;gap:24px;height:280px;padding:20px 20px 0;border-left:2px solid #475569;border-bottom:2px solid #475569;background:repeating-linear-gradient(to top,#f8fafc 0,#f8fafc 39px,#e2e8f0 40px)}
+.bar{width:70px;background:#2563eb;border-radius:8px 8px 0 0;position:relative}.bar span{position:absolute;top:-30px;left:0;width:100%;text-align:center;font-weight:800}.bar label{position:absolute;bottom:-36px;left:0;width:100%;text-align:center;font-weight:700}
+.question{border:1px solid #dbe2ea;border-radius:15px;padding:15px;margin:12px 0}button{border:0;border-radius:9px;background:#0f766e;color:#fff;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}.answer{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border-radius:10px}
+.steps{counter-reset:s}.step{display:flex;gap:12px;margin:11px 0}.step:before{counter-increment:s;content:counter(s);min-width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;text-align:center;font-weight:800}
+.footer{text-align:center;color:#64748b;padding:18px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:20px}.bar-area{gap:10px}.bar{width:48px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<span class="badge">ધોરણ 7 • ગણિત</span>
+<h1>માહિતીનું નિયમન</h1>
+<p>માહિતી એકત્ર કરવી, કોષ્ટકમાં ગોઠવવી, આલેખ દ્વારા રજૂ કરવી અને તેમાંથી તારણ કાઢવું શીખો.</p>
+</div>
+</header>
+
+<main>
+
+<section class="card">
+<h2>આ પાઠમાં શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>① માહિતી</b><br>માહિતી શું છે?</div>
+<div class="mini"><b>② માહિતી એકત્ર કરવી</b><br>પ્રશ્ન પૂછીને માહિતી મેળવવી</div>
+<div class="mini"><b>③ આવૃત્તિ</b><br>કેટલી વાર ઘટના બની?</div>
+<div class="mini"><b>④ કોષ્ટક</b><br>માહિતીને ગોઠવવી</div>
+<div class="mini"><b>⑤ સ્તંભ આલેખ</b><br>માહિતીનું દૃશ્ય સ્વરૂપ</div>
+<div class="mini"><b>⑥ તારણ</b><br>આલેખ પરથી જવાબ શોધવો</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. માહિતી એટલે શું?</h2>
+<p>કોઈ વિષય વિશે એકત્ર કરવામાં આવેલી સંખ્યાઓ, જવાબો અથવા હકીકતોને <b>માહિતી</b> કહી શકાય.</p>
+<div class="example"><b>ઉદાહરણ:</b> એક વર્ગમાં વિદ્યાર્થીઓને પૂછ્યું કે તેમને કઈ રમત ગમે છે.</div>
+<div class="box blue">
+<b>જવાબ:</b> ક્રિકેટ, ક્રિકેટ, ફૂટબોલ, ક્રિકેટ, કબડ્ડી, ફૂટબોલ, ક્રિકેટ...
+<br>આ બધા જવાબો મળીને આપણી <b>માહિતી</b> બને છે.
+</div>
+</section>
+
+<section class="card">
+<h2>2. માહિતી કેવી રીતે એકત્ર કરીએ?</h2>
+<p>માહિતી મેળવવા માટે વિદ્યાર્થીઓને પ્રશ્ન પૂછી શકાય અને મળેલા જવાબો નોંધવામાં આવે.</p>
+<div class="example"><b>પ્રશ્ન:</b> “તમને કઈ રમત સૌથી વધુ ગમે છે?”</div>
+<div class="steps">
+<div class="step">પ્રશ્ન નક્કી કરો.</div>
+<div class="step">દરેક વિદ્યાર્થી પાસેથી જવાબ મેળવો.</div>
+<div class="step">બધા જવાબો નોંધો.</div>
+<div class="step">સમાન જવાબોને ગણીને ગોઠવો.</div>
+</div>
+<div class="box green"><b>ઉદાહરણ:</b> 10 વિદ્યાર્થીઓમાંથી 6ને ક્રિકેટ, 3ને ફૂટબોલ અને 1ને કબડ્ડી ગમે છે.</div>
+</section>
+
+<section class="card">
+<h2>3. આવૃત્તિ (Frequency)</h2>
+<p>કોઈ ચોક્કસ જવાબ અથવા ઘટના <b>કેટલી વાર</b> આવે તેને તેની આવૃત્તિ કહી શકાય.</p>
+<table>
+<tr><th>રમત</th><th>વિદ્યાર્થીઓની સંખ્યા</th></tr>
+<tr><td>ક્રિકેટ</td><td>6</td></tr>
+<tr><td>ફૂટબોલ</td><td>3</td></tr>
+<tr><td>કબડ્ડી</td><td>1</td></tr>
+</table>
+<div class="box orange"><b>અહીં ક્રિકેટની આવૃત્તિ = 6</b>, કારણ કે 6 વિદ્યાર્થીઓએ ક્રિકેટ પસંદ કરી.</div>
+</section>
+
+<section class="card">
+<h2>4. આવૃત્તિ કોષ્ટક બનાવીએ</h2>
+<p>મોટી માહિતી વાંચવી મુશ્કેલ હોય ત્યારે તેને કોષ્ટકમાં ગોઠવવાથી સમજવામાં સરળતા રહે છે.</p>
+<table>
+<tr><th>દિવસ</th><th>વરસાદ (મીમી)</th></tr>
+<tr><td>સોમવાર</td><td>10</td></tr>
+<tr><td>મંગળવાર</td><td>20</td></tr>
+<tr><td>બુધવાર</td><td>5</td></tr>
+<tr><td>ગુરુવાર</td><td>25</td></tr>
+<tr><td>શુક્રવાર</td><td>15</td></tr>
+</table>
+<div class="box purple"><b>તારણ:</b> સૌથી વધુ વરસાદ ગુરુવારે થયો — 25 મીમી.</div>
+</section>
+
+<section class="card">
+<h2>5. ચિત્ર દ્વારા માહિતી</h2>
+<p>માહિતીને ચિત્રો અથવા પ્રતીકો વડે પણ રજૂ કરી શકાય છે. તેને <b>ચિત્રાલેખ</b> તરીકે સમજાવી શકાય.</p>
+<div class="example">
+<b>એક ★ = 2 વિદ્યાર્થીઓ</b>
+<br><br>
+ક્રિકેટ: ★ ★ ★ = 6 વિદ્યાર્થીઓ
+<br>
+ફૂટબોલ: ★ ★ = 4 વિદ્યાર્થીઓ
+<br>
+કબડ્ડી: ★ = 2 વિદ્યાર્થીઓ
+</div>
+<div class="box blue"><b>ધ્યાન આપો:</b> એક પ્રતીક કેટલા વિદ્યાર્થીઓ અથવા વસ્તુઓ દર્શાવે છે તે પહેલા સમજવું જરૂરી છે.</div>
+</section>
+
+<section class="card">
+<h2>6. સ્તંભ આલેખ (Bar Graph)</h2>
+<p>વિવિધ જૂથોની સંખ્યાની સરખામણી કરવા માટે સ્તંભ આલેખ ખૂબ ઉપયોગી છે.</p>
+
+<div class="bar-area">
+<div class="bar" style="height:210px"><span>6</span><label>ક્રિકેટ</label></div>
+<div class="bar" style="height:140px"><span>4</span><label>ફૂટબોલ</label></div>
+<div class="bar" style="height:70px"><span>2</span><label>કબડ્ડી</label></div>
+<div class="bar" style="height:175px"><span>5</span><label>ખો-ખો</label></div>
+</div>
+
+<div class="box green">
+<b>આ આલેખમાંથી:</b><br>
+• ક્રિકેટ સૌથી વધુ પસંદ કરવામાં આવી.<br>
+• કબડ્ડી સૌથી ઓછી પસંદ કરવામાં આવી.<br>
+• ક્રિકેટ અને કબડ્ડી વચ્ચેનો તફાવત = 6 − 2 = <b>4</b>.
+</div>
+</section>
+
+<section class="card">
+<h2>7. સ્તંભ આલેખ વાંચવાની રીત</h2>
+<div class="steps">
+<div class="step">આલેખનું શીર્ષક વાંચો.</div>
+<div class="step">આડી અને ઊભી ધરી પર શું દર્શાવ્યું છે તે જુઓ.</div>
+<div class="step">સ્કેલ તપાસો.</div>
+<div class="step">દરેક સ્તંભની ઊંચાઈ વાંચો.</div>
+<div class="step">માહિતી વચ્ચે સરખામણી કરો.</div>
+</div>
+<div class="box orange"><b>મહત્વનું:</b> જો સ્કેલ 1 ખાનું = 5 વસ્તુ હોય, તો 4 ખાના = 20 વસ્તુ. માત્ર ખાના ગણીને જવાબ ન આપવો.</div>
+</section>
+
+<section class="card">
+<h2>8. ઉદાહરણ — આલેખમાંથી પ્રશ્નો</h2>
+<table>
+<tr><th>વિષય</th><th>વિદ્યાર્થીઓ</th></tr>
+<tr><td>ગુજરાતી</td><td>12</td></tr>
+<tr><td>ગણિત</td><td>18</td></tr>
+<tr><td>વિજ્ઞાન</td><td>15</td></tr>
+<tr><td>સામાજિક વિજ્ઞાન</td><td>10</td></tr>
+</table>
+<div class="example"><b>પ્રશ્ન 1:</b> કયા વિષયમાં સૌથી વધુ વિદ્યાર્થીઓ છે?<br><b>જવાબ:</b> ગણિત — 18.</div>
+<div class="example"><b>પ્રશ્ન 2:</b> ગણિત અને સામાજિક વિજ્ઞાન વચ્ચે કેટલો તફાવત?<br><b>જવાબ:</b> 18 − 10 = <b>8</b>.</div>
+<div class="example"><b>પ્રશ્ન 3:</b> ગુજરાતી અને વિજ્ઞાનના વિદ્યાર્થીઓ મળીને કેટલા?<br><b>જવાબ:</b> 12 + 15 = <b>27</b>.</div>
+</section>
+
+<section class="card">
+<h2>9. સરેરાશ — સરળ ઉદાહરણ</h2>
+<p>કેટલીક માહિતીનો એક પ્રતિનિધિ મૂલ્ય જાણવા માટે સરેરાશનો ઉપયોગ થાય છે.</p>
+<div class="example" style="text-align:center;font-size:22px">
+આંકડા: <b>4, 6, 8</b><br>
+સરવાળો = 4 + 6 + 8 = 18<br>
+કુલ સંખ્યા = 3<br>
+સરેરાશ = 18 ÷ 3 = <b>6</b>
+</div>
+<div class="box blue"><b>નિયમ:</b> સરેરાશ = તમામ મૂલ્યોનો સરવાળો ÷ મૂલ્યોની કુલ સંખ્યા.</div>
+</section>
+
+<section class="card">
+<h2>10. માહિતીમાંથી તારણ કાઢવું</h2>
+<p>કોષ્ટક અથવા આલેખ જોયા પછી આપણે “સૌથી વધુ”, “સૌથી ઓછું”, “તફાવત”, “કુલ” જેવી માહિતી શોધી શકીએ છીએ.</p>
+<div class="grid">
+<div class="mini"><b>સૌથી વધુ</b><br>સૌથી મોટી સંખ્યા શોધો.</div>
+<div class="mini"><b>સૌથી ઓછું</b><br>સૌથી નાની સંખ્યા શોધો.</div>
+<div class="mini"><b>તફાવત</b><br>મોટી − નાની.</div>
+<div class="mini"><b>કુલ</b><br>બધી સંખ્યાઓનો સરવાળો.</div>
+<div class="mini"><b>સરખામણી</b><br>બે સંખ્યાઓ જુઓ.</div>
+<div class="mini"><b>સરેરાશ</b><br>સરવાળો ÷ કુલ સંખ્યા.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>11. Practice ✏️</h2>
+
+<div class="question"><b>1.</b> માહિતી એટલે શું?<button onclick="a('q1')">જવાબ જુઓ</button><div id="q1" class="answer">કોઈ વિષય વિશે એકત્ર કરવામાં આવેલી સંખ્યાઓ, જવાબો અથવા હકીકતોને માહિતી કહી શકાય.</div></div>
+
+<div class="question"><b>2.</b> “ક્રિકેટ” શબ્દ 7 વખત આવે છે. તેની આવૃત્તિ કેટલી?<button onclick="a('q2')">જવાબ જુઓ</button><div id="q2" class="answer">7.</div></div>
+
+<div class="question"><b>3.</b> 5, 8, 7, 10માંથી સૌથી મોટી સંખ્યા કઈ?<button onclick="a('q3')">જવાબ જુઓ</button><div id="q3" class="answer">10.</div></div>
+
+<div class="question"><b>4.</b> 5, 8, 7, 10માંથી સૌથી નાની સંખ્યા કઈ?<button onclick="a('q4')">જવાબ જુઓ</button><div id="q4" class="answer">5.</div></div>
+
+<div class="question"><b>5.</b> 12 અને 7 વચ્ચેનો તફાવત કેટલો?<button onclick="a('q5')">જવાબ જુઓ</button><div id="q5" class="answer">12 − 7 = 5.</div></div>
+
+<div class="question"><b>6.</b> 4, 6 અને 8ની સરેરાશ કેટલી?<button onclick="a('q6')">જવાબ જુઓ</button><div id="q6" class="answer">(4 + 6 + 8) ÷ 3 = 18 ÷ 3 = 6.</div></div>
+
+<div class="question"><b>7.</b> જો 1 ★ = 5 વિદ્યાર્થીઓ હોય, તો ★ ★ ★ કેટલા વિદ્યાર્થીઓ?<button onclick="a('q7')">જવાબ જુઓ</button><div id="q7" class="answer">3 × 5 = 15 વિદ્યાર્થીઓ.</div></div>
+
+<div class="question"><b>8.</b> ગણિતમાં 18 અને સામાજિક વિજ્ઞાનમાં 10 વિદ્યાર્થીઓ છે. તફાવત કેટલો?<button onclick="a('q8')">જવાબ જુઓ</button><div id="q8" class="answer">18 − 10 = 8 વિદ્યાર્થીઓ.</div></div>
+</section>
+
+<section class="card">
+<h2>ઝડપી પુનરાવર્તન ⭐</h2>
+<ul>
+<li>માહિતી એટલે એકત્ર કરેલી સંખ્યાઓ, જવાબો અથવા હકીકતો.</li>
+<li>કોઈ જવાબ કેટલી વાર આવે તેને આવૃત્તિ કહેવાય.</li>
+<li>માહિતીને કોષ્ટકમાં ગોઠવવાથી સમજવામાં સરળતા રહે છે.</li>
+<li>ચિત્રાલેખમાં પ્રતીકનું મૂલ્ય જાણવું જરૂરી છે.</li>
+<li>સ્તંભ આલેખમાં સ્કેલ ખાસ ધ્યાનથી વાંચવો.</li>
+<li>તફાવત = મોટી સંખ્યા − નાની સંખ્યા.</li>
+<li>સરેરાશ = સરવાળો ÷ કુલ સંખ્યા.</li>
+</ul>
+<div class="box green"><b>મુખ્ય વાત:</b> કોઈપણ કોષ્ટક અથવા આલેખ જોઈને પહેલા “શું દર્શાવ્યું છે?”, “સ્કેલ શું છે?” અને “કઈ સંખ્યા કેટલી છે?” તે સમજો, પછી ગણતરી કરો.</div>
+</section>
+
+<div class="footer">ધોરણ 7 • ગણિત • માહિતીનું નિયમન</div>
+</main>
+
+<script>
+function a(id){
+ const e=document.getElementById(id);
+ e.style.display=e.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>

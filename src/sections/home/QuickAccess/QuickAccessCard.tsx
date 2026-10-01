@@ -47,7 +47,7 @@ export default function QuickAccessCard({
       </p>
 
       <div className="mt-6 flex items-center gap-2 font-semibold text-blue-600">
-        Explore
+        જુઓ 
 
         <ArrowRight
           size={18}

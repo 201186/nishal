@@ -11,40 +11,40 @@ export default function HeroImage() {
         </div>
 
         <h3 className="mt-4 text-center text-xl font-bold text-slate-900 lg:text-2xl">
-          Learn While Playing
+          રમત દ્વારા શીખો
         </h3>
 
         <p className="mx-auto mt-2 max-w-sm text-center text-sm leading-6 text-slate-600 lg:text-base">
-          Interactive educational games for Gujarati, Maths, English,
-          Science and more.
+          ગુજરાતી, ગણિત, અંગ્રેજી, વિજ્ઞાન અને અન્ય વિષયો માટેની
+          ઇન્ટરએક્ટિવ શૈક્ષણિક રમતો દ્વારા મજા સાથે શીખો.
         </p>
 
         <div className="mt-5 grid grid-cols-2 gap-3">
           <div className="rounded-xl bg-blue-50 p-3 text-center">
             <div className="text-2xl lg:text-3xl">🧠</div>
             <p className="mt-1.5 text-sm font-medium">
-              Brain Games
+              બુદ્ધિ રમતો
             </p>
           </div>
 
           <div className="rounded-xl bg-green-50 p-3 text-center">
             <div className="text-2xl lg:text-3xl">📚</div>
             <p className="mt-1.5 text-sm font-medium">
-              Learning
+              શીખવાની રમતો
             </p>
           </div>
 
           <div className="rounded-xl bg-orange-50 p-3 text-center">
             <div className="text-2xl lg:text-3xl">➕</div>
             <p className="mt-1.5 text-sm font-medium">
-              Maths
+              ગણિત
             </p>
           </div>
 
           <div className="rounded-xl bg-purple-50 p-3 text-center">
             <div className="text-2xl lg:text-3xl">🔤</div>
             <p className="mt-1.5 text-sm font-medium">
-              Language
+              ભાષા
             </p>
           </div>
         </div>

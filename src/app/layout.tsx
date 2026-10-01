@@ -9,8 +9,36 @@ const geist = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Nishal",
-  description: "Modern Education Platform",
+  metadataBase: new URL("https://nishal.org"),
+
+  title: {
+    default: "Nishal – Educational Resources",
+    template: "%s | Nishal",
+  },
+
+  description:
+    "Explore educational content, learning activities, educational games, and articles for students and teachers.",
+
+  robots: {
+    index: true,
+    follow: true,
+  },
+
+  openGraph: {
+    title: "Nishal – Educational Resources",
+    description:
+      "Explore educational content, learning activities, educational games, and articles for students and teachers.",
+    url: "https://nishal.org",
+    siteName: "Nishal",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Nishal – Educational Resources",
+    description:
+      "Explore educational content, learning activities, educational games, and articles for students and teachers.",
+  },
 };
 
 export default function RootLayout({
@@ -21,9 +49,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={geist.className}>
-        <StandardProvider>
-          {children}
-        </StandardProvider>
+        <StandardProvider>{children}</StandardProvider>
       </body>
     </html>
   );

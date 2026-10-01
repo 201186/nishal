@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 7 ગણિત — ત્રિકોણ અને તેના ગુણધર્મો</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#172033;font-family:"Noto Sans Gujarati","Nirmala UI",sans-serif;line-height:1.75}
+.hero{background:linear-gradient(135deg,#db2777,#7c3aed);color:#fff;padding:32px 18px 65px}
+.wrap,main{max-width:1080px;margin:auto}.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 15px;font-weight:700}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:12px 0 5px;font-weight:800}.hero p{font-size:18px;margin:0;opacity:.94}
+main{margin-top:-34px;padding:0 15px 45px}.card{background:#fff;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #17203312}
+h2{margin:0 0 14px;color:#be185d;font-size:26px}h3{font-size:20px;margin:20px 0 8px;color:#334155}
+.box{border-radius:15px;padding:16px 18px;margin:13px 0}.blue{background:#eff6ff;border-left:6px solid #2563eb}.green{background:#ecfdf5;border-left:6px solid #16a34a}.orange{background:#fff7ed;border-left:6px solid #f97316}.purple{background:#f5f3ff;border-left:6px solid #7c3aed}.pink{background:#fdf2f8;border-left:6px solid #db2777}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:17px}
+.example{background:#fafafa;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:12px 0}
+.diagram{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin:14px 0;text-align:center}
+table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #cbd5e1;padding:10px;text-align:center}th{background:#fce7f3}
+.steps{counter-reset:s}.step{display:flex;gap:12px;margin:11px 0}.step:before{counter-increment:s;content:counter(s);min-width:32px;height:32px;border-radius:50%;background:#be185d;color:#fff;text-align:center;font-weight:800}
+.question{border:1px solid #dbe2ea;border-radius:15px;padding:15px;margin:12px 0}button{border:0;border-radius:9px;background:#be185d;color:#fff;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}.answer{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border-radius:10px}
+.footer{text-align:center;color:#64748b;padding:18px}
+@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<span class="badge">ધોરણ 7 • ગણિત</span>
+<h1>ત્રિકોણ અને તેના ગુણધર્મો</h1>
+<p>ત્રિકોણના પ્રકારો, બાજુઓ, ખૂણાઓ અને મહત્વના ગુણધર્મોને ચિત્રો તથા ઉદાહરણો સાથે શીખો.</p>
+</div>
+</header>
+
+<main>
+
+<section class="card">
+<h2>આ પાઠમાં શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>① ત્રિકોણ</b><br>ત્રિકોણની મૂળભૂત સમજ</div>
+<div class="mini"><b>② ત્રિકોણના ભાગો</b><br>શિરોબિંદુ, બાજુ અને ખૂણા</div>
+<div class="mini"><b>③ બાજુ પ્રમાણે પ્રકાર</b><br>સમબાજુ, સમદ્વિબાજુ, વિષમબાજુ</div>
+<div class="mini"><b>④ ખૂણા પ્રમાણે પ્રકાર</b><br>લઘુકોણ, સમકોણ, ગુરુકોણ</div>
+<div class="mini"><b>⑤ ખૂણાઓનો ગુણધર્મ</b><br>ત્રણ આંતરિક ખૂણાનો સરવાળો</div>
+<div class="mini"><b>⑥ Practice</b><br>ઉદાહરણો અને પ્રશ્નો</div>
+</div>
+</section>
+
+<section class="card">
+<h2>1. ત્રિકોણ એટલે શું?</h2>
+<p>ત્રણ રેખાખંડોથી બનેલી બંધ આકૃતિને <b>ત્રિકોણ</b> કહે છે.</p>
+<div class="diagram">
+<svg width="420" height="260" viewBox="0 0 420 260">
+<polygon points="210,35 70,215 350,215" fill="#fce7f3" stroke="#be185d" stroke-width="6"/>
+<circle cx="210" cy="35" r="6" fill="#be185d"/><circle cx="70" cy="215" r="6" fill="#be185d"/><circle cx="350" cy="215" r="6" fill="#be185d"/>
+<text x="202" y="25" font-size="23" font-weight="700">A</text>
+<text x="48" y="240" font-size="23" font-weight="700">B</text>
+<text x="355" y="240" font-size="23" font-weight="700">C</text>
+<text x="188" y="150" font-size="22">△ABC</text>
+</svg>
+</div>
+<div class="box blue"><b>યાદ રાખો:</b> ત્રિકોણમાં 3 બાજુ, 3 શિરોબિંદુ અને 3 આંતરિક ખૂણા હોય છે.</div>
+</section>
+
+<section class="card">
+<h2>2. ત્રિકોણના ભાગો</h2>
+<div class="grid">
+<div class="mini"><b>બાજુ</b><br>ત્રિકોણ બનાવતા ત્રણ રેખાખંડ. △ABCમાં AB, BC અને CA.</div>
+<div class="mini"><b>શિરોબિંદુ</b><br>બે બાજુઓ જ્યાં મળે તે બિંદુ. A, B અને C.</div>
+<div class="mini"><b>ખૂણો</b><br>બે બાજુઓ વચ્ચે બનેલો ખૂણો. ∠A, ∠B અને ∠C.</div>
+</div>
+<div class="example"><b>ઉદાહરણ:</b> △ABCમાં ત્રણ બાજુઓ = AB, BC, CA અને ત્રણ ખૂણાઓ = ∠A, ∠B, ∠C.</div>
+</section>
+
+<section class="card">
+<h2>3. બાજુઓ પ્રમાણે ત્રિકોણના પ્રકાર</h2>
+
+<h3>સમબાજુ ત્રિકોણ</h3>
+<p>જે ત્રિકોણની ત્રણેય બાજુઓ સમાન હોય તેને <b>સમબાજુ ત્રિકોણ</b> કહે છે.</p>
+<div class="diagram">
+<svg width="300" height="210" viewBox="0 0 300 210">
+<polygon points="150,25 45,180 255,180" fill="#eff6ff" stroke="#2563eb" stroke-width="5"/>
+<text x="100" y="195" font-size="18">AB = BC = CA</text>
+</svg>
+</div>
+<div class="box green"><b>મહત્વનું:</b> સમબાજુ ત્રિકોણના દરેક ખૂણાનું માપ 60° હોય છે.</div>
+
+<h3>સમદ્વિબાજુ ત્રિકોણ</h3>
+<p>જે ત્રિકોણની બે બાજુઓ સમાન હોય તેને <b>સમદ્વિબાજુ ત્રિકોણ</b> કહે છે.</p>
+<div class="example"><b>ઉદાહરણ:</b> AB = AC, પરંતુ BC અલગ હોઈ શકે.</div>
+
+<h3>વિષમબાજુ ત્રિકોણ</h3>
+<p>જે ત્રિકોણની ત્રણેય બાજુઓ જુદી જુદી હોય તેને <b>વિષમબાજુ ત્રિકોણ</b> કહે છે.</p>
+<div class="example"><b>ઉદાહરણ:</b> AB = 5 cm, BC = 6 cm અને CA = 7 cm.</div>
+
+<table>
+<tr><th>પ્રકાર</th><th>બાજુઓ</th><th>મુખ્ય ઓળખ</th></tr>
+<tr><td>સમબાજુ</td><td>ત્રણેય સમાન</td><td>AB = BC = CA</td></tr>
+<tr><td>સમદ્વિબાજુ</td><td>બે સમાન</td><td>AB = AC</td></tr>
+<tr><td>વિષમબાજુ</td><td>ત્રણેય જુદી</td><td>AB ≠ BC ≠ CA</td></tr>
+</table>
+</section>
+
+<section class="card">
+<h2>4. ખૂણાઓ પ્રમાણે ત્રિકોણના પ્રકાર</h2>
+
+<div class="grid">
+<div class="mini">
+<b>લઘુકોણ ત્રિકોણ</b>
+<p>ત્રણેય ખૂણા 90° કરતાં નાના હોય.</p>
+<p><b>ઉદાહરણ:</b> 50°, 60°, 70°</p>
+</div>
+<div class="mini">
+<b>સમકોણ ત્રિકોણ</b>
+<p>એક ખૂણો બરાબર 90° હોય.</p>
+<p><b>ઉદાહરણ:</b> 90°, 60°, 30°</p>
+</div>
+<div class="mini">
+<b>ગુરુકોણ ત્રિકોણ</b>
+<p>એક ખૂણો 90° કરતાં મોટો હોય.</p>
+<p><b>ઉદાહરણ:</b> 120°, 30°, 30°</p>
+</div>
+</div>
+
+<div class="box orange"><b>મહત્વનું:</b> ત્રિકોણમાં એક કરતાં વધુ ગુરુકોણ હોઈ શકતા નથી, કારણ કે ત્રણેય આંતરિક ખૂણાઓનો સરવાળો 180° છે.</div>
+</section>
+
+<section class="card">
+<h2>5. ત્રિકોણના આંતરિક ખૂણાઓનો ગુણધર્મ ⭐</h2>
+<p>કોઈપણ ત્રિકોણના ત્રણેય આંતરિક ખૂણાઓના માપનો સરવાળો હંમેશા <b>180°</b> હોય છે.</p>
+<div class="diagram">
+<svg width="450" height="280" viewBox="0 0 450 280">
+<polygon points="225,30 55,230 395,230" fill="#fdf2f8" stroke="#be185d" stroke-width="5"/>
+<text x="210" y="24" font-size="22" font-weight="700">A</text>
+<text x="38" y="255" font-size="22" font-weight="700">B</text>
+<text x="400" y="255" font-size="22" font-weight="700">C</text>
+<text x="170" y="90" font-size="20">A = 60°</text>
+<text x="75" y="210" font-size="20">B = 50°</text>
+<text x="315" y="210" font-size="20">C = 70°</text>
+</svg>
+</div>
+<div class="example" style="text-align:center;font-size:22px">
+∠A + ∠B + ∠C = 180°<br>
+60° + 50° + 70° = <b>180°</b>
+</div>
+</section>
+
+<section class="card">
+<h2>6. ખૂટતો ખૂણો શોધીએ</h2>
+<p>જો બે ખૂણાના માપ આપેલા હોય, તો ત્રીજો ખૂણો 180°માંથી બંનેનો સરવાળો બાદ કરીને શોધી શકાય.</p>
+<div class="steps">
+<div class="step">ત્રણ ખૂણાનો સરવાળો = 180°.</div>
+<div class="step">આપેલા બે ખૂણાનો સરવાળો કરો.</div>
+<div class="step">180°માંથી તે સરવાળો બાદ કરો.</div>
+</div>
+<div class="example">
+<b>પ્રશ્ન:</b> ત્રિકોણના બે ખૂણા 50° અને 60° છે. ત્રીજો ખૂણો કેટલો?<br><br>
+ત્રીજો ખૂણો = 180° − (50° + 60°)<br>
+= 180° − 110°<br>
+= <b>70°</b>
+</div>
+</section>
+
+<section class="card">
+<h2>7. સમદ્વિબાજુ ત્રિકોણનો ગુણધર્મ</h2>
+<p>સમદ્વિબાજુ ત્રિકોણમાં બે બાજુઓ સમાન હોય છે અને <b>સમાન બાજુઓની સામેના ખૂણાઓ પણ સમાન</b> હોય છે.</p>
+<div class="example">
+જો △ABCમાં <b>AB = AC</b>, તો <b>∠B = ∠C</b>.
+</div>
+<div class="example">
+જો ∠B = 50° હોય, તો ∠C = 50°.<br>
+પછી ∠A = 180° − 50° − 50° = <b>80°</b>.
+</div>
+</section>
+
+<section class="card">
+<h2>8. સમબાજુ ત્રિકોણનો ગુણધર્મ</h2>
+<p>સમબાજુ ત્રિકોણની ત્રણેય બાજુઓ સમાન હોવાથી તેના ત્રણેય ખૂણા પણ સમાન હોય છે.</p>
+<div class="example" style="text-align:center;font-size:22px">
+ત્રણ ખૂણાનો સરવાળો = 180°<br>
+એક ખૂણો = 180° ÷ 3 = <b>60°</b>
+</div>
+<div class="box purple"><b>અટલે:</b> સમબાજુ ત્રિકોણના દરેક ખૂણાનું માપ 60°.</div>
+</section>
+
+<section class="card">
+<h2>9. ત્રિકોણની બાજુઓ અને ખૂણાઓ વચ્ચેનો સંબંધ</h2>
+<p>ત્રિકોણમાં સામાન્ય રીતે <b>મોટી બાજુની સામે મોટો ખૂણો</b> અને નાની બાજુની સામે નાનો ખૂણો હોય છે.</p>
+<div class="example">
+જો AB = 5 cm, BC = 7 cm અને CA = 6 cm, તો સૌથી મોટી બાજુ BC છે. તેથી તેની સામેનો ખૂણો ∠A સૌથી મોટો હશે.
+</div>
+<div class="box blue"><b>યુક્તિ:</b> બાજુ સામેનો ખૂણો જુઓ — મોટી બાજુ ↔ મોટો ખૂણો.</div>
+</section>
+
+<section class="card">
+<h2>10. વાસ્તવિક જીવનમાં ત્રિકોણ</h2>
+<div class="grid">
+<div class="mini"><b>છતનું માળખું</b><br>મજબૂત માળખા માટે ત્રિકોણનો ઉપયોગ.</div>
+<div class="mini"><b>ટ્રાફિક ચિહ્ન</b><br>ઘણા ચેતવણી ચિહ્નો ત્રિકોણાકાર હોય છે.</div>
+<div class="mini"><b>પુલનું માળખું</b><br>ત્રિકોણીય માળખા સ્થિરતા આપે છે.</div>
+<div class="mini"><b>સ્ટેન્ડ</b><br>ત્રણ બાજુનું માળખું સ્થિર રહે છે.</div>
+<div class="mini"><b>કાતર</b><br>બાજુઓ અને ખૂણાઓનું ઉદાહરણ.</div>
+<div class="mini"><b>ભૂમિતિ</b><br>નકશા અને આકૃતિઓમાં ત્રિકોણ.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>11. Practice ✏️</h2>
+
+<div class="question"><b>1.</b> ત્રિકોણમાં કેટલી બાજુઓ હોય છે?<button onclick="a('q1')">જવાબ જુઓ</button><div id="q1" class="answer">3 બાજુઓ.</div></div>
+
+<div class="question"><b>2.</b> જે ત્રિકોણની ત્રણેય બાજુઓ સમાન હોય તેને શું કહે છે?<button onclick="a('q2')">જવાબ જુઓ</button><div id="q2" class="answer">સમબાજુ ત્રિકોણ.</div></div>
+
+<div class="question"><b>3.</b> જે ત્રિકોણની બે બાજુઓ સમાન હોય તેને શું કહે છે?<button onclick="a('q3')">જવાબ જુઓ</button><div id="q3" class="answer">સમદ્વિબાજુ ત્રિકોણ.</div></div>
+
+<div class="question"><b>4.</b> ત્રિકોણના ત્રણ આંતરિક ખૂણાઓનો સરવાળો કેટલો?<button onclick="a('q4')">જવાબ જુઓ</button><div id="q4" class="answer">180°.</div></div>
+
+<div class="question"><b>5.</b> બે ખૂણા 40° અને 70° છે. ત્રીજો ખૂણો શોધો.<button onclick="a('q5')">જવાબ જુઓ</button><div id="q5" class="answer">180° − (40° + 70°) = 70°.</div></div>
+
+<div class="question"><b>6.</b> સમબાજુ ત્રિકોણના દરેક ખૂણાનું માપ કેટલું?<button onclick="a('q6')">જવાબ જુઓ</button><div id="q6" class="answer">60°.</div></div>
+
+<div class="question"><b>7.</b> સમદ્વિબાજુ ત્રિકોણમાં ∠B = 55° અને ∠C = 55°. ∠A કેટલો?<button onclick="a('q7')">જવાબ જુઓ</button><div id="q7" class="answer">180° − 55° − 55° = 70°.</div></div>
+
+<div class="question"><b>8.</b> 90°, 40°, 50° ધરાવતો ત્રિકોણ કયા પ્રકારનો છે?<button onclick="a('q8')">જવાબ જુઓ</button><div id="q8" class="answer">સમકોણ ત્રિકોણ.</div></div>
+
+<div class="question"><b>9.</b> 100°, 40°, 40° ધરાવતો ત્રિકોણ કયા પ્રકારનો છે?<button onclick="a('q9')">જવાબ જુઓ</button><div id="q9" class="answer">ગુરુકોણ ત્રિકોણ.</div></div>
+</section>
+
+<section class="card">
+<h2>ઝડપી પુનરાવર્તન ⭐</h2>
+<ul>
+<li>ત્રિકોણમાં 3 બાજુ, 3 શિરોબિંદુ અને 3 ખૂણા હોય છે.</li>
+<li>ત્રણેય બાજુ સમાન → <b>સમબાજુ</b>.</li>
+<li>બે બાજુ સમાન → <b>સમદ્વિબાજુ</b>.</li>
+<li>ત્રણેય બાજુ જુદી → <b>વિષમબાજુ</b>.</li>
+<li>ત્રણેય આંતરિક ખૂણાનો સરવાળો = <b>180°</b>.</li>
+<li>એક ખૂણો 90° → <b>સમકોણ ત્રિકોણ</b>.</li>
+<li>એક ખૂણો 90°થી મોટો → <b>ગુરુકોણ ત્રિકોણ</b>.</li>
+<li>સમબાજુ ત્રિકોણનો દરેક ખૂણો = <b>60°</b>.</li>
+<li>સમદ્વિબાજુ ત્રિકોણમાં સમાન બાજુઓની સામેના ખૂણા સમાન હોય છે.</li>
+</ul>
+<div class="box green"><b>મુખ્ય સૂત્ર:</b> ∠A + ∠B + ∠C = 180°</div>
+</section>
+
+<div class="footer">ધોરણ 7 • ગણિત • ત્રિકોણ અને તેના ગુણધર્મો</div>
+</main>
+
+<script>
+function a(id){
+ const e=document.getElementById(id);
+ e.style.display=e.style.display==="block"?"none":"block";
+}
+</script>
+</body>
+</html>

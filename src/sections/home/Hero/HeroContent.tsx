@@ -1,39 +1,37 @@
+import Link from "next/link";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { Button } from "@/components/ui";
 
 const features = [
-  "Chapter-wise Notes",
-  "MCQ Tests",
-  "Previous Year Papers",
-  "Current Affairs",
+  "Learning Activities",
+  "Educational Games",
+  "Study Resources",
 ];
 
 export default function HeroContent() {
   return (
     <div className="max-w-2xl">
-
       {/* Badge */}
       <div className="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
-        🚀 Gujarat's Smart Learning Platform
+        📚 ધોરણ 1 થી 8 માટે શૈક્ષણિક પ્લેટફોર્મ
       </div>
 
       {/* Heading */}
-      <h1 className="mt-6 text-5xl font-extrabold leading-tight text-slate-900 lg:text-6xl">
-        Learn Today,
+      <h1 className="mt-6 text-4xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
+        ધોરણ 1 થી 8 માટે
         <br />
         <span className="text-blue-600">
-          Grow Tomorrow.
+          શીખો, રમો અને આગળ વધો
         </span>
       </h1>
 
       {/* Description */}
       <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600">
-        Everything students need from Standard 1 to 8 —
-        Notes, MCQ Tests, Previous Papers and much more in one place.
+        નિશાળ પર ધોરણ 1 થી 8ના વિદ્યાર્થીઓ માટે Learning Activities,
+        Educational Games અને ઉપયોગી શૈક્ષણિક સામગ્રી મેળવો.
       </p>
 
       {/* Features */}
-      <div className="mt-8 grid grid-cols-2 gap-4">
+      <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
         {features.map((item) => (
           <div
             key={item}
@@ -41,7 +39,8 @@ export default function HeroContent() {
           >
             <CheckCircle2
               size={20}
-              className="text-green-500"
+              className="shrink-0 text-green-500"
+              aria-hidden="true"
             />
 
             <span>{item}</span>
@@ -51,18 +50,21 @@ export default function HeroContent() {
 
       {/* Buttons */}
       <div className="mt-10 flex flex-wrap gap-4">
+        <Link
+  href="#standards"
+          className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
+          ધોરણ પસંદ કરો
+          <ArrowRight size={18} aria-hidden="true" />
+        </Link>
 
-        <Button>
-          Start Learning
-          <ArrowRight size={18} />
-        </Button>
-
-       <Button>
-  Download App
-</Button>
-
+        <Link
+          href="/learning"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-200 bg-white px-6 py-3 font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+        >
+          Learning Activities
+        </Link>
       </div>
-
     </div>
   );
 }

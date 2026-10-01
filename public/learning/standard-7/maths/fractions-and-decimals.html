@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ધોરણ 7 ગણિત — અપૂર્ણાંક અને દશાંશ સંખ્યાઓ</title>
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#172033;font-family:"Noto Sans Gujarati","Nirmala UI",sans-serif;line-height:1.75}
+.hero{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;padding:32px 18px 65px}.wrap{max-width:1080px;margin:auto}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:5px 15px;font-weight:700}
+h1{font-size:clamp(30px,6vw,54px);line-height:1.25;margin:12px 0 5px;font-weight:800}.hero p{font-size:18px;margin:0;opacity:.94}
+main{max-width:1080px;margin:-34px auto 45px;padding:0 15px}.card{background:#fff;border-radius:22px;padding:26px;margin:18px 0;box-shadow:0 8px 28px #17203312}
+h2{margin:0 0 14px;color:#0f766e;font-size:26px}h3{font-size:20px;margin:20px 0 8px;color:#334155}
+.box{border-radius:15px;padding:16px 18px;margin:13px 0}.blue{background:#eff6ff;border-left:6px solid #2563eb}.green{background:#ecfdf5;border-left:6px solid #16a34a}.orange{background:#fff7ed;border-left:6px solid #f97316}.purple{background:#f5f3ff;border-left:6px solid #7c3aed}.red{background:#fff1f2;border-left:6px solid #e11d48}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;padding:17px}
+.example{background:#fafafa;border:1px solid #e5e7eb;border-radius:15px;padding:15px;margin:12px 0}.rule{font-size:20px;font-weight:800;text-align:center;background:#f1f5f9;border-radius:14px;padding:15px}
+.frac{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;line-height:1.05;font-weight:800;margin:0 3px}.frac .n{border-bottom:2px solid currentColor;padding:0 7px}.frac .d{padding:0 7px}
+.steps{counter-reset:s}.step{display:flex;gap:12px;margin:11px 0}.step:before{counter-increment:s;content:counter(s);min-width:32px;height:32px;border-radius:50%;background:#0f766e;color:#fff;text-align:center;font-weight:800}
+.question{border:1px solid #dbe2ea;border-radius:15px;padding:15px;margin:12px 0}button{border:0;border-radius:9px;background:#0f766e;color:#fff;padding:8px 14px;font-family:inherit;font-weight:700;cursor:pointer;margin-top:8px}.answer{display:none;margin-top:10px;padding:10px;background:#ecfdf5;border-radius:10px}
+.footer{text-align:center;color:#64748b;padding:18px}@media(max-width:750px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+
+.decimal-hero{background:linear-gradient(135deg,#ea580c,#db2777);}
+.section-divider{max-width:1080px;margin:28px auto 0;padding:0 15px}
+.section-divider .inner{background:#fff;border-radius:22px;padding:25px;text-align:center;box-shadow:0 8px 28px #17203312}
+.section-divider h2{margin:0;color:#c2410c;font-size:30px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<span class="badge">ધોરણ 7 • ગણિત • અધ્યયન સામગ્રી</span>
+<h1>અપૂર્ણાંક અને દશાંશ સંખ્યાઓ</h1>
+<p>બંને વિષયને સરળ સમજ, નિયમો, ઉદાહરણો અને Practice સાથે શીખો.</p>
+</div>
+</header>
+
+<main>
+<section class="card">
+<h2>આ પાઠમાં શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>અપૂર્ણાંક</b><br>અંશ, છેદ અને પ્રકારો</div>
+<div class="mini"><b>સમકક્ષ અપૂર્ણાંક</b><br>સમાન મૂલ્ય સમજવું</div>
+<div class="mini"><b>અપૂર્ણાંકની ક્રિયાઓ</b><br>સરવાળો અને બાદબાકી</div>
+<div class="mini"><b>દશાંશ</b><br>દશાંશ બિંદુ અને સ્થાનમૂલ્ય</div>
+<div class="mini"><b>રૂપાંતર</b><br>અપૂર્ણાંક ↔ દશાંશ</div>
+<div class="mini"><b>દશાંશની ક્રિયાઓ</b><br>સરવાળો, બાદબાકી, ગુણાકાર, ભાગાકાર</div>
+</div>
+</section>
+
+
+<header class="hero"><div class="wrap"><span class="badge">ધોરણ 7 • ગણિત</span><h1>અપૂર્ણાંક સંખ્યાઓ</h1><p>અપૂર્ણાંકને ઓળખો, સરખાવો અને ગણિતીય ક્રિયાઓ ઉદાહરણો સાથે શીખો.</p></div></header>
+<main>
+
+<section class="card"><h2>આ પાઠમાં શું શીખીશું?</h2>
+<div class="grid">
+<div class="mini"><b>① અપૂર્ણાંકની સમજ</b><br>અંશ અને છેદ</div>
+<div class="mini"><b>② પ્રકારો</b><br>યોગ્ય, અયોગ્ય અને મિશ્ર</div>
+<div class="mini"><b>③ સમકક્ષ અપૂર્ણાંક</b><br>સમાન મૂલ્ય કેવી રીતે મળે?</div>
+<div class="mini"><b>④ સરખામણી</b><br>&gt;, &lt; અને =</div>
+<div class="mini"><b>⑤ સરવાળો</b><br>સમાન અને અસમાન છેદ</div>
+<div class="mini"><b>⑥ બાદબાકી</b><br>ઉદાહરણો સાથે</div>
+</div></section>
+
+<section class="card"><h2>1. અપૂર્ણાંક એટલે શું?</h2>
+<p>જ્યારે એક પૂર્ણ વસ્તુને સમાન ભાગોમાં વહેંચવામાં આવે અને તેમાંના કેટલાક ભાગ દર્શાવવામાં આવે ત્યારે તે સંખ્યા અપૂર્ણાંક તરીકે લખી શકાય છે.</p>
+<div class="example" style="text-align:center;font-size:34px"><span class="frac"><span class="n">3</span><span class="d">4</span></span></div>
+<div class="grid">
+<div class="mini"><b>અંશ</b><br>ઉપરની સંખ્યા. અહીં <b>3</b>.</div>
+<div class="mini"><b>છેદ</b><br>નીચેની સંખ્યા. અહીં <b>4</b>.</div>
+<div class="mini"><b>વાંચન</b><br>ચારમાંથી ત્રણ ભાગ.</div>
+</div>
+<div class="box blue"><b>ઉદાહરણ:</b> 8 સમાન ભાગમાંથી 5 ભાગ લીધા → <span class="frac"><span class="n">5</span><span class="d">8</span></span>.</div>
+</section>
+
+<section class="card"><h2>2. અપૂર્ણાંકના પ્રકારો</h2>
+<h3>યોગ્ય અપૂર્ણાંક</h3><p>અંશ છેદ કરતાં નાનો હોય.</p>
+<div class="example"><span class="frac"><span class="n">2</span><span class="d">5</span></span>,
+<span class="frac"><span class="n">3</span><span class="d">7</span></span>,
+<span class="frac"><span class="n">5</span><span class="d">9</span></span></div>
+<h3>અયોગ્ય અપૂર્ણાંક</h3><p>અંશ છેદ કરતાં મોટો અથવા બરાબર હોય.</p>
+<div class="example"><span class="frac"><span class="n">7</span><span class="d">5</span></span>,
+<span class="frac"><span class="n">9</span><span class="d">4</span></span>,
+<span class="frac"><span class="n">6</span><span class="d">6</span></span></div>
+<h3>મિશ્ર અપૂર્ણાંક</h3><p>પૂર્ણાંક અને યોગ્ય અપૂર્ણાંક સાથે લખાયેલ હોય.</p>
+<div class="example"><b>2</b> <span class="frac"><span class="n">3</span><span class="d">5</span></span></div>
+</section>
+
+<section class="card"><h2>3. સમકક્ષ અપૂર્ણાંક</h2>
+<p>અલગ રીતે લખાયેલા પરંતુ સમાન મૂલ્ય ધરાવતા અપૂર્ણાંક સમકક્ષ અપૂર્ણાંક કહેવાય.</p>
+<div class="example" style="text-align:center;font-size:27px">
+<span class="frac"><span class="n">1</span><span class="d">2</span></span> =
+<span class="frac"><span class="n">2</span><span class="d">4</span></span> =
+<span class="frac"><span class="n">3</span><span class="d">6</span></span>
+</div>
+<div class="steps">
+<div class="step">1/2 ના અંશ અને છેદને 2થી ગુણો → 2/4.</div>
+<div class="step">2/4 ના અંશ અને છેદને 3/2થી ગુણવાની જગ્યાએ સીધું 1/2 × 3 → 3/6 પણ સમકક્ષ છે.</div>
+</div>
+<div class="box green"><b>નિયમ:</b> અંશ અને છેદ બંનેને એક જ શૂન્ય સિવાયની સંખ્યાથી ગુણવાથી સમકક્ષ અપૂર્ણાંક મળે છે.</div>
+</section>
+
+<section class="card"><h2>4. અપૂર્ણાંકની સરખામણી</h2>
+<h3>છેદ સમાન હોય</h3><div class="example"><span class="frac"><span class="n">5</span><span class="d">8</span></span> &gt; <span class="frac"><span class="n">3</span><span class="d">8</span></span><br>કારણ: 5 &gt; 3.</div>
+<h3>અંશ સમાન હોય</h3><div class="example"><span class="frac"><span class="n">3</span><span class="d">4</span></span> &gt; <span class="frac"><span class="n">3</span><span class="d">7</span></span><br>સમાન અંશમાં નાનો છેદ → મોટો અપૂર્ણાંક.</div>
+<h3>અંશ અને છેદ બંને અલગ હોય</h3><div class="example">
+<span class="frac"><span class="n">2</span><span class="d">3</span></span> અને
+<span class="frac"><span class="n">3</span><span class="d">5</span></span><br>
+2×5=10, 3×3=9 → 10 &gt; 9 → <b>2/3 &gt; 3/5</b>.
+</div></section>
+
+<section class="card"><h2>5. અપૂર્ણાંકનું સરવાળું</h2>
+<h3>સમાન છેદ</h3><div class="example"><span class="frac"><span class="n">2</span><span class="d">7</span></span> + <span class="frac"><span class="n">3</span><span class="d">7</span></span> = <span class="frac"><span class="n">5</span><span class="d">7</span></span></div>
+<div class="box blue">સમાન છેદ હોય ત્યારે છેદ એ જ રાખીને અંશનો સરવાળો કરો.</div>
+<h3>અસમાન છેદ</h3><div class="example">
+<span class="frac"><span class="n">1</span><span class="d">2</span></span> + <span class="frac"><span class="n">1</span><span class="d">3</span></span><br>
+LCM(2,3)=6 → 1/2=3/6 અને 1/3=2/6<br>
+→ 3/6 + 2/6 = <b>5/6</b>.
+</div></section>
+
+<section class="card"><h2>6. અપૂર્ણાંકની બાદબાકી</h2>
+<h3>સમાન છેદ</h3><div class="example"><span class="frac"><span class="n">6</span><span class="d">9</span></span> − <span class="frac"><span class="n">2</span><span class="d">9</span></span> = <span class="frac"><span class="n">4</span><span class="d">9</span></span></div>
+<h3>અસમાન છેદ</h3><div class="example">
+<span class="frac"><span class="n">3</span><span class="d">4</span></span> − <span class="frac"><span class="n">1</span><span class="d">6</span></span><br>
+LCM(4,6)=12 → 3/4=9/12, 1/6=2/12<br>
+→ 9/12 − 2/12 = <b>7/12</b>.
+</div>
+</section>
+
+<section class="card"><h2>7. અયોગ્ય ↔ મિશ્ર અપૂર્ણાંક</h2>
+<h3>અયોગ્યમાંથી મિશ્ર</h3><div class="example">11/4: 11 ÷ 4 = 2 શેષ 3 → <b>2 3/4</b>.</div>
+<h3>મિશ્રમાંથી અયોગ્ય</h3><div class="example">2 3/5 → (2×5+3)/5 = <b>13/5</b>.</div>
+</section>
+
+<section class="card"><h2>8. Practice ✏️</h2>
+<div class="question"><b>1.</b> 7/9 માં અંશ અને છેદ કયા?<button onclick="a('q1')">જવાબ જુઓ</button><div id="q1" class="answer">અંશ 7, છેદ 9.</div></div>
+<div class="question"><b>2.</b> 5/8 + 1/8 = ?<button onclick="a('q2')">જવાબ જુઓ</button><div id="q2" class="answer">6/8 = 3/4.</div></div>
+<div class="question"><b>3.</b> 3/4 − 1/4 = ?<button onclick="a('q3')">જવાબ જુઓ</button><div id="q3" class="answer">2/4 = 1/2.</div></div>
+<div class="question"><b>4.</b> 1/3 + 1/6 = ?<button onclick="a('q4')">જવાબ જુઓ</button><div id="q4" class="answer">1/2.</div></div>
+<div class="question"><b>5.</b> 9/4 ને મિશ્ર અપૂર્ણાંકમાં ફેરવો.<button onclick="a('q5')">જવાબ જુઓ</button><div id="q5" class="answer">2 1/4.</div></div>
+</section>
+
+<section class="card"><h2>ઝડપી પુનરાવર્તન ⭐</h2>
+<ul><li>ઉપરની સંખ્યા = <b>અંશ</b>, નીચેની = <b>છેદ</b>.</li><li>અંશ &lt; છેદ → યોગ્ય અપૂર્ણાંક.</li><li>અંશ ≥ છેદ → અયોગ્ય અપૂર્ણાંક.</li><li>સરવાળા/બાદબાકી પહેલાં છેદ સમાન કરવાની જરૂર પડી શકે.</li><li>અંતિમ જવાબને શક્ય હોય તો સરળતમ સ્વરૂપમાં લખો.</li></ul>
+</section>
+<div class="footer">ધોરણ 7 • ગણિત • અપૂર્ણાંક સંખ્યાઓ</div>
+</main>
+<script>function a(id){let e=document.getElementById(id);e.style.display=e.style.display==="block"?"none":"block"}</script>
+
+
+<div class="section-divider">
+<div class="inner">
+<h2>દશાંશ સંખ્યાઓનો વિભાગ</h2>
+<p>હવે દશાંશ સંખ્યાઓને શરૂઆતથી ઉદાહરણો સાથે શીખીએ.</p>
+</div>
+</div>
+
+<section class="card">
+<h2>1. દશાંશ સંખ્યા એટલે શું?</h2>
+<p>પૂર્ણ સંખ્યા અને પૂર્ણ કરતાં નાના ભાગને દર્શાવવા માટે દશાંશ સંખ્યાનો ઉપયોગ થાય છે. તેમાં <b>દશાંશ બિંદુ (.)</b> હોય છે.</p>
+<div class="example" style="text-align:center;font-size:32px"><b>12.45</b></div>
+<div class="place">
+<div><b>1</b><br>દશક</div><div><b>2</b><br>એકમ</div><div><b>4</b><br>દશાંશ</div><div><b>5</b><br>શતાંશ</div>
+</div>
+<div class="box blue"><b>12.45 = 12 + 0.4 + 0.05</b></div>
+</section>
+
+<section class="card">
+<h2>2. સ્થાનમૂલ્ય સમજીએ</h2>
+<p>દશાંશ બિંદુ પછીનું પહેલું સ્થાન <b>દશાંશ</b>, બીજું <b>શતાંશ</b> અને ત્રીજું <b>સહસ્ત્રાંશ</b> છે.</p>
+<div class="place">
+<div><b>7</b><br>એકમ</div><div><b>.</b><br>દશાંશ બિંદુ</div><div><b>3</b><br>દશાંશ</div><div><b>6</b><br>શતાંશ</div>
+</div>
+<div class="example"><b>7.36</b> વાંચન: સાત પૂર્ણ અને છત્રીસ શતાંશ.</div>
+<div class="box green"><b>મહત્વનું:</b> 0.5 = 5/10 અને 0.05 = 5/100. બંને સમાન નથી.</div>
+</section>
+
+<section class="card">
+<h2>3. દશાંશ સંખ્યાઓની સરખામણી</h2>
+<p>સૌ પ્રથમ પૂર્ણાંક ભાગ જુઓ. તે સમાન હોય તો દશાંશ પછીના અંકોને ડાબેથી જમણે સરખાવો.</p>
+<div class="example">4.7 અને 4.5 → 7 &gt; 5 → <b>4.7 &gt; 4.5</b>.</div>
+<div class="example">3.45 અને 3.5 → 3.45 = 3.45, 3.5 = 3.50 → <b>3.50 &gt; 3.45</b>.</div>
+<div class="box purple"><b>યુક્તિ:</b> જરૂર પડે ત્યારે દશાંશની જમણી બાજુ 0 ઉમેરો. 2.4 = 2.40 = 2.400.</div>
+</section>
+
+<section class="card">
+<h2>4. અપૂર્ણાંકને દશાંશમાં ફેરવવું</h2>
+<div class="example">3/10 = <b>0.3</b><br>27/100 = <b>0.27</b><br>125/1000 = <b>0.125</b></div>
+<div class="example">3/4 = 3 ÷ 4 = <b>0.75</b>.</div>
+<div class="steps">
+<div class="step">3 ને 4થી ભાગો.</div>
+<div class="step">3.00 લખીને ભાગાકાર ચાલુ રાખો.</div>
+<div class="step">જવાબ 0.75 મળે છે.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>5. દશાંશને અપૂર્ણાંકમાં ફેરવવું</h2>
+<div class="example">0.6 = 6/10 = <b>3/5</b>.</div>
+<div class="example">0.25 = 25/100 = <b>1/4</b>.</div>
+<div class="box orange"><b>નિયમ:</b> દશાંશ પછી જેટલા અંક હોય તેના આધારે છેદ 10, 100, 1000... રાખો અને પછી સરળતમ સ્વરૂપમાં ફેરવો.</div>
+</section>
+
+<section class="card">
+<h2>6. દશાંશ સંખ્યાઓનો સરવાળો</h2>
+<div class="example" style="font-size:22px">12.35<br>+ 3.40<br>────────<br><b>15.75</b></div>
+<div class="steps">
+<div class="step">દશાંશ બિંદુ એકની નીચે એક ગોઠવો.</div>
+<div class="step">જરૂર પડે તો 0 ઉમેરો.</div>
+<div class="step">સામાન્ય સરવાળા જેવી ક્રિયા કરો.</div>
+</div>
+</section>
+
+<section class="card">
+<h2>7. દશાંશ સંખ્યાઓની બાદબાકી</h2>
+<div class="example" style="font-size:22px">8.50<br>− 2.35<br>────────<br><b>6.15</b></div>
+<div class="example">5.2 − 1.75 = 5.20 − 1.75 = <b>3.45</b>.</div>
+<div class="box blue"><b>યાદ રાખો:</b> દશાંશ બિંદુ એકની નીચે એક રાખવો.</div>
+</section>
+
+<section class="card">
+<h2>8. દશાંશ સંખ્યાઓનું ગુણાકાર</h2>
+<div class="example">2.5 × 3 = <b>7.5</b>.</div>
+<div class="example">1.2 × 0.5 = <b>0.6</b>.</div>
+<div class="box purple"><b>યુક્તિ:</b> પહેલા ગુણાકાર કરો, પછી કુલ દશાંશ અંકો પ્રમાણે દશાંશ બિંદુ મૂકો.</div>
+</section>
+
+<section class="card">
+<h2>9. દશાંશ સંખ્યાઓનું ભાગાકાર</h2>
+<div class="example">6.4 ÷ 2 = <b>3.2</b>.</div>
+<div class="example">4.5 ÷ 0.5 = <b>9</b>.</div>
+</section>
+
+<section class="card">
+<h2>10. વાસ્તવિક જીવનમાં દશાંશ</h2>
+<div class="grid">
+<div class="mini"><b>લંબાઈ</b><br>1.5 મીટર</div>
+<div class="mini"><b>વજન</b><br>2.75 કિલોગ્રામ</div>
+<div class="mini"><b>પૈસા</b><br>₹25.50</div>
+<div class="mini"><b>તાપમાન</b><br>36.5°C</div>
+<div class="mini"><b>દૂધ</b><br>1.25 લિટર</div>
+<div class="mini"><b>દોડ</b><br>5.5 કિલોમીટર</div>
+</div>
+</section>
+
+<section class="card">
+<h2>11. દશાંશ Practice ✏️</h2>
+<div class="question"><b>1.</b> 0.75 ને અપૂર્ણાંકમાં ફેરવો.<button onclick="a('d1')">જવાબ જુઓ</button><div id="d1" class="answer">75/100 = 3/4.</div></div>
+<div class="question"><b>2.</b> 3/5 ને દશાંશમાં ફેરવો.<button onclick="a('d2')">જવાબ જુઓ</button><div id="d2" class="answer">0.6.</div></div>
+<div class="question"><b>3.</b> 4.5 અને 4.05માંથી મોટું કયું?<button onclick="a('d3')">જવાબ જુઓ</button><div id="d3" class="answer">4.5.</div></div>
+<div class="question"><b>4.</b> 3.25 + 1.50 = ?<button onclick="a('d4')">જવાબ જુઓ</button><div id="d4" class="answer">4.75.</div></div>
+<div class="question"><b>5.</b> 7.20 − 2.45 = ?<button onclick="a('d5')">જવાબ જુઓ</button><div id="d5" class="answer">4.75.</div></div>
+</section>
+
+<section class="card">
+<h2>ઝડપી પુનરાવર્તન ⭐</h2>
+<ul>
+<li>અપૂર્ણાંકમાં ઉપરની સંખ્યા <b>અંશ</b> અને નીચેની <b>છેદ</b>.</li>
+<li>દશાંશમાં બિંદુ પછીનું પહેલું સ્થાન <b>દશાંશ</b> અને બીજું <b>શતાંશ</b>.</li>
+<li>અપૂર્ણાંકને દશાંશમાં ફેરવવા ભાગાકાર કરી શકાય.</li>
+<li>દશાંશ સરવાળા/બાદબાકીમાં બિંદુ એકની નીચે એક રાખો.</li>
+<li>અંતિમ જવાબ શક્ય હોય ત્યાં સરળતમ સ્વરૂપમાં લખો.</li>
+</ul>
+</section>
+
+<div class="footer">ધોરણ 7 • ગણિત • અપૂર્ણાંક અને દશાંશ સંખ્યાઓ</div>
+</main>
+<script>function a(id){let e=document.getElementById(id);e.style.display=e.style.display==="block"?"none":"block"}</script>
+</body>
+</html>

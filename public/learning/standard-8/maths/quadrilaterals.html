@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ચતુષ્કોણની સમજ | ધોરણ 8 ગણિત | Nishal</title>
+<meta name="description" content="ચતુષ્કોણ, તેના ભાગો, ખૂણાઓનો સરવાળો, વિકર્ણો અને સમલંબ ચતુષ્કોણ, સમાંતરબાજુ ચતુષ્કોણ, લંબચોરસ, સમચતુષ્કોણ, ચોરસ અને પતંગાકારના ગુણધર્મો આકૃતિ સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#20243a;--muted:#687086;--line:#e4e8f0;--bg:#f5f7fb;--p:#6547dc;--b:#2784e8;--g:#15966d;--o:#ef9218;--r:#e55378}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.page{max-width:1160px;margin:auto;padding:20px 14px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:48px 34px;color:white;background:linear-gradient(135deg,#5440ca,#7650e8 55%,#2689e6);box-shadow:0 20px 50px rgba(78,62,190,.22)}
+.hero:after{content:"◇";position:absolute;right:30px;bottom:-120px;font-size:330px;opacity:.08}
+.badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff50;font-weight:850}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.2;margin:13px 0}.hero p{max-width:800px;font-size:18px}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:800;font-size:14px}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:25px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px #1f26460d}.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#6547dc,#2784e8,#15a374,#f1a020,#e55378)}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:18px}.num{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:15px;background:#f0ecff;color:var(--p);font-size:21px;font-weight:900}.title h2{font-size:clamp(23px,4vw,33px);line-height:1.35}
+.lead{font-size:18px;color:#424a60}.begin,.note{margin:20px 0;padding:19px;border-radius:18px}.begin{background:linear-gradient(135deg,#fffbe8,#fff);border:2px solid #efd66c}.note{background:#eef8ff;border:2px solid #cce7ff}.begin h3{color:#795900;margin-bottom:7px}.note strong{color:#1467b5}
+.visual-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:22px}.diagram{padding:18px;border-radius:22px;background:linear-gradient(145deg,#f7f5ff,#eef7ff);border:2px solid #d9d7f6}.diagram svg{width:100%;height:auto;display:block}.info-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.mini{padding:17px;border-radius:17px;border:2px solid var(--line)}.mini:nth-child(1){background:#f1efff;border-color:#d8d0ff}.mini:nth-child(2){background:#eef8ff;border-color:#cce7ff}.mini:nth-child(3){background:#effbf5;border-color:#c6ead8}.mini:nth-child(4){background:#fff7e9;border-color:#ffdda0}.mini strong{display:block;font-size:19px;margin-bottom:5px}
+.formula{margin:20px 0;padding:20px;text-align:center;border-radius:18px;background:#f1edff;border:2px solid #d8d0ff;color:#5137c7;font-size:clamp(21px,4vw,31px);font-weight:900}
+.proof{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}.proof-card{padding:20px;border-radius:20px;border:2px solid #dbe2ef;background:#fafcff}.math{font-size:20px;font-weight:900;margin:8px 0}
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.shape-card{overflow:hidden;border-radius:23px;border:2px solid var(--line);background:#fff;box-shadow:0 8px 22px #1f26460d}.shape-head{padding:17px 20px;display:flex;justify-content:space-between;gap:10px;align-items:center}.shape-head h3{font-size:23px}.tag{padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900;background:#fff}.shape-visual{padding:14px 20px}.shape-visual svg{width:100%;height:210px;display:block}.props{padding:0 20px 20px}.props ul{padding-left:21px}.props li{margin:7px 0}.shape-card:nth-child(6n+1){background:#f8f6ff;border-color:#d8d0ff}.shape-card:nth-child(6n+1) .shape-head{background:#ebe6ff}.shape-card:nth-child(6n+2){background:#f3faff;border-color:#cbe6ff}.shape-card:nth-child(6n+2) .shape-head{background:#e4f3ff}.shape-card:nth-child(6n+3){background:#f4fcf7;border-color:#c8ead8}.shape-card:nth-child(6n+3) .shape-head{background:#e5f7ed}.shape-card:nth-child(6n+4){background:#fff9ef;border-color:#ffdda4}.shape-card:nth-child(6n+4) .shape-head{background:#fff0d5}.shape-card:nth-child(6n+5){background:#fff4f8;border-color:#f3c7d8}.shape-card:nth-child(6n+5) .shape-head{background:#ffe6f0}.shape-card:nth-child(6n){background:#f6f5ff;border-color:#d7d3f5}.shape-card:nth-child(6n) .shape-head{background:#eceaff}
+.compare{overflow:auto;margin-top:20px;border:1px solid var(--line);border-radius:18px}table{width:100%;border-collapse:collapse;min-width:800px}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center}th{background:#f1edff;color:#5137c7}td:first-child,th:first-child{text-align:left;font-weight:850}
+.hierarchy{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}.hbox{padding:14px 18px;border-radius:15px;border:2px solid #d7dcec;background:#fff;font-weight:900}.arrow{font-size:23px;color:#8b93a7;font-weight:900}
+.question{padding:18px;margin:12px 0;border:1px solid var(--line);border-radius:17px;background:#fff}.qrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.qtext{font-size:18px;font-weight:800}.btn{border:0;padding:9px 14px;border-radius:10px;background:var(--p);color:white;font:inherit;font-weight:850;cursor:pointer;white-space:nowrap}.ans{display:none;margin-top:13px;padding:14px;border-radius:12px;background:#ecfbf5;color:#086147;font-weight:750}.ans.show{display:block}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}.legend span{padding:7px 11px;border-radius:999px;background:#f7f8fb;border:1px solid var(--line);font-size:14px;font-weight:750}
+@media(max-width:850px){.visual-layout,.proof,.type-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.section{padding:23px 16px}.hero{padding:35px 22px}.info-grid{grid-template-columns:1fr}.qrow{align-items:flex-start;flex-direction:column}.shape-visual svg{height:180px}}
+
+.angle-grid,.polygon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+.learn-card{padding:20px;border-radius:20px;border:2px solid var(--line)}
+.learn-card:nth-child(3n+1){background:#f3f0ff;border-color:#d8d0ff}
+.learn-card:nth-child(3n+2){background:#eef8ff;border-color:#cce7ff}
+.learn-card:nth-child(3n){background:#fff7e9;border-color:#ffdda0}
+.learn-card h3{font-size:21px;margin-bottom:8px}
+.angle-demo{margin-top:15px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.angle-demo svg{width:100%;height:190px;display:block}
+.rule-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:20px}
+.rule-card{padding:20px;border-radius:20px;border:2px solid #d9def0;background:#fafbff}
+.rule-card:nth-child(2){background:#f1fbf6;border-color:#c7ead8}
+.rule-card .rule-formula{margin:12px 0;padding:14px;border-radius:13px;background:#fff;font-size:21px;font-weight:900;text-align:center;color:#5137c7}
+.poly-table{overflow:auto;margin-top:20px;border:1px solid var(--line);border-radius:18px}
+.regular-visual{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:center;margin-top:20px}
+.regular-svg{padding:18px;border-radius:22px;background:linear-gradient(145deg,#f5f2ff,#edf8ff);border:2px solid #d8d7f3}
+.regular-svg svg{width:100%;height:auto;display:block}
+.steps-list{counter-reset:step;display:grid;gap:12px;margin-top:16px}
+.steps-list div{position:relative;padding:15px 15px 15px 58px;border-radius:15px;background:#fff;border:1px solid var(--line)}
+.steps-list div:before{counter-increment:step;content:counter(step);position:absolute;left:13px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;font-weight:900}
+@media(max-width:850px){.angle-grid,.polygon-grid{grid-template-columns:1fr 1fr}.regular-visual{grid-template-columns:1fr}}
+@media(max-width:600px){.angle-grid,.polygon-grid,.rule-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero"><span class="badge">ધોરણ 8 • ગણિત</span><h1>ચતુષ્કોણની સંપૂર્ણ સમજ</h1><p>ચાર બાજુવાળી આકૃતિથી શરૂઆત કરીને તેના ભાગો, ખૂણાઓનો સરવાળો, વિકર્ણો અને દરેક મુખ્ય પ્રકારના ગુણધર્મો રંગીન આકૃતિ સાથે શીખો.</p></section>
+<nav class="nav"><a href="#basic">ચતુષ્કોણ શું છે?</a><a href="#angles">ખૂણાઓનો સરવાળો</a><a href="#types">પ્રકારો</a><a href="#compare">તુલના</a><a href="#angles-extra">અંતઃકોણ-બહિષ્કોણ</a><a href="#polygon">બહુકોણ</a><a href="#regular">નિયમિત બહુકોણ</a><a href="#relation">સંબંધ</a><a href="#practice">અભ્યાસ</a></nav>
+
+<section class="section" id="basic">
+<div class="title"><div class="num">1</div><h2>ચતુષ્કોણ શું છે?</h2></div>
+<p class="lead"><strong>ચાર રેખાખંડોથી બનેલી બંધ આકૃતિ</strong>ને ચતુષ્કોણ કહે છે. “ચતુઃ” એટલે ચાર અને “કોણ” એટલે ખૂણો.</p>
+<div class="begin"><h3>એકદમ શરૂઆતથી</h3><p>ચાર બિંદુ A, B, C અને Dને ક્રમમાં જોડીએ અને છેલ્લે Dને ફરી A સાથે જોડીએ, તો બંધ આકૃતિ ABCD બને છે. તેમાં 4 બાજુ, 4 શિરોબિંદુ અને 4 આંતરિક ખૂણા હોય છે.</p></div>
+<div class="visual-layout">
+<div class="diagram">
+<svg viewBox="0 0 520 350" aria-label="ચતુષ્કોણ ABCD">
+<polygon points="110,75 410,100 370,285 75,255" fill="#dfe8ff" stroke="#5b4bd8" stroke-width="7"/>
+<line x1="110" y1="75" x2="370" y2="285" stroke="#e55278" stroke-width="4" stroke-dasharray="10 8"/>
+<line x1="410" y1="100" x2="75" y2="255" stroke="#e55278" stroke-width="4" stroke-dasharray="10 8"/>
+<g fill="#fff" stroke="#26304f" stroke-width="4"><circle cx="110" cy="75" r="10"/><circle cx="410" cy="100" r="10"/><circle cx="370" cy="285" r="10"/><circle cx="75" cy="255" r="10"/></g>
+<g font-size="26" font-weight="900" fill="#20243a"><text x="82" y="55">A</text><text x="425" y="95">B</text><text x="382" y="315">C</text><text x="40" y="275">D</text></g>
+<g font-size="19" font-weight="800" fill="#5b4bd8"><text x="250" y="70">AB</text><text x="407" y="205">BC</text><text x="215" y="305">CD</text><text x="55" y="165">DA</text></g>
+<g font-size="18" font-weight="850" fill="#d53668"><text x="235" y="185">AC</text><text x="285" y="155">BD</text></g>
+</svg>
+</div>
+<div class="info-grid">
+<div class="mini"><strong>4 બાજુઓ</strong>AB, BC, CD, DA</div>
+<div class="mini"><strong>4 શિરોબિંદુ</strong>A, B, C, D</div>
+<div class="mini"><strong>4 ખૂણાઓ</strong>∠A, ∠B, ∠C, ∠D</div>
+<div class="mini"><strong>2 વિકર્ણ</strong>AC અને BD</div>
+</div></div>
+<div class="note"><strong>વિકર્ણ શું છે?</strong> સામસામેના બે શિરોબિંદુને જોડતો રેખાખંડ વિકર્ણ કહેવાય. ABCDમાં A અને C સામસામે છે, તેથી AC વિકર્ણ છે; B અને D સામસામે છે, તેથી BD બીજો વિકર્ણ છે.</div>
+</section>
+
+<section class="section" id="angles">
+<div class="title"><div class="num">2</div><h2>ચતુષ્કોણના આંતરિક ખૂણાઓનો સરવાળો</h2></div>
+<p class="lead">કોઈપણ ચતુષ્કોણના ચાર આંતરિક ખૂણાઓનો સરવાળો હંમેશાં <strong>360°</strong> થાય છે.</p>
+<div class="formula">∠A + ∠B + ∠C + ∠D = 360°</div>
+<div class="proof">
+<div class="proof-card"><h3>આવું કેમ?</h3><p>ચતુષ્કોણમાં એક વિકર્ણ દોરીએ તો તે <strong>બે ત્રિકોણ</strong>માં વહેંચાય છે. એક ત્રિકોણના ખૂણાઓનો સરવાળો 180° છે.</p><div class="math">180° + 180° = 360°</div></div>
+<div class="proof-card"><h3>ઉદાહરણ</h3><p>જો ત્રણ ખૂણા 80°, 95° અને 105° હોય, તો ચોથો ખૂણો:</p><div class="math">360° − (80° + 95° + 105°)</div><div class="math">= 360° − 280° = 80°</div></div>
+</div>
+</section>
+
+<section class="section" id="types">
+<div class="title"><div class="num">3</div><h2>ચતુષ્કોણના મુખ્ય પ્રકારો અને ગુણધર્મો</h2></div>
+<p class="lead">આકૃતિમાં દર્શાવેલા નાના નિશાન ધ્યાનથી જુઓ: સમાન પ્રકારના તીર સમાંતર બાજુઓ દર્શાવે છે, સમાન tick marks સમાન લંબાઈ દર્શાવે છે અને નાનો ચોરસ 90° ખૂણો દર્શાવે છે.</p>
+<div class="legend"><span>→ / ⇒ = સમાંતર બાજુ</span><span>| / || = સમાન લંબાઈ</span><span>□ = 90°</span><span>--- = વિકર્ણ</span></div>
+<div class="type-grid">
+
+<div class="shape-card"><div class="shape-head"><h3>1. સમલંબ ચતુષ્કોણ</h3><span class="tag">Trapezium</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><polygon points="105,45 295,45 350,190 50,190" fill="#ddd6ff" stroke="#6547dc" stroke-width="6"/><g font-size="20" font-weight="900"><text x="82" y="38">A</text><text x="305" y="38">B</text><text x="355" y="205">C</text><text x="25" y="205">D</text></g><path d="M180 45 l12 -8 M208 45 l12 -8 M170 190 l12 -8 M198 190 l12 -8" stroke="#e55378" stroke-width="4"/></svg>
+</div><div class="props"><ul><li>ઓછામાં ઓછી <strong>એક જોડી સામસામેની બાજુઓ સમાંતર</strong> હોય છે.</li><li>બીજી જોડી સમાંતર હોવી જરૂરી નથી.</li><li>આંતરિક ખૂણાઓનો સરવાળો 360°.</li><li>સામાન્ય રીતે વિકર્ણો સમાન કે પરસ્પર લંબ હોવા જરૂરી નથી.</li></ul></div></div>
+
+<div class="shape-card"><div class="shape-head"><h3>2. સમાંતરબાજુ ચતુષ્કોણ</h3><span class="tag">Parallelogram</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><polygon points="105,45 320,45 285,190 70,190" fill="#dff2ff" stroke="#2784e8" stroke-width="6"/><line x1="105" y1="45" x2="285" y2="190" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><line x1="320" y1="45" x2="70" y2="190" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><g font-size="20" font-weight="900"><text x="82" y="38">A</text><text x="330" y="38">B</text><text x="292" y="208">C</text><text x="45" y="208">D</text></g></svg>
+</div><div class="props"><ul><li>બંને જોડી સામસામેની બાજુઓ <strong>સમાંતર અને સમાન</strong>.</li><li>સામસામેના ખૂણા સમાન.</li><li>બાજુબાજુના બે ખૂણાઓનો સરવાળો 180°.</li><li>વિકર્ણો એકબીજાને <strong>દ્વિભાજિત</strong> કરે છે.</li></ul></div></div>
+
+<div class="shape-card"><div class="shape-head"><h3>3. લંબચોરસ</h3><span class="tag">Rectangle</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><rect x="55" y="45" width="290" height="145" rx="2" fill="#dff7e9" stroke="#15966d" stroke-width="6"/><line x1="55" y1="45" x2="345" y2="190" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><line x1="345" y1="45" x2="55" y2="190" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><path d="M55 70 h24 v-24 M321 45 v24 h24 M55 166 h24 v24 M321 190 v-24 h24" fill="none" stroke="#15966d" stroke-width="4"/></svg>
+</div><div class="props"><ul><li>સામસામેની બાજુઓ સમાંતર અને સમાન.</li><li><strong>ચારેય ખૂણા 90°</strong>.</li><li>બંને વિકર્ણો <strong>સમાન લંબાઈના</strong>.</li><li>વિકર્ણો એકબીજાને દ્વિભાજિત કરે છે.</li></ul></div></div>
+
+<div class="shape-card"><div class="shape-head"><h3>4. સમચતુષ્કોણ</h3><span class="tag">Rhombus</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><polygon points="200,25 345,115 200,205 55,115" fill="#fff0d4" stroke="#ef9218" stroke-width="6"/><line x1="200" y1="25" x2="200" y2="205" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><line x1="55" y1="115" x2="345" y2="115" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><rect x="200" y="115" width="17" height="17" fill="none" stroke="#6547dc" stroke-width="3"/></svg>
+</div><div class="props"><ul><li><strong>ચારેય બાજુઓ સમાન</strong>.</li><li>સામસામેની બાજુઓ સમાંતર.</li><li>સામસામેના ખૂણા સમાન.</li><li>વિકર્ણો પરસ્પર <strong>લંબ</strong> અને એકબીજાને દ્વિભાજિત કરે છે.</li><li>દરેક વિકર્ણ સંબંધિત ખૂણાઓને દ્વિભાજિત કરે છે.</li></ul></div></div>
+
+<div class="shape-card"><div class="shape-head"><h3>5. ચોરસ</h3><span class="tag">Square</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><rect x="105" y="25" width="190" height="190" fill="#ffe4ef" stroke="#e55378" stroke-width="6"/><line x1="105" y1="25" x2="295" y2="215" stroke="#6547dc" stroke-width="3" stroke-dasharray="8 7"/><line x1="295" y1="25" x2="105" y2="215" stroke="#6547dc" stroke-width="3" stroke-dasharray="8 7"/><path d="M105 50 h24 v-24 M271 25 v24 h24 M105 191 h24 v24 M271 215 v-24 h24" fill="none" stroke="#e55378" stroke-width="4"/></svg>
+</div><div class="props"><ul><li><strong>ચારેય બાજુઓ સમાન</strong>.</li><li><strong>ચારેય ખૂણા 90°</strong>.</li><li>સામસામેની બાજુઓ સમાંતર.</li><li>વિકર્ણો સમાન, પરસ્પર લંબ અને એકબીજાને દ્વિભાજિત કરે છે.</li><li>વિકર્ણો ખૂણાઓને પણ દ્વિભાજિત કરે છે.</li></ul></div></div>
+
+<div class="shape-card"><div class="shape-head"><h3>6. પતંગાકાર ચતુષ્કોણ</h3><span class="tag">Kite</span></div><div class="shape-visual">
+<svg viewBox="0 0 400 230"><polygon points="200,20 325,100 200,215 75,100" fill="#e8e5ff" stroke="#6b5ad3" stroke-width="6"/><line x1="200" y1="20" x2="200" y2="215" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><line x1="75" y1="100" x2="325" y2="100" stroke="#e55378" stroke-width="3" stroke-dasharray="8 7"/><rect x="200" y="100" width="17" height="17" fill="none" stroke="#15966d" stroke-width="3"/></svg>
+</div><div class="props"><ul><li>પાસપાસેની <strong>બે-બે બાજુઓની બે જોડીઓ સમાન</strong>.</li><li>સામસામેના ખૂણાઓમાંથી એક જોડી સમાન.</li><li>વિકર્ણો પરસ્પર લંબ.</li><li>એક વિકર્ણ બીજા વિકર્ણને દ્વિભાજિત કરે છે.</li></ul></div></div>
+
+</div></section>
+
+<section class="section" id="compare">
+<div class="title"><div class="num">4</div><h2>એક નજરમાં તમામ ગુણધર્મોની તુલના</h2></div>
+<div class="compare"><table><thead><tr><th>આકૃતિ</th><th>સામસામેની બાજુ સમાંતર</th><th>ચારેય બાજુ સમાન</th><th>ચારેય ખૂણા 90°</th><th>વિકર્ણો સમાન</th><th>વિકર્ણો લંબ</th><th>વિકર્ણો પરસ્પર દ્વિભાજિત</th></tr></thead><tbody>
+<tr><td>સમલંબ ચતુષ્કોણ</td><td>ઓછામાં ઓછી 1 જોડી</td><td>જરૂરી નથી</td><td>જરૂરી નથી</td><td>જરૂરી નથી</td><td>જરૂરી નથી</td><td>જરૂરી નથી</td></tr>
+<tr><td>સમાંતરબાજુ ચતુષ્કોણ</td><td>2 જોડી</td><td>ના</td><td>ના</td><td>જરૂરી નથી</td><td>ના</td><td>હા</td></tr>
+<tr><td>લંબચોરસ</td><td>2 જોડી</td><td>ના</td><td>હા</td><td>હા</td><td>જરૂરી નથી</td><td>હા</td></tr>
+<tr><td>સમચતુષ્કોણ</td><td>2 જોડી</td><td>હા</td><td>જરૂરી નથી</td><td>જરૂરી નથી</td><td>હા</td><td>હા</td></tr>
+<tr><td>ચોરસ</td><td>2 જોડી</td><td>હા</td><td>હા</td><td>હા</td><td>હા</td><td>હા</td></tr>
+<tr><td>પતંગાકાર</td><td>જરૂરી નથી</td><td>ના</td><td>ના</td><td>જરૂરી નથી</td><td>હા</td><td>બંને નહીં; એક બીજાને</td></tr>
+</tbody></table></div>
+</section>
+
+
+<section class="section" id="angles-extra">
+<div class="title"><div class="num">5</div><h2>અંતઃકોણ અને બહિષ્કોણ</h2></div>
+<p class="lead">આકૃતિની અંદર બનતો ખૂણો <strong>અંતઃકોણ</strong> અને કોઈ એક બાજુને આગળ લંબાવવાથી બહાર બનતો ખૂણો <strong>બહિષ્કોણ</strong> કહેવાય.</p>
+
+<div class="angle-grid">
+<div class="learn-card"><h3>અંતઃકોણ</h3><p>બહુકોણની બે પાસપાસેની બાજુઓ વચ્ચે <strong>આકૃતિની અંદર</strong> બનતો ખૂણો અંતઃકોણ છે.</p>
+<div class="angle-demo"><svg viewBox="0 0 320 190"><path d="M45 155 L145 45 L275 155 Z" fill="#e8e3ff" stroke="#6547dc" stroke-width="6"/><path d="M120 73 A38 38 0 0 1 170 68" fill="none" stroke="#e55378" stroke-width="6"/><text x="125" y="115" font-size="19" font-weight="900" fill="#d53668">અંતઃકોણ</text></svg></div></div>
+
+<div class="learn-card"><h3>બહિષ્કોણ</h3><p>બહુકોણની એક બાજુને આગળ લંબાવતાં, બાજુ અને લંબાવેલી રેખા સાથે <strong>બહાર</strong> બનતો ખૂણો બહિષ્કોણ છે.</p>
+<div class="angle-demo"><svg viewBox="0 0 320 190"><path d="M55 145 L145 55 L245 145" fill="none" stroke="#2784e8" stroke-width="6"/><line x1="245" y1="145" x2="305" y2="145" stroke="#2784e8" stroke-width="6"/><path d="M250 145 A48 48 0 0 0 217 106" fill="none" stroke="#ef9218" stroke-width="6"/><text x="215" y="90" font-size="18" font-weight="900" fill="#c66b00">બહિષ્કોણ</text></svg></div></div>
+
+<div class="learn-card"><h3>બંનેનો સંબંધ</h3><p>એક જ શિરોબિંદુ પરનો અંતઃકોણ અને તેની બાજુનો બહિષ્કોણ મળીને <strong>180°</strong> થાય છે.</p><div class="formula" style="font-size:22px">અંતઃકોણ + બહિષ્કોણ = 180°</div><p>અંતઃકોણ 120° હોય તો બહિષ્કોણ = 180° − 120° = <strong>60°</strong>.</p></div>
+</div>
+
+<div class="note"><strong>ખાસ નિયમ:</strong> કોઈપણ બહિર્ગોળ બહુકોણના દરેક શિરોબિંદુ પર એક જ દિશામાં લેવાયેલા બહિષ્કોણોનો કુલ સરવાળો હંમેશાં <strong>360°</strong> થાય છે.</div>
+</section>
+
+<section class="section" id="polygon">
+<div class="title"><div class="num">6</div><h2>બહુકોણ શું છે?</h2></div>
+<p class="lead"><strong>ત્રણ કે તેથી વધુ રેખાખંડોથી બનેલી સરળ બંધ આકૃતિ</strong>ને બહુકોણ કહે છે. ચતુષ્કોણ પણ એક બહુકોણ છે કારણ કે તેની 4 બાજુ છે.</p>
+<div class="polygon-grid">
+<div class="learn-card"><h3>ત્રિકોણ</h3><p>3 બાજુ • અંતઃકોણોનો સરવાળો 180°</p></div>
+<div class="learn-card"><h3>ચતુષ્કોણ</h3><p>4 બાજુ • અંતઃકોણોનો સરવાળો 360°</p></div>
+<div class="learn-card"><h3>પંચકોણ</h3><p>5 બાજુ • અંતઃકોણોનો સરવાળો 540°</p></div>
+<div class="learn-card"><h3>ષટ્કોણ</h3><p>6 બાજુ • અંતઃકોણોનો સરવાળો 720°</p></div>
+<div class="learn-card"><h3>સપ્તકોણ</h3><p>7 બાજુ • અંતઃકોણોનો સરવાળો 900°</p></div>
+<div class="learn-card"><h3>અષ્ટકોણ</h3><p>8 બાજુ • અંતઃકોણોનો સરવાળો 1080°</p></div>
+</div>
+
+<div class="rule-grid">
+<div class="rule-card"><h3>n બાજુવાળા બહુકોણના અંતઃકોણોનો સરવાળો</h3><div class="rule-formula">(n − 2) × 180°</div><p>ઉદાહરણ: પંચકોણ માટે n = 5<br>(5 − 2) × 180° = 3 × 180° = <strong>540°</strong>.</p></div>
+<div class="rule-card"><h3>આ સૂત્ર કેમ?</h3><p>એક શિરોબિંદુથી બાકીના યોગ્ય શિરોબિંદુઓ સુધી વિકર્ણ દોરીએ તો n બાજુવાળો બહુકોણ <strong>(n − 2) ત્રિકોણોમાં</strong> વહેંચાય છે. દરેક ત્રિકોણ 180° હોવાથી કુલ સરવાળો (n − 2) × 180° થાય છે.</p></div>
+</div>
+
+<div class="poly-table"><table><thead><tr><th>બહુકોણ</th><th>બાજુઓ n</th><th>(n−2) × 180°</th><th>અંતઃકોણોનો કુલ સરવાળો</th></tr></thead><tbody>
+<tr><td>ત્રિકોણ</td><td>3</td><td>1 × 180°</td><td>180°</td></tr>
+<tr><td>ચતુષ્કોણ</td><td>4</td><td>2 × 180°</td><td>360°</td></tr>
+<tr><td>પંચકોણ</td><td>5</td><td>3 × 180°</td><td>540°</td></tr>
+<tr><td>ષટ્કોણ</td><td>6</td><td>4 × 180°</td><td>720°</td></tr>
+<tr><td>સપ્તકોણ</td><td>7</td><td>5 × 180°</td><td>900°</td></tr>
+<tr><td>અષ્ટકોણ</td><td>8</td><td>6 × 180°</td><td>1080°</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="section" id="regular">
+<div class="title"><div class="num">7</div><h2>નિયમિત બહુકોણ</h2></div>
+<p class="lead">જે બહુકોણની <strong>બધી બાજુઓ સમાન</strong> અને <strong>બધા આંતરિક ખૂણાઓ સમાન</strong> હોય તેને નિયમિત બહુકોણ કહે છે.</p>
+
+<div class="regular-visual">
+<div class="regular-svg"><svg viewBox="0 0 420 360"><polygon points="210,35 350,135 295,300 125,300 70,135" fill="#e6e1ff" stroke="#6547dc" stroke-width="7"/><g stroke="#e55378" stroke-width="5"><line x1="270" y1="78" x2="283" y2="96"/><line x1="330" y1="205" x2="351" y2="212"/><line x1="205" y1="300" x2="205" y2="320"/><line x1="82" y1="210" x2="61" y2="217"/><line x1="137" y1="90" x2="150" y2="72"/></g><text x="120" y="345" font-size="22" font-weight="900" fill="#5137c7">નિયમિત પંચકોણ</text></svg></div>
+<div>
+<div class="begin"><h3>બે શરતો બંને જરૂરી</h3><p>માત્ર બધી બાજુ સમાન હોય એટલું પૂરતું નથી અને માત્ર બધા ખૂણા સમાન હોય એટલું પણ પૂરતું નથી. <strong>બાજુઓ અને ખૂણાઓ બંને સમાન</strong> હોવા જોઈએ.</p></div>
+<div class="steps-list"><div><strong>નિયમિત ત્રિકોણ:</strong> દરેક બાજુ સમાન અને દરેક ખૂણો 60°.</div><div><strong>ચોરસ:</strong> ચારેય બાજુ સમાન અને દરેક ખૂણો 90°.</div><div><strong>નિયમિત પંચકોણ:</strong> પાંચેય બાજુ અને પાંચેય ખૂણા સમાન.</div></div>
+</div></div>
+
+<div class="rule-grid">
+<div class="rule-card"><h3>દરેક અંતઃકોણ</h3><div class="rule-formula">[(n − 2) × 180°] ÷ n</div><p>નિયમિત ષટ્કોણ: [(6−2)×180°]÷6 = 720°÷6 = <strong>120°</strong>.</p></div>
+<div class="rule-card"><h3>દરેક બહિષ્કોણ</h3><div class="rule-formula">360° ÷ n</div><p>નિયમિત અષ્ટકોણ: 360°÷8 = <strong>45°</strong>.</p></div>
+</div>
+
+<div class="example" style="margin-top:20px"><h3>ઉદાહરણ: નિયમિત પંચકોણનો દરેક અંતઃકોણ શોધો</h3><div class="math">કુલ અંતઃકોણ = (5 − 2) × 180° = 540°</div><div class="math">દરેક અંતઃકોણ = 540° ÷ 5 = 108°</div><div class="math">દરેક બહિષ્કોણ = 360° ÷ 5 = 72°</div><p>ચકાસણી: 108° + 72° = <strong>180°</strong>.</p></div>
+</section>
+
+<section class="section" id="relation">
+<div class="title"><div class="num">8</div><h2>આકૃતિઓ વચ્ચેનો સંબંધ</h2></div>
+<p class="lead">કેટલીક વિશિષ્ટ આકૃતિઓ બીજી મોટી શ્રેણીના બધા ગુણધર્મો ધરાવે છે. તેથી સંબંધ સમજવો મહત્વનો છે.</p>
+<div class="hierarchy"><div class="hbox">ચતુષ્કોણ</div><div class="arrow">→</div><div class="hbox">સમાંતરબાજુ ચતુષ્કોણ</div><div class="arrow">→</div><div class="hbox">લંબચોરસ / સમચતુષ્કોણ</div><div class="arrow">→</div><div class="hbox">ચોરસ</div></div>
+<div class="begin"><h3>ખાસ યાદ રાખો</h3><p><strong>દરેક ચોરસ લંબચોરસ પણ છે</strong>, કારણ કે તેના ચારેય ખૂણા 90° છે. <strong>દરેક ચોરસ સમચતુષ્કોણ પણ છે</strong>, કારણ કે તેની ચારેય બાજુ સમાન છે. પરંતુ દરેક લંબચોરસ ચોરસ નથી અને દરેક સમચતુષ્કોણ પણ ચોરસ નથી.</p></div>
+</section>
+
+<section class="section" id="practice">
+<div class="title"><div class="num">9</div><h2>તમારી સમજ તપાસો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. ચતુષ્કોણના આંતરિક ખૂણાઓનો સરવાળો કેટલો?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans"><strong>360°</strong></div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. કઈ આકૃતિમાં ચારેય બાજુ સમાન અને ચારેય ખૂણા 90° હોય?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans"><strong>ચોરસ</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. સમાંતરબાજુ ચતુષ્કોણના વિકર્ણોનો મુખ્ય ગુણધર્મ શું?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">બંને વિકર્ણો <strong>એકબીજાને દ્વિભાજિત કરે છે</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. ત્રણ ખૂણા 70°, 110° અને 95° હોય તો ચોથો ખૂણો શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">360° − (70° + 110° + 95°) = 360° − 275° = <strong>85°</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. “દરેક લંબચોરસ ચોરસ છે” — સાચું કે ખોટું?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans"><strong>ખોટું.</strong> લંબચોરસની ચારેય બાજુ સમાન હોવી જરૂરી નથી. પરંતુ દરેક ચોરસ લંબચોરસ છે.</div></div>
+
+<div class="question"><div class="qrow"><div class="qtext">6. નિયમિત પંચકોણનો દરેક બહિષ્કોણ કેટલો?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">360° ÷ 5 = <strong>72°</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">7. અષ્ટકોણના અંતઃકોણોનો કુલ સરવાળો શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">(8 − 2) × 180° = 6 × 180° = <strong>1080°</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">8. એક અંતઃકોણ 135° હોય તો તેની બાજુનો બહિષ્કોણ કેટલો?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">180° − 135° = <strong>45°</strong>.</div></div>
+
+</section>
+</main>
+<script>function showA(b){const a=b.closest(".question").querySelector(".ans");a.classList.toggle("show");b.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}</script>
+</body>
+</html>

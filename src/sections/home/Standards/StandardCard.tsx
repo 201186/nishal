@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 interface StandardCardProps {
   id: number;
   title: string;
+  description: string;
   color: string;
 }
 
@@ -21,16 +22,18 @@ const colorClasses: Record<string, string> = {
 export default function StandardCard({
   id,
   title,
+  description,
   color,
 }: StandardCardProps) {
   return (
     <Link
       href={`/standard/${id}`}
-      className="group block"
+      className="group block rounded-3xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
     >
-      <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:border-blue-500 hover:shadow-2xl">
+      <div className="h-full rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-blue-300 group-hover:shadow-xl">
+        {/* Standard Number */}
         <div
-          className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6 ${
+          className={`flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br transition-transform duration-300 group-hover:scale-105 ${
             colorClasses[color] ?? colorClasses.blue
           }`}
         >
@@ -39,19 +42,23 @@ export default function StandardCard({
           </span>
         </div>
 
+        {/* Title */}
         <h3 className="mt-6 text-xl font-bold text-slate-900">
           {title}
         </h3>
 
-        <p className="mt-3 text-sm leading-6 text-slate-500">
-          Explore study materials, notes, quizzes and more.
+        {/* Description */}
+        <p className="mt-3 min-h-12 text-sm leading-6 text-slate-500">
+          {description}
         </p>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-600 transition-all duration-300 group-hover:bg-blue-600 group-hover:text-white">
-          Explore Standard
+        {/* Action */}
+        <div className="mt-6 inline-flex items-center gap-2 rounded-xl bg-blue-50 px-4 py-3 font-semibold text-blue-600 transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
+          સામગ્રી જુઓ
 
           <ArrowRight
             size={18}
+            aria-hidden="true"
             className="transition-transform duration-300 group-hover:translate-x-1"
           />
         </div>

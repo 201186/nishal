@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>માહિતીનું નિયમન | ધોરણ 8 ગણિત | Nishal</title>
+<meta name="description" content="ધોરણ 8 માટે માહિતીનું નિયમન, આવૃત્તિ, સ્તંભ આલેખ, પાઈ ચાર્ટ, સંભાવના, અંશ માપ અને ટકા વિગતવાર ઉદાહરણો સાથે શીખો.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#20243a;--muted:#687086;--line:#e4e8f0;--bg:#f5f7fb;--p:#6547dc;--b:#2784e8;--g:#15966d;--o:#ef9218;--r:#e55378}
+body{font-family:"Noto Sans Gujarati","Nirmala UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.page{max-width:1160px;margin:auto;padding:20px 14px 70px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:48px 34px;color:#fff;background:linear-gradient(135deg,#5040c7,#7650e6 50%,#168bcf);box-shadow:0 20px 50px #4e3fc733}
+.hero:after{content:"◔";position:absolute;right:25px;bottom:-125px;font-size:350px;opacity:.09}
+.badge{display:inline-block;padding:7px 14px;border-radius:999px;background:#ffffff25;border:1px solid #ffffff50;font-weight:850}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.2;margin:13px 0}.hero p{max-width:860px;font-size:18px}
+.nav{display:flex;gap:9px;overflow:auto;padding:18px 2px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:9px 14px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:800;font-size:14px}
+.section{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:25px;padding:30px;margin-bottom:22px;box-shadow:0 8px 28px #1f26460d}.section:before{content:"";position:absolute;left:0;top:0;width:100%;height:5px;background:linear-gradient(90deg,#6547dc,#2784e8,#15a374,#f1a020,#e55378)}
+.title{display:flex;align-items:center;gap:14px;margin-bottom:18px}.num{width:48px;height:48px;min-width:48px;display:grid;place-items:center;border-radius:15px;background:#f0ecff;color:var(--p);font-size:21px;font-weight:900}.title h2{font-size:clamp(23px,4vw,33px);line-height:1.35}
+.lead{font-size:18px;color:#424a60}.begin,.note,.warning{margin:20px 0;padding:19px;border-radius:18px}.begin{background:linear-gradient(135deg,#fffbe8,#fff);border:2px solid #efd66c}.note{background:#eef8ff;border:2px solid #cce7ff}.warning{background:#fff1f5;border:2px solid #f2c5d4}.begin h3{color:#795900;margin-bottom:7px}.note strong{color:#1467b5}.warning strong{color:#bd315e}
+.formula{margin:20px 0;padding:20px;text-align:center;border-radius:18px;background:#f1edff;border:2px solid #d8d0ff;color:#5137c7;font-size:clamp(20px,4vw,29px);font-weight:900}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}.card{padding:20px;border-radius:20px;border:2px solid var(--line)}.card:nth-child(5n+1){background:#f3f0ff;border-color:#d8d0ff}.card:nth-child(5n+2){background:#eef8ff;border-color:#cce7ff}.card:nth-child(5n+3){background:#effbf5;border-color:#c6ead8}.card:nth-child(5n+4){background:#fff7e9;border-color:#ffdda0}.card:nth-child(5n){background:#fff1f6;border-color:#f2c5d5}.card h3{font-size:20px;margin-bottom:7px}
+.example{margin:18px 0;padding:20px;border-radius:18px;background:#fafbff;border:2px solid #dedff4;border-left:6px solid var(--p)}.example.green{background:#f5fffa;border-color:#c9ebdd;border-left-color:var(--g)}.example.orange{background:#fffaf1;border-color:#ffe0ad;border-left-color:var(--o)}.label{font-size:14px;font-weight:900;color:var(--p);margin-bottom:8px}.math{font-size:20px;font-weight:900;margin:8px 0}
+.table-wrap{overflow:auto;margin:20px 0;border:1px solid var(--line);border-radius:18px}table{width:100%;border-collapse:collapse;min-width:620px}th,td{padding:13px 12px;border-bottom:1px solid var(--line);text-align:center}th{background:#f1edff;color:#5137c7}td:first-child,th:first-child{text-align:left;font-weight:850}
+.chartbox{margin:22px 0;padding:22px;border-radius:22px;background:linear-gradient(145deg,#f8f6ff,#eef8ff);border:2px solid #d9d8f4;overflow:auto}.chartbox svg{min-width:680px;width:100%;height:auto;display:block}
+.pie-layout{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px;align-items:center}.pie-svg{padding:20px;border-radius:22px;background:#faf9ff;border:2px solid #dedaf4}.pie-svg svg{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:20px 0}.step{padding:18px;border-radius:18px;border:2px solid var(--line)}.step:nth-child(1){background:#f1efff;border-color:#d8d0ff}.step:nth-child(2){background:#eef8ff;border-color:#cce7ff}.step:nth-child(3){background:#fff7e9;border-color:#ffdda1}.step:nth-child(4){background:#effbf4;border-color:#c6ead5}.stepno{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--p);font-weight:900;margin-bottom:12px}.step:nth-child(2) .stepno{background:var(--b)}.step:nth-child(3) .stepno{background:var(--o)}.step:nth-child(4) .stepno{background:var(--g)}
+.two{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.box{padding:20px;border-radius:20px;border:2px solid var(--line)}.box:nth-child(odd){background:#f3f0ff;border-color:#d8d0ff}.box:nth-child(even){background:#effbf5;border-color:#c6ead8}
+.question{padding:18px;margin:12px 0;border:1px solid var(--line);border-radius:17px;background:#fff}.qrow{display:flex;justify-content:space-between;gap:14px;align-items:center}.qtext{font-size:18px;font-weight:800}.btn{border:0;padding:9px 14px;border-radius:10px;background:var(--p);color:#fff;font:inherit;font-weight:850;cursor:pointer;white-space:nowrap}.ans{display:none;margin-top:13px;padding:14px;border-radius:12px;background:#ecfbf5;color:#086147;font-weight:750}.ans.show{display:block}
+@media(max-width:850px){.cards,.steps{grid-template-columns:repeat(2,1fr)}.pie-layout,.two{grid-template-columns:1fr}}
+@media(max-width:600px){.section{padding:23px 16px}.hero{padding:35px 22px}.cards,.steps{grid-template-columns:1fr}.qrow{align-items:flex-start;flex-direction:column}.math{font-size:18px}}
+</style>
+</head>
+<body>
+<main class="page">
+<section class="hero"><span class="badge">ધોરણ 8 • ગણિત</span><h1>માહિતીનું નિયમન</h1><p>માહિતી એકત્ર કરવાથી શરૂઆત કરીને આવૃત્તિ કોષ્ટક, સ્તંભ આલેખ, પાઈ ચાર્ટ, અંશ માપ, ટકા અને સંભાવના સુધી — દરેક બાબતને આકૃતિ અને વિગતવાર ઉદાહરણો સાથે શીખો.</p></section>
+<nav class="nav"><a href="#data">માહિતી</a><a href="#frequency">આવૃત્તિ</a><a href="#bar">સ્તંભ આલેખ</a><a href="#pie">પાઈ ચાર્ટ</a><a href="#angle">અંશ માપ</a><a href="#percent">ટકા</a><a href="#probability">સંભાવના</a><a href="#practice">અભ્યાસ</a></nav>
+
+<section class="section" id="data">
+<div class="title"><div class="num">1</div><h2>માહિતીનું નિયમન એટલે શું?</h2></div>
+<p class="lead">આપણે એકત્ર કરેલી સંખ્યાઓ અથવા વિગતોને એવી રીતે ગોઠવવી કે તેને વાંચવી, સરખાવવી અને સમજવી સરળ બને, તેને <strong>માહિતીનું નિયમન</strong> કહે છે.</p>
+<div class="begin"><h3>ઉદાહરણથી સમજીએ</h3><p>એક વર્ગના 10 વિદ્યાર્થીઓના ગુણ છે: <strong>12, 15, 18, 12, 20, 15, 12, 18, 15, 20</strong>. આ કાચી માહિતી છે. તેને કોષ્ટક અથવા આલેખમાં ગોઠવતાં તરત ખબર પડે કે કયો ગુણ કેટલી વાર આવ્યો.</p></div>
+<div class="cards"><div class="card"><h3>કાચી માહિતી</h3><p>મૂળ સ્વરૂપમાં એકત્ર કરેલી માહિતી.</p></div><div class="card"><h3>આવૃત્તિ</h3><p>કોઈ મૂલ્ય કેટલી વાર આવે છે તેની સંખ્યા.</p></div><div class="card"><h3>આલેખ</h3><p>માહિતીને દૃશ્ય સ્વરૂપમાં રજૂ કરવાની રીત.</p></div></div>
+</section>
+
+<section class="section" id="frequency">
+<div class="title"><div class="num">2</div><h2>આવૃત્તિ કોષ્ટક</h2></div>
+<p class="lead">દરેક મૂલ્ય કેટલી વાર આવ્યું છે તે ગણીએ અને કોષ્ટકમાં લખીએ.</p>
+<div class="table-wrap"><table><thead><tr><th>ગુણ</th><th>ટેલી ચિહ્ન</th><th>આવૃત્તિ</th></tr></thead><tbody><tr><td>12</td><td>|||</td><td>3</td></tr><tr><td>15</td><td>|||</td><td>3</td></tr><tr><td>18</td><td>||</td><td>2</td></tr><tr><td>20</td><td>||</td><td>2</td></tr><tr><td><strong>કુલ</strong></td><td></td><td><strong>10</strong></td></tr></tbody></table></div>
+<div class="note"><strong>ચકાસણી:</strong> બધી આવૃત્તિઓનો સરવાળો કુલ અવલોકનોની સંખ્યા જેટલો હોવો જોઈએ. અહીં 3 + 3 + 2 + 2 = 10.</div>
+</section>
+
+<section class="section" id="bar">
+<div class="title"><div class="num">3</div><h2>સ્તંભ આલેખ (Bar Chart)</h2></div>
+<p class="lead">અલગ અલગ શ્રેણીઓની સંખ્યાની સરખામણી કરવા માટે સમાન પહોળાઈના સ્તંભો દોરીએ છીએ. સ્તંભની ઊંચાઈ મૂલ્ય દર્શાવે છે.</p>
+<div class="example"><div class="label">ઉદાહરણ: વિદ્યાર્થીઓને ગમતી રમતો</div><p>ક્રિકેટ 40, કબડ્ડી 25, ફૂટબોલ 30, ખો-ખો 20 અને વોલીબોલ 15 વિદ્યાર્થીઓને ગમે છે.</p></div>
+<div class="chartbox"><svg viewBox="0 0 900 500">
+<line x1="90" y1="40" x2="90" y2="420" stroke="#30384f" stroke-width="4"/><line x1="90" y1="420" x2="850" y2="420" stroke="#30384f" stroke-width="4"/>
+<g stroke="#dfe3ec" stroke-width="2"><line x1="90" y1="340" x2="850" y2="340"/><line x1="90" y1="260" x2="850" y2="260"/><line x1="90" y1="180" x2="850" y2="180"/><line x1="90" y1="100" x2="850" y2="100"/></g>
+<g font-size="20" font-weight="800" fill="#5d6578"><text x="50" y="427">0</text><text x="45" y="347">10</text><text x="45" y="267">20</text><text x="45" y="187">30</text><text x="45" y="107">40</text></g>
+<rect x="135" y="100" width="90" height="320" rx="12" fill="#6547dc"/><rect x="280" y="220" width="90" height="200" rx="12" fill="#2784e8"/><rect x="425" y="180" width="90" height="240" rx="12" fill="#15966d"/><rect x="570" y="260" width="90" height="160" rx="12" fill="#ef9218"/><rect x="715" y="300" width="90" height="120" rx="12" fill="#e55378"/>
+<g font-size="20" font-weight="900" text-anchor="middle"><text x="180" y="88">40</text><text x="325" y="208">25</text><text x="470" y="168">30</text><text x="615" y="248">20</text><text x="760" y="288">15</text></g>
+<g font-size="18" font-weight="800" text-anchor="middle"><text x="180" y="458">ક્રિકેટ</text><text x="325" y="458">કબડ્ડી</text><text x="470" y="458">ફૂટબોલ</text><text x="615" y="458">ખો-ખો</text><text x="760" y="458">વોલીબોલ</text></g>
+</svg></div>
+<div class="steps"><div class="step"><div class="stepno">1</div><h3>અક્ષ દોરો</h3><p>આડો અને ઊભો અક્ષ દોરો.</p></div><div class="step"><div class="stepno">2</div><h3>માપક્રમ નક્કી કરો</h3><p>જેમ કે 1 વિભાગ = 5 વિદ્યાર્થીઓ.</p></div><div class="step"><div class="stepno">3</div><h3>સ્તંભ દોરો</h3><p>દરેક શ્રેણી માટે યોગ્ય ઊંચાઈનો સ્તંભ.</p></div><div class="step"><div class="stepno">4</div><h3>નામ અને શીર્ષક</h3><p>અક્ષોના નામ અને આલેખનું શીર્ષક લખો.</p></div></div>
+</section>
+
+<section class="section" id="pie">
+<div class="title"><div class="num">4</div><h2>પાઈ ચાર્ટ (વર્તુળ આલેખ)</h2></div>
+<p class="lead">કુલ માહિતીને એક સંપૂર્ણ વર્તુળ તરીકે દર્શાવીએ છીએ. સંપૂર્ણ વર્તુળ <strong>360°</strong> અને કુલ માહિતી <strong>100%</strong> દર્શાવે છે.</p>
+<div class="formula">સંપૂર્ણ પાઈ ચાર્ટ = 360° = 100%</div>
+<div class="pie-layout">
+<div class="pie-svg"><svg viewBox="0 0 400 400">
+<circle cx="200" cy="200" r="150" fill="#6547dc"/>
+<path d="M200 200 L200 50 A150 150 0 0 1 342.66 246.35 Z" fill="#2784e8"/>
+<path d="M200 200 L342.66 246.35 A150 150 0 0 1 111.83 321.35 Z" fill="#15966d"/>
+<path d="M200 200 L111.83 321.35 A150 150 0 0 1 57.34 153.65 Z" fill="#ef9218"/>
+<path d="M200 200 L57.34 153.65 A150 150 0 0 1 200 50 Z" fill="#e55378"/>
+<circle cx="200" cy="200" r="5" fill="#fff"/>
+</svg></div>
+<div><h3>ઉદાહરણ: 40 વિદ્યાર્થીઓની પસંદગી</h3><div class="table-wrap"><table style="min-width:0"><thead><tr><th>રમત</th><th>વિદ્યાર્થી</th><th>ટકા</th><th>અંશ માપ</th></tr></thead><tbody><tr><td>ક્રિકેટ</td><td>12</td><td>30%</td><td>108°</td></tr><tr><td>ફૂટબોલ</td><td>10</td><td>25%</td><td>90°</td></tr><tr><td>કબડ્ડી</td><td>8</td><td>20%</td><td>72°</td></tr><tr><td>ખો-ખો</td><td>6</td><td>15%</td><td>54°</td></tr><tr><td>વોલીબોલ</td><td>4</td><td>10%</td><td>36°</td></tr></tbody></table></div></div>
+</div>
+</section>
+
+<section class="section" id="angle">
+<div class="title"><div class="num">5</div><h2>પાઈ ચાર્ટમાં અંશ માપ કેવી રીતે શોધવું?</h2></div>
+<div class="formula">અંશ માપ = (ભાગ ÷ કુલ) × 360°</div>
+<div class="example"><div class="label">ઉદાહરણ 1: 40માંથી 12 વિદ્યાર્થીઓ ક્રિકેટ પસંદ કરે છે</div><div class="math">અંશ માપ = (12 ÷ 40) × 360°</div><div class="math">= 0.3 × 360° = 108°</div><p>અટલે ક્રિકેટનો ભાગ પાઈ ચાર્ટમાં <strong>108°</strong>નો થશે.</p></div>
+<div class="example green"><div class="label">ઉદાહરણ 2: કુલ 60માંથી 15 વિદ્યાર્થીઓ</div><div class="math">(15 ÷ 60) × 360° = 1/4 × 360° = 90°</div><p>અંશ માપ = <strong>90°</strong>.</p></div>
+<div class="note"><strong>ચકાસણી:</strong> પાઈ ચાર્ટના બધા અંશ માપનો સરવાળો હંમેશાં 360° થવો જોઈએ.</div>
+</section>
+
+<section class="section" id="percent">
+<div class="title"><div class="num">6</div><h2>પાઈ ચાર્ટમાં ટકા કેવી રીતે શોધવા?</h2></div>
+<div class="two">
+<div class="box"><h3>માહિતી પરથી ટકા</h3><div class="formula" style="font-size:21px">ટકા = (ભાગ ÷ કુલ) × 100</div><p>40માંથી 12:</p><div class="math">(12 ÷ 40) × 100 = 30%</div></div>
+<div class="box"><h3>અંશ માપ પરથી ટકા</h3><div class="formula" style="font-size:21px">ટકા = (અંશ માપ ÷ 360°) × 100</div><p>90°નો ભાગ:</p><div class="math">(90 ÷ 360) × 100 = 25%</div></div>
+</div>
+<div class="example orange"><div class="label">ઉલટી રીત: ટકા પરથી અંશ માપ</div><div class="math">અંશ માપ = (ટકા ÷ 100) × 360°</div><div class="math">20% માટે = 20/100 × 360° = 72°</div></div>
+<div class="example"><div class="label">અંશ માપ પરથી મૂળ સંખ્યા શોધવી</div><p>કુલ 80 વિદ્યાર્થીઓ છે અને કોઈ વિભાગનું અંશ માપ 90° છે.</p><div class="math">ભાગ = (90° ÷ 360°) × 80</div><div class="math">= 1/4 × 80 = 20</div><p>અટલે તે વિભાગમાં <strong>20 વિદ્યાર્થીઓ</strong>.</p></div>
+<div class="table-wrap"><table><thead><tr><th>ભાગ</th><th>ટકા</th><th>અંશ માપ</th></tr></thead><tbody><tr><td>1/2</td><td>50%</td><td>180°</td></tr><tr><td>1/4</td><td>25%</td><td>90°</td></tr><tr><td>1/5</td><td>20%</td><td>72°</td></tr><tr><td>1/10</td><td>10%</td><td>36°</td></tr><tr><td>3/4</td><td>75%</td><td>270°</td></tr></tbody></table></div>
+</section>
+
+<section class="section" id="probability">
+<div class="title"><div class="num">7</div><h2>સંભાવના (Probability)</h2></div>
+<p class="lead">કોઈ ઘટના બનવાની શક્યતાનું સંખ્યાત્મક માપ <strong>સંભાવના</strong> કહેવાય. તેની કિંમત 0થી 1 વચ્ચે હોય છે.</p>
+<div class="formula">સંભાવના = અનુકૂળ પરિણામોની સંખ્યા ÷ કુલ શક્ય પરિણામોની સંખ્યા</div>
+<div class="cards"><div class="card"><h3>0</h3><p>અશક્ય ઘટના. જેમ કે સામાન્ય પાસામાં 7 આવવું.</p></div><div class="card"><h3>1</h3><p>નિશ્ચિત ઘટના. સામાન્ય પાસામાં 1થી 6માંથી કોઈ સંખ્યા આવવી.</p></div><div class="card"><h3>0 થી 1 વચ્ચે</h3><p>ઘટના શક્ય છે, પરંતુ નિશ્ચિત નથી.</p></div></div>
+<div class="example"><div class="label">ઉદાહરણ 1: સિક્કો ઉછાળવો</div><p>કુલ શક્ય પરિણામ: ચિત અથવા પટ = 2. ચિત માટે અનુકૂળ પરિણામ = 1.</p><div class="math">P(ચિત) = 1/2</div></div>
+<div class="example green"><div class="label">ઉદાહરણ 2: પાસો ફેંકતાં સમ સંખ્યા આવવાની સંભાવના</div><p>કુલ પરિણામ: {1,2,3,4,5,6} = 6. સમ સંખ્યાઓ: {2,4,6} = 3.</p><div class="math">P(સમ સંખ્યા) = 3/6 = 1/2</div></div>
+<div class="example orange"><div class="label">ઉદાહરણ 3: થેલીમાં 5 લાલ, 3 વાદળી અને 2 લીલા બોલ</div><p>કુલ બોલ = 10. લાલ બોલ = 5.</p><div class="math">P(લાલ) = 5/10 = 1/2</div><div class="math">P(વાદળી) = 3/10</div><div class="math">P(લીલો) = 2/10 = 1/5</div></div>
+<div class="warning"><strong>યાદ રાખો:</strong> સંભાવના ક્યારેય 0થી ઓછી કે 1થી મોટી ન હોઈ શકે.</div>
+</section>
+
+<section class="section" id="practice">
+<div class="title"><div class="num">8</div><h2>હવે તમે ઉકેલો</h2></div>
+<div class="question"><div class="qrow"><div class="qtext">1. કુલ 50માંથી 20 વિદ્યાર્થીઓનો પાઈ ચાર્ટમાં અંશ માપ શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">(20÷50)×360° = <strong>144°</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">2. પાઈ ચાર્ટમાં 72°નો ભાગ કેટલા ટકા દર્શાવે છે?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">(72÷360)×100 = <strong>20%</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">3. 35% માટે પાઈ ચાર્ટનું અંશ માપ શોધો.</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">(35÷100)×360° = <strong>126°</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">4. કુલ 120 લોકોમાં પાઈ ચાર્ટનો એક ભાગ 60° છે. તે કેટલા લોકો દર્શાવે છે?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">(60÷360)×120 = <strong>20 લોકો</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">5. પાસો ફેંકતાં 5થી મોટી સંખ્યા આવવાની સંભાવના?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">5થી મોટી માત્ર 6 છે. અનુકૂળ 1, કુલ 6. સંભાવના = <strong>1/6</strong>.</div></div>
+<div class="question"><div class="qrow"><div class="qtext">6. થેલીમાં 4 સફેદ અને 6 કાળા બોલ છે. સફેદ બોલ મળવાની સંભાવના?</div><button class="btn" onclick="showA(this)">જવાબ જુઓ</button></div><div class="ans">કુલ 10, સફેદ 4. P(સફેદ)=4/10=<strong>2/5</strong>.</div></div>
+</section>
+</main>
+<script>function showA(b){const a=b.closest(".question").querySelector(".ans");a.classList.toggle("show");b.textContent=a.classList.contains("show")?"જવાબ છુપાવો":"જવાબ જુઓ"}</script>
+</body>
+</html>
