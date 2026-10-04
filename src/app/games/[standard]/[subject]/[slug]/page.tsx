@@ -299,17 +299,7 @@ export default async function GamePage({
             className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
           >
 
-            <div className="border-b border-slate-200 px-4 py-3 sm:px-5">
-
-              <h2 className="text-base font-bold text-slate-900 sm:text-lg">
-                {game.title} રમો
-              </h2>
-
-              <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                નીચેની interactive activity શરૂ કરો.
-              </p>
-
-            </div>
+           
 
             <iframe
               src={gameUrl}

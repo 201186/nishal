@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ખૂટતી સંખ્યા | ધોરણ 1 ગણિત</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:"Noto Sans Gujarati","Shruti",Arial,sans-serif;
+  background:#ffffff;
+  color:#1f2937;
+  min-height:100vh;
+}
+
+button{
+  font-family:inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.game-header{
+  width:100%;
+  padding:28px 20px 24px;
+  text-align:center;
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.game-header h1{
+  margin-bottom:8px;
+  color:#111827;
+  font-size:32px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.game-header p{
+  color:#64748b;
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container{
+  width:min(1400px,94%);
+  margin:0 auto;
+  padding:30px 0 50px;
+}
+
+/* =========================
+   RANGE
+========================= */
+
+.range-selection{
+  width:min(900px,100%);
+  margin:0 auto 24px;
+  text-align:center;
+}
+
+.range-title{
+  margin-bottom:12px;
+  color:#111827;
+  font-size:18px;
+  font-weight:800;
+}
+
+.range-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:min(760px,100%);
+  margin:0 auto;
+}
+
+.range-btn{
+  min-height:58px;
+  border:2px solid #dbe2ea;
+  border-radius:14px;
+  background:#ffffff;
+  color:#111827;
+  font-size:21px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    background .18s ease,
+    box-shadow .18s ease;
+}
+
+.range-btn:hover{
+  transform:translateY(-2px);
+  border-color:#60a5fa;
+  background:#f8fbff;
+  box-shadow:0 8px 18px rgba(37,99,235,.10);
+}
+
+.range-btn.active{
+  border-color:#2563eb;
+  background:#eff6ff;
+  color:#1d4ed8;
+  box-shadow:0 8px 20px rgba(37,99,235,.12);
+}
+
+/* =========================
+   INFO
+========================= */
+
+.info-bar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  width:min(900px,100%);
+  margin:0 auto 24px;
+}
+
+.info-box{
+  padding:15px 12px;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  text-align:center;
+}
+
+.info-label{
+  display:block;
+  margin-bottom:5px;
+  color:#64748b;
+  font-size:13px;
+}
+
+.info-value{
+  display:block;
+  color:#111827;
+  font-size:23px;
+  font-weight:800;
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+.question-area{
+  width:min(1200px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+
+.question-title{
+  margin-bottom:18px;
+  color:#111827;
+  font-size:22px;
+  font-weight:800;
+}
+
+.number-sequence{
+  min-height:190px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+  padding:28px;
+  margin-bottom:22px;
+  background:#f8fbff;
+  border:2px solid #dbeafe;
+  border-radius:22px;
+}
+
+.sequence-number{
+  width:150px;
+  min-height:105px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  border:2px solid #dbe2ea;
+  border-radius:18px;
+  background:#ffffff;
+  color:#111827;
+  font-size:42px;
+  font-weight:800;
+}
+
+.sequence-number.missing{
+  border:3px dashed #60a5fa;
+  background:#eff6ff;
+  color:#2563eb;
+}
+
+.sequence-number.missing::before{
+  content:"?";
+  font-size:42px;
+}
+
+/* =========================
+   OPTIONS
+========================= */
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(100px,1fr));
+  gap:14px;
+  width:min(900px,100%);
+  margin:0 auto;
+}
+
+.options button{
+  min-height:76px;
+  border:2px solid #dbe2ea;
+  border-radius:15px;
+  background:#ffffff;
+  color:#111827;
+  font-size:30px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    background .18s ease,
+    box-shadow .18s ease;
+}
+
+.options button:hover:not(:disabled){
+  transform:translateY(-3px);
+  border-color:#60a5fa;
+  background:#f8fbff;
+  box-shadow:0 8px 18px rgba(37,99,235,.10);
+}
+
+.options button:disabled{
+  cursor:default;
+}
+
+.correct{
+  background:#dcfce7!important;
+  border-color:#22c55e!important;
+  color:#15803d!important;
+}
+
+.wrong{
+  background:#fee2e2!important;
+  border-color:#ef4444!important;
+  color:#b91c1c!important;
+  animation:shake .3s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message{
+  min-height:52px;
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  font-weight:800;
+  text-align:center;
+}
+
+.message.success{
+  color:#15803d;
+}
+
+.message.error{
+  color:#dc2626;
+}
+
+/* =========================
+   NEW GAME
+========================= */
+
+.actions{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+
+.new-game-btn{
+  min-height:50px;
+  padding:13px 28px;
+  border:none;
+  border-radius:10px;
+  background:#111827;
+  color:#ffffff;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.new-game-btn:hover{
+  background:#000000;
+  transform:translateY(-1px);
+}
+
+/* =========================
+   POPUPS
+========================= */
+
+.answer-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  z-index:3000;
+  width:min(330px,88%);
+  padding:26px 24px;
+  border-radius:22px;
+  text-align:center;
+  color:#ffffff;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.7);
+  transition:
+    opacity .18s ease,
+    transform .18s ease,
+    visibility .18s ease;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.answer-popup.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.correct-popup{
+  background:linear-gradient(135deg,#22c55e,#15803d);
+}
+
+.wrong-popup{
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+.popup-icon{
+  width:68px;
+  height:68px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+  font-size:42px;
+  font-weight:900;
+}
+
+.popup-title{
+  display:block;
+  font-size:25px;
+  font-weight:900;
+}
+
+.popup-subtitle{
+  display:block;
+  margin-top:6px;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.5;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result-overlay{
+  position:fixed;
+  inset:0;
+  z-index:6000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(15,23,42,.12);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+
+.result-overlay.show{
+  display:flex;
+}
+
+.result-card{
+  width:min(440px,94%);
+  padding:30px 24px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(15,23,42,.18);
+}
+
+.result-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#dcfce7;
+  border-radius:50%;
+  color:#15803d;
+  font-size:36px;
+  font-weight:900;
+}
+
+.result-card h2{
+  margin-bottom:8px;
+  color:#15803d;
+  font-size:28px;
+  font-weight:800;
+}
+
+.result-card > p{
+  margin-bottom:22px;
+  color:#64748b;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.result-stat{
+  padding:16px 10px;
+  background:#f8fafc;
+  border-radius:12px;
+}
+
+.result-stat span{
+  display:block;
+  margin-bottom:5px;
+  color:#64748b;
+  font-size:13px;
+}
+
+.result-stat strong{
+  color:#111827;
+  font-size:24px;
+}
+
+.play-again-btn{
+  width:100%;
+  min-height:52px;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:#ffffff;
+  font-size:17px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.play-again-btn:hover{
+  background:#1d4ed8;
+}
+
+/* =========================
+   BIG SCREEN
+========================= */
+
+@media(min-width:1440px){
+
+  .game-header{
+    padding:30px 24px 26px;
+  }
+
+  .game-header h1{
+    font-size:clamp(34px,2.2vw,46px);
+  }
+
+  .game-header p{
+    font-size:clamp(18px,1.2vw,22px);
+  }
+
+  .container{
+    width:min(1600px,92%);
+    padding-top:36px;
+  }
+
+  .info-bar{
+    width:min(1050px,100%);
+  }
+
+  .question-area{
+    width:min(1300px,100%);
+  }
+
+  .number-sequence{
+    min-height:220px;
+    gap:22px;
+  }
+
+  .sequence-number{
+    width:190px;
+    min-height:125px;
+    font-size:48px;
+  }
+
+  .sequence-number.missing::before{
+    font-size:48px;
+  }
+
+  .options{
+    width:min(1100px,100%);
+    gap:18px;
+  }
+
+  .options button{
+    min-height:90px;
+    font-size:36px;
+    border-radius:16px;
+  }
+}
+
+@media(min-width:1800px){
+
+  .container{
+    width:min(1750px,92%);
+  }
+
+  .question-area{
+    width:min(1450px,100%);
+  }
+
+  .number-sequence{
+    min-height:240px;
+    gap:26px;
+  }
+
+  .sequence-number{
+    width:220px;
+    min-height:145px;
+    font-size:54px;
+  }
+
+  .sequence-number.missing::before{
+    font-size:54px;
+  }
+
+  .options{
+    width:min(1200px,100%);
+  }
+
+  .options button{
+    min-height:100px;
+    font-size:40px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:700px){
+
+  .game-header{
+    padding:20px 14px 18px;
+  }
+
+  .game-header h1{
+    font-size:24px;
+  }
+
+  .game-header p{
+    font-size:14px;
+  }
+
+  .container{
+    width:94%;
+    padding:18px 0 36px;
+  }
+
+  .range-selection{
+    margin-bottom:18px;
+  }
+
+  .range-title{
+    font-size:16px;
+  }
+
+  .range-grid{
+    gap:8px;
+  }
+
+  .range-btn{
+    min-height:52px;
+    border-radius:10px;
+    font-size:18px;
+  }
+
+  .info-bar{
+    gap:8px;
+    margin-bottom:18px;
+  }
+
+  .info-box{
+    padding:11px 7px;
+  }
+
+  .info-label{
+    font-size:12px;
+  }
+
+  .info-value{
+    font-size:20px;
+  }
+
+  .question-title{
+    margin-bottom:12px;
+    font-size:18px;
+  }
+
+  .number-sequence{
+    min-height:120px;
+    gap:7px;
+    padding:14px 8px;
+    border-radius:18px;
+  }
+
+  .sequence-number{
+    width:23%;
+    min-height:72px;
+    padding:6px;
+    border-radius:11px;
+    font-size:24px;
+  }
+
+  .sequence-number.missing{
+    border-width:2px;
+  }
+
+  .sequence-number.missing::before{
+    font-size:28px;
+  }
+
+  .options{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .options button{
+    min-height:64px;
+    border-radius:10px;
+    font-size:25px;
+  }
+
+  .message{
+    min-height:44px;
+    margin-top:14px;
+    font-size:16px;
+  }
+
+  .new-game-btn{
+    width:100%;
+  }
+
+  .result-card{
+    padding:26px 18px;
+  }
+}
+
+@media(max-width:380px){
+
+  .number-sequence{
+    gap:5px;
+    padding-inline:5px;
+  }
+
+  .sequence-number{
+    min-height:64px;
+    font-size:21px;
+  }
+
+  .sequence-number.missing::before{
+    font-size:24px;
+  }
+
+  .options{
+    gap:7px;
+  }
+
+  .options button{
+    min-height:58px;
+    font-size:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="game-header">
+  <h1>ખૂટતી સંખ્યા</h1>
+  <p>ક્રમમાં આપેલી સંખ્યાઓ જુઓ અને ખૂટતી સંખ્યા પસંદ કરો.</p>
+</header>
+
+<main class="container">
+
+  <!-- RANGE -->
+
+  <section class="range-selection" aria-label="સંખ્યાની શ્રેણી પસંદ કરો">
+
+    <div class="range-title">
+      સંખ્યાની શ્રેણી પસંદ કરો
+    </div>
+
+    <div class="range-grid">
+
+      <button
+        class="range-btn active"
+        type="button"
+        data-min="1"
+        data-max="10"
+      >
+        ૧ થી ૧૦
+      </button>
+
+      <button
+        class="range-btn"
+        type="button"
+        data-min="11"
+        data-max="20"
+      >
+        ૧૧ થી ૨૦
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- INFO -->
+
+  <div class="info-bar">
+
+    <div class="info-box">
+      <span class="info-label">પ્રશ્ન</span>
+      <span id="questionNumber" class="info-value">૧</span>
+    </div>
+
+    <div class="info-box">
+      <span class="info-label">સાચા</span>
+      <span id="correctScore" class="info-value">૦</span>
+    </div>
+
+    <div class="info-box">
+      <span class="info-label">ખોટા</span>
+      <span id="wrongScore" class="info-value">૦</span>
+    </div>
+
+  </div>
+
+  <!-- QUESTION -->
+
+  <section class="question-area">
+
+    <h2 class="question-title">
+      ખૂટતી સંખ્યા પસંદ કરો
+    </h2>
+
+    <div
+      id="numberSequence"
+      class="number-sequence"
+      aria-label="ચાર સંખ્યાનો ક્રમ"
+    ></div>
+
+    <div
+      id="options"
+      class="options"
+    ></div>
+
+    <div
+      id="message"
+      class="message"
+      aria-live="polite"
+    ></div>
+
+    <div class="actions">
+      <button
+        id="newGameBtn"
+        class="new-game-btn"
+        type="button"
+      >
+        નવી રમત
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- CORRECT POPUP -->
+
+<div
+  id="correctPopup"
+  class="answer-popup correct-popup"
+  role="status"
+>
+  <div class="popup-icon">✓</div>
+  <span class="popup-title">ખૂબ સરસ!</span>
+  <span class="popup-subtitle">સાચો જવાબ</span>
+</div>
+
+<!-- WRONG POPUP -->
+
+<div
+  id="wrongPopup"
+  class="answer-popup wrong-popup"
+  role="status"
+>
+  <div class="popup-icon">×</div>
+  <span class="popup-title">ફરી પ્રયત્ન કરો</span>
+  <span class="popup-subtitle">સાચો જવાબ જુઓ અને ફરી શીખો.</span>
+</div>
+
+<!-- RESULT -->
+
+<div
+  id="resultOverlay"
+  class="result-overlay"
+>
+
+  <div class="result-card">
+
+    <div class="result-icon">✓</div>
+
+    <h2>રમત પૂર્ણ!</h2>
+
+    <p>
+      ખૂબ સરસ! તમે બધા પ્રશ્નો પૂર્ણ કર્યા.
+    </p>
+
+    <div class="result-stats">
+
+      <div class="result-stat">
+        <span>સાચા જવાબ</span>
+        <strong id="finalCorrect">૦</strong>
+      </div>
+
+      <div class="result-stat">
+        <span>ખોટા પ્રયત્ન</span>
+        <strong id="finalWrong">૦</strong>
+      </div>
+
+    </div>
+
+    <button
+      id="playAgainBtn"
+      class="play-again-btn"
+      type="button"
+    >
+      ફરીથી રમો
+    </button>
+
+  </div>
+
+</div>
+
+<!-- SOUNDS -->
+
+<audio
+  id="correctSound"
+  src="/sounds/correct.mp3"
+  preload="auto"
+></audio>
+
+<audio
+  id="wrongSound"
+  src="/sounds/wrong.mp3"
+  preload="auto"
+></audio>
+
+<audio
+  id="completeSound"
+  src="/sounds/complete.mp3"
+  preload="auto"
+></audio>
+
+<script>
+
+const guj = [
+  "",
+  "૧",
+  "૨",
+  "૩",
+  "૪",
+  "૫",
+  "૬",
+  "૭",
+  "૮",
+  "૯",
+  "૧૦",
+  "૧૧",
+  "૧૨",
+  "૧૩",
+  "૧૪",
+  "૧૫",
+  "૧૬",
+  "૧૭",
+  "૧૮",
+  "૧૯",
+  "૨૦"
+];
+
+const rangeButtons =
+  document.querySelectorAll(".range-btn");
+
+const questionNumber =
+  document.getElementById("questionNumber");
+
+const correctScore =
+  document.getElementById("correctScore");
+
+const wrongScore =
+  document.getElementById("wrongScore");
+
+const numberSequence =
+  document.getElementById("numberSequence");
+
+const options =
+  document.getElementById("options");
+
+const message =
+  document.getElementById("message");
+
+const correctPopup =
+  document.getElementById("correctPopup");
+
+const wrongPopup =
+  document.getElementById("wrongPopup");
+
+const correctSound =
+  document.getElementById("correctSound");
+
+const wrongSound =
+  document.getElementById("wrongSound");
+
+const completeSound =
+  document.getElementById("completeSound");
+
+const resultOverlay =
+  document.getElementById("resultOverlay");
+
+const finalCorrect =
+  document.getElementById("finalCorrect");
+
+const finalWrong =
+  document.getElementById("finalWrong");
+
+let currentQuestion = 1;
+
+let missingNumber = 1;
+
+let correctCount = 0;
+
+let wrongCount = 0;
+
+const totalQuestions = 10;
+
+let rangeMin = 1;
+
+let rangeMax = 10;
+
+let popupTimer = null;
+
+
+/* =========================
+   RANDOM
+========================= */
+
+function random(min,max){
+
+  return Math.floor(
+    Math.random() * (max - min + 1)
+  ) + min;
+
+}
+
+
+/* =========================
+   AUDIO
+========================= */
+
+function playAudio(audio){
+
+  if(!audio){
+    return;
+  }
+
+  audio.pause();
+  audio.currentTime = 0;
+
+  const promise = audio.play();
+
+  if(promise !== undefined){
+    promise.catch(function(){});
+  }
+
+}
+
+function stopSounds(){
+
+  [
+    correctSound,
+    wrongSound,
+    completeSound
+  ].forEach(function(audio){
+
+    if(audio){
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+  });
+
+}
+
+
+/* =========================
+   POPUPS
+========================= */
+
+function hidePopups(){
+
+  correctPopup.classList.remove("show");
+  wrongPopup.classList.remove("show");
+
+}
+
+function showPopup(type){
+
+  clearTimeout(popupTimer);
+
+  hidePopups();
+
+  const popup =
+    type === "correct"
+      ? correctPopup
+      : wrongPopup;
+
+  void popup.offsetWidth;
+
+  popup.classList.add("show");
+
+  popupTimer =
+    setTimeout(function(){
+
+      popup.classList.remove("show");
+
+    },850);
+
+}
+
+
+/* =========================
+   SCORE
+========================= */
+
+function updateScore(){
+
+  questionNumber.textContent =
+    guj[currentQuestion];
+
+  correctScore.textContent =
+    guj[correctCount] || correctCount;
+
+  wrongScore.textContent =
+    guj[wrongCount] || wrongCount;
+
+}
+
+
+/* =========================
+   ANSWERS
+========================= */
+
+function generateAnswers(correctAnswer){
+
+  const answers = [
+    correctAnswer
+  ];
+
+  while(answers.length < 4){
+
+    const value =
+      random(
+        rangeMin,
+        rangeMax
+      );
+
+    if(!answers.includes(value)){
+
+      answers.push(value);
+
+    }
+
+  }
+
+  return answers.sort(
+    () => Math.random() - 0.5
+  );
+
+}
+
+
+/* =========================
+   CREATE SEQUENCE
+========================= */
+
+function createSequence(){
+
+  hidePopups();
+
+  message.textContent = "";
+
+  message.className = "message";
+
+  numberSequence.innerHTML = "";
+
+  options.innerHTML = "";
+
+  /*
+    Four consecutive numbers.
+
+    Example:
+    ૨  ૩  ?  ૫
+
+    Correct answer:
+    ૪
+  */
+
+  const start =
+    random(
+      rangeMin,
+      rangeMax - 3
+    );
+
+  const missingIndex =
+    random(0,3);
+
+  missingNumber =
+    start + missingIndex;
+
+  for(let i = 0; i < 4; i++){
+
+    const value =
+      start + i;
+
+    const box =
+      document.createElement("div");
+
+    box.className =
+      "sequence-number";
+
+    if(i === missingIndex){
+
+      box.classList.add("missing");
+
+      box.setAttribute(
+        "aria-label",
+        "ખૂટતી સંખ્યા"
+      );
+
+    }else{
+
+      box.textContent =
+        guj[value];
+
+    }
+
+    numberSequence.appendChild(box);
+
+  }
+
+  const answers =
+    generateAnswers(
+      missingNumber
+    );
+
+  answers.forEach(function(value){
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+
+    button.textContent =
+      guj[value];
+
+    button.addEventListener(
+      "click",
+      function(){
+
+        checkAnswer(
+          value,
+          button
+        );
+
+      }
+    );
+
+    options.appendChild(button);
+
+  });
+
+  updateScore();
+
+}
+
+
+/* =========================
+   CHECK ANSWER
+========================= */
+
+function checkAnswer(
+  value,
+  button
+){
+
+  const buttons =
+    document.querySelectorAll(
+      ".options button"
+    );
+
+  buttons.forEach(function(btn){
+
+    btn.disabled = true;
+
+  });
+
+  if(value === missingNumber){
+
+    button.classList.add(
+      "correct"
+    );
+
+    correctCount++;
+
+    updateScore();
+
+    message.textContent =
+      "ખૂબ સરસ! સાચી ખૂટતી સંખ્યા.";
+
+    message.className =
+      "message success";
+
+    playAudio(correctSound);
+
+    showPopup("correct");
+
+  }else{
+
+    button.classList.add(
+      "wrong"
+    );
+
+    wrongCount++;
+
+    updateScore();
+
+    buttons.forEach(function(btn){
+
+      if(
+        btn.textContent ===
+        guj[missingNumber]
+      ){
+
+        btn.classList.add(
+          "correct"
+        );
+
+      }
+
+    });
+
+    message.textContent =
+      "ફરીથી પ્રયત્ન કરો.";
+
+    message.className =
+      "message error";
+
+    playAudio(wrongSound);
+
+    showPopup("wrong");
+
+  }
+
+  setTimeout(function(){
+
+    if(currentQuestion >= totalQuestions){
+
+      showResult();
+
+      return;
+
+    }
+
+    currentQuestion++;
+
+    createSequence();
+
+  },850);
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+function showResult(){
+
+  hidePopups();
+
+  finalCorrect.textContent =
+    guj[correctCount] || correctCount;
+
+  finalWrong.textContent =
+    guj[wrongCount] || wrongCount;
+
+  resultOverlay.classList.add("show");
+
+  playAudio(completeSound);
+
+}
+
+
+/* =========================
+   RANGE
+========================= */
+
+rangeButtons.forEach(function(button){
+
+  button.addEventListener(
+    "click",
+    function(){
+
+      rangeMin =
+        Number(button.dataset.min);
+
+      rangeMax =
+        Number(button.dataset.max);
+
+      rangeButtons.forEach(function(item){
+
+        item.classList.remove("active");
+
+      });
+
+      button.classList.add("active");
+
+      startGame();
+
+    }
+  );
+
+});
+
+
+/* =========================
+   START / RESET
+========================= */
+
+function startGame(){
+
+  stopSounds();
+
+  hidePopups();
+
+  resultOverlay.classList.remove("show");
+
+  currentQuestion = 1;
+
+  correctCount = 0;
+
+  wrongCount = 0;
+
+  createSequence();
+
+}
+
+
+/* =========================
+   BUTTONS
+========================= */
+
+document
+  .getElementById("newGameBtn")
+  .addEventListener(
+    "click",
+    startGame
+  );
+
+document
+  .getElementById("playAgainBtn")
+  .addEventListener(
+    "click",
+    startGame
+  );
+
+
+/* =========================
+   START
+========================= */
+
+startGame();
+
+</script>
+
+</body>
+</html>

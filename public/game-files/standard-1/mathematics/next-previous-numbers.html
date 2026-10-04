@@ -3,120 +3,1386 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>આગળ - પાછળની સંખ્યા</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+
+<title>આગળ - પાછળની સંખ્યા | ધોરણ 1 ગણિત</title>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Noto Sans Gujarati',sans-serif}
-body{
-background:#f8fafc;
-display:flex;
-justify-content:center;
-align-items:center;
-min-height:100vh;
-padding:20px;
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
 }
-.game{background:#fff;max-width:520px;width:100%;border-radius:20px;padding:30px;box-shadow:0 10px 30px rgba(0,0,0,.2);text-align:center}
-h1{color:#2196f3;margin-bottom:20px}
-.score-board{display:flex;gap:15px;margin-bottom:25px}
-.score-box{flex:1;border-radius:18px;padding:14px;color:#fff}
-.correct-box{background:#22c55e}
-.wrong-box{background:#ef4444}
-.label{font-size:18px;font-weight:700}
-.value{font-size:30px;font-weight:800;margin-top:5px}
-.question{font-size:30px;margin:25px 0;font-weight:700;color:#ff5722}
-.options{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.options button{padding:18px;font-size:28px;border:none;border-radius:15px;cursor:pointer;background:#2196f3;color:#fff;transition:.2s}
-.options button:hover{background:#1976d2}
-.correct{background:#22c55e!important}
-.wrong{background:#ef4444!important}
-#message{margin-top:20px;font-size:22px;font-weight:700;min-height:32px}
+
+html,
+body{
+  width:100%;
+  max-width:100%;
+  overflow-x:hidden;
+}
+
+body{
+  font-family:"Noto Sans Gujarati","Shruti",Arial,sans-serif;
+  background:#ffffff;
+  color:#1f2937;
+  min-height:100vh;
+}
+
+button{
+  font-family:inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.game-header{
+  width:100%;
+  padding:28px 20px 24px;
+  text-align:center;
+  background:#ffffff;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.game-header h1{
+  margin-bottom:8px;
+  color:#111827;
+  font-size:32px;
+  font-weight:800;
+  line-height:1.3;
+}
+
+.game-header p{
+  color:#64748b;
+  font-size:17px;
+  line-height:1.6;
+}
+
+/* =========================
+   MAIN
+========================= */
+
+.container{
+  width:min(1400px,94%);
+  margin:0 auto;
+  padding:30px 0 50px;
+}
+
+/* =========================
+   RANGE
+========================= */
+
+.range-selection{
+  width:min(900px,100%);
+  margin:0 auto 24px;
+  text-align:center;
+}
+
+.range-title{
+  margin-bottom:12px;
+  color:#111827;
+  font-size:18px;
+  font-weight:800;
+}
+
+.range-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  width:min(760px,100%);
+  margin:0 auto;
+}
+
+.range-btn{
+  min-height:58px;
+  border:2px solid #dbe2ea;
+  border-radius:14px;
+  background:#ffffff;
+  color:#111827;
+  font-size:21px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    background .18s ease,
+    box-shadow .18s ease;
+}
+
+.range-btn:hover{
+  transform:translateY(-2px);
+  border-color:#60a5fa;
+  background:#f8fbff;
+  box-shadow:0 8px 18px rgba(37,99,235,.10);
+}
+
+.range-btn.active{
+  border-color:#2563eb;
+  background:#eff6ff;
+  color:#1d4ed8;
+  box-shadow:0 8px 20px rgba(37,99,235,.12);
+}
+
+/* =========================
+   INFO
+========================= */
+
+.info-bar{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  width:min(900px,100%);
+  margin:0 auto 24px;
+}
+
+.info-box{
+  padding:15px 12px;
+  background:#f8fafc;
+  border:1px solid #e2e8f0;
+  border-radius:12px;
+  text-align:center;
+}
+
+.info-label{
+  display:block;
+  margin-bottom:5px;
+  color:#64748b;
+  font-size:13px;
+}
+
+.info-value{
+  display:block;
+  color:#111827;
+  font-size:23px;
+  font-weight:800;
+}
+
+/* =========================
+   QUESTION
+========================= */
+
+.question-area{
+  width:min(1000px,100%);
+  margin:0 auto;
+  text-align:center;
+}
+
+.question-title{
+  margin-bottom:18px;
+  color:#111827;
+  font-size:22px;
+  font-weight:800;
+}
+
+.question{
+  min-height:130px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  margin-bottom:20px;
+  background:#f8fbff;
+  border:2px solid #dbeafe;
+  border-radius:22px;
+  color:#1e40af;
+  font-size:30px;
+  font-weight:800;
+  line-height:1.5;
+}
+
+/* =========================
+   ANSWERS
+========================= */
+
+.options{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(100px,1fr));
+  gap:14px;
+  width:min(900px,100%);
+  margin:0 auto;
+}
+
+.options button{
+  min-height:76px;
+  border:2px solid #dbe2ea;
+  border-radius:15px;
+  background:#ffffff;
+  color:#111827;
+  font-size:30px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    transform .18s ease,
+    border-color .18s ease,
+    background .18s ease,
+    box-shadow .18s ease;
+}
+
+.options button:hover:not(:disabled){
+  transform:translateY(-3px);
+  border-color:#60a5fa;
+  background:#f8fbff;
+  box-shadow:0 8px 18px rgba(37,99,235,.10);
+}
+
+.options button:disabled{
+  cursor:default;
+}
+
+.correct{
+  background:#dcfce7!important;
+  border-color:#22c55e!important;
+  color:#15803d!important;
+}
+
+.wrong{
+  background:#fee2e2!important;
+  border-color:#ef4444!important;
+  color:#b91c1c!important;
+  animation:shake .3s ease;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  50%{transform:translateX(5px)}
+  75%{transform:translateX(-5px)}
+}
+
+/* =========================
+   MESSAGE
+========================= */
+
+.message{
+  min-height:52px;
+  margin-top:20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:19px;
+  font-weight:800;
+  text-align:center;
+}
+
+.message.success{
+  color:#15803d;
+}
+
+.message.error{
+  color:#dc2626;
+}
+
+/* =========================
+   NEW GAME
+========================= */
+
+.actions{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+
+.new-game-btn{
+  min-height:50px;
+  padding:13px 28px;
+  border:none;
+  border-radius:10px;
+  background:#111827;
+  color:#ffffff;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+  touch-action:manipulation;
+  transition:
+    background .2s ease,
+    transform .2s ease;
+}
+
+.new-game-btn:hover{
+  background:#000000;
+  transform:translateY(-1px);
+}
+
+/* =========================
+   POPUPS
+========================= */
+
+.answer-popup{
+  position:fixed;
+  top:50%;
+  left:50%;
+  z-index:3000;
+  width:min(330px,88%);
+  padding:26px 24px;
+  border-radius:22px;
+  text-align:center;
+  color:#ffffff;
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translate(-50%,-50%) scale(.7);
+  transition:
+    opacity .18s ease,
+    transform .18s ease,
+    visibility .18s ease;
+  box-shadow:0 20px 50px rgba(0,0,0,.25);
+}
+
+.answer-popup.show{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.correct-popup{
+  background:linear-gradient(135deg,#22c55e,#15803d);
+}
+
+.wrong-popup{
+  background:linear-gradient(135deg,#ef4444,#b91c1c);
+}
+
+.popup-icon{
+  width:68px;
+  height:68px;
+  margin:0 auto 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  background:rgba(255,255,255,.2);
+  font-size:42px;
+  font-weight:900;
+}
+
+.popup-title{
+  display:block;
+  font-size:25px;
+  font-weight:900;
+}
+
+.popup-subtitle{
+  display:block;
+  margin-top:6px;
+  font-size:15px;
+  font-weight:600;
+  line-height:1.5;
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result-overlay{
+  position:fixed;
+  inset:0;
+  z-index:6000;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background:rgba(15,23,42,.12);
+  backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);
+}
+
+.result-overlay.show{
+  display:flex;
+}
+
+.result-card{
+  width:min(440px,94%);
+  padding:30px 24px;
+  background:#ffffff;
+  border:1px solid #e2e8f0;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(15,23,42,.18);
+}
+
+.result-icon{
+  width:70px;
+  height:70px;
+  margin:0 auto 16px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#dcfce7;
+  border-radius:50%;
+  color:#15803d;
+  font-size:36px;
+  font-weight:900;
+}
+
+.result-card h2{
+  margin-bottom:8px;
+  color:#15803d;
+  font-size:28px;
+  font-weight:800;
+}
+
+.result-card > p{
+  margin-bottom:22px;
+  color:#64748b;
+  font-size:16px;
+  line-height:1.6;
+}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-bottom:22px;
+}
+
+.result-stat{
+  padding:16px 10px;
+  background:#f8fafc;
+  border-radius:12px;
+}
+
+.result-stat span{
+  display:block;
+  margin-bottom:5px;
+  color:#64748b;
+  font-size:13px;
+}
+
+.result-stat strong{
+  color:#111827;
+  font-size:24px;
+}
+
+.play-again-btn{
+  width:100%;
+  min-height:52px;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:#2563eb;
+  color:#ffffff;
+  font-size:17px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.play-again-btn:hover{
+  background:#1d4ed8;
+}
+
+/* =========================
+   BIG SCREEN
+========================= */
+
+@media(min-width:1440px){
+
+  .game-header{
+    padding:30px 24px 26px;
+  }
+
+  .game-header h1{
+    font-size:clamp(34px,2.2vw,46px);
+  }
+
+  .game-header p{
+    font-size:clamp(18px,1.2vw,22px);
+  }
+
+  .container{
+    width:min(1600px,92%);
+    padding-top:36px;
+  }
+
+  .info-bar{
+    width:min(1050px,100%);
+  }
+
+  .question-area{
+    width:min(1200px,100%);
+  }
+
+  .question{
+    min-height:180px;
+    font-size:38px;
+  }
+
+  .options{
+    width:min(1100px,100%);
+    gap:18px;
+  }
+
+  .options button{
+    min-height:90px;
+    font-size:36px;
+    border-radius:16px;
+  }
+
+  .new-game-btn{
+    min-height:58px;
+    padding:15px 34px;
+    font-size:19px;
+  }
+}
+
+@media(min-width:1800px){
+
+  .container{
+    width:min(1750px,92%);
+  }
+
+  .question-area{
+    width:min(1350px,100%);
+  }
+
+  .question{
+    min-height:200px;
+    font-size:42px;
+  }
+
+  .options{
+    width:min(1200px,100%);
+  }
+
+  .options button{
+    min-height:100px;
+    font-size:40px;
+  }
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(min-width:601px) and (max-width:1023px){
+
+  .options{
+    grid-template-columns:repeat(4,minmax(80px,1fr));
+  }
+
+  .options button{
+    min-height:72px;
+  }
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:600px){
+
+  .game-header{
+    padding:20px 14px 18px;
+  }
+
+  .game-header h1{
+    font-size:24px;
+  }
+
+  .game-header p{
+    font-size:14px;
+  }
+
+  .container{
+    width:94%;
+    padding:18px 0 36px;
+  }
+
+  .range-selection{
+    margin-bottom:18px;
+  }
+
+  .range-title{
+    font-size:16px;
+  }
+
+  .range-grid{
+    gap:8px;
+  }
+
+  .range-btn{
+    min-height:52px;
+    border-radius:10px;
+    font-size:18px;
+  }
+
+  .info-bar{
+    gap:8px;
+    margin-bottom:18px;
+  }
+
+  .info-box{
+    padding:11px 7px;
+  }
+
+  .info-label{
+    font-size:12px;
+  }
+
+  .info-value{
+    font-size:20px;
+  }
+
+  .question-title{
+    margin-bottom:12px;
+    font-size:18px;
+  }
+
+  .question{
+    min-height:110px;
+    padding:18px 12px;
+    font-size:22px;
+    border-radius:18px;
+  }
+
+  .options{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:9px;
+  }
+
+  .options button{
+    min-height:64px;
+    border-radius:10px;
+    font-size:25px;
+  }
+
+  .message{
+    min-height:44px;
+    margin-top:14px;
+    font-size:16px;
+  }
+
+  .new-game-btn{
+    width:100%;
+  }
+
+  .result-card{
+    padding:26px 18px;
+  }
+}
+
+/* =========================
+   VERY SMALL MOBILE
+========================= */
+
+@media(max-width:380px){
+
+  .range-grid{
+    gap:6px;
+  }
+
+  .options{
+    gap:7px;
+  }
+
+  .options button{
+    min-height:58px;
+    font-size:22px;
+  }
+}
 </style>
 </head>
+
 <body>
-<div class="game">
-<h1>આગળ - પાછળની સંખ્યા</h1>
 
-<div class="score-board">
-<div class="score-box correct-box">
-<div class="label">સાચા</div>
-<div id="correctScore" class="value">૦</div>
-</div>
-<div class="score-box wrong-box">
-<div class="label">ખોટા</div>
-<div id="wrongScore" class="value">૦</div>
-</div>
+<header class="game-header">
+  <h1>આગળ - પાછળની સંખ્યા</h1>
+  <p>આગળ અને પાછળની સંખ્યા ઓળખો અને સાચો જવાબ પસંદ કરો.</p>
+</header>
+
+<main class="container">
+
+  <!-- RANGE -->
+
+  <section class="range-selection" aria-label="સંખ્યાની શ્રેણી પસંદ કરો">
+
+    <div class="range-title">
+      સંખ્યાની શ્રેણી પસંદ કરો
+    </div>
+
+    <div class="range-grid">
+
+      <button
+        class="range-btn active"
+        type="button"
+        data-min="1"
+        data-max="10"
+      >
+        ૧ થી ૧૦
+      </button>
+
+      <button
+        class="range-btn"
+        type="button"
+        data-min="11"
+        data-max="20"
+      >
+        ૧૧ થી ૨૦
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- SCORE -->
+
+  <div class="info-bar">
+
+    <div class="info-box">
+      <span class="info-label">પ્રશ્ન</span>
+      <span id="questionNumber" class="info-value">૧</span>
+    </div>
+
+    <div class="info-box">
+      <span class="info-label">સાચા</span>
+      <span id="correctScore" class="info-value">૦</span>
+    </div>
+
+    <div class="info-box">
+      <span class="info-label">ખોટા</span>
+      <span id="wrongScore" class="info-value">૦</span>
+    </div>
+
+  </div>
+
+  <!-- QUESTION -->
+
+  <section class="question-area">
+
+    <h2 class="question-title">
+      આગળ કે પાછળની સંખ્યા શોધો
+    </h2>
+
+    <div
+      id="question"
+      class="question"
+      aria-live="polite"
+    ></div>
+
+    <div
+      id="options"
+      class="options"
+    ></div>
+
+    <div
+      id="message"
+      class="message"
+      aria-live="polite"
+    ></div>
+
+    <div class="actions">
+      <button
+        id="newGameBtn"
+        class="new-game-btn"
+        type="button"
+      >
+        નવી રમત
+      </button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- CORRECT POPUP -->
+
+<div
+  id="correctPopup"
+  class="answer-popup correct-popup"
+  role="status"
+>
+  <div class="popup-icon">✓</div>
+  <span class="popup-title">ખૂબ સરસ!</span>
+  <span class="popup-subtitle">સાચો જવાબ</span>
 </div>
 
-<div id="question" class="question"></div>
-<div id="options" class="options"></div>
-<div id="message"></div>
+<!-- WRONG POPUP -->
+
+<div
+  id="wrongPopup"
+  class="answer-popup wrong-popup"
+  role="status"
+>
+  <div class="popup-icon">×</div>
+  <span class="popup-title">ફરી પ્રયત્ન કરો</span>
+  <span class="popup-subtitle">સાચો જવાબ જુઓ અને ફરી શીખો.</span>
 </div>
+
+<!-- RESULT -->
+
+<div
+  id="resultOverlay"
+  class="result-overlay"
+>
+
+  <div class="result-card">
+
+    <div class="result-icon">✓</div>
+
+    <h2>રમત પૂર્ણ!</h2>
+
+    <p>
+      ખૂબ સરસ! તમે બધા પ્રશ્નો પૂર્ણ કર્યા.
+    </p>
+
+    <div class="result-stats">
+
+      <div class="result-stat">
+        <span>સાચા જવાબ</span>
+        <strong id="finalCorrect">૦</strong>
+      </div>
+
+      <div class="result-stat">
+        <span>ખોટા પ્રયત્ન</span>
+        <strong id="finalWrong">૦</strong>
+      </div>
+
+    </div>
+
+    <button
+      id="playAgainBtn"
+      class="play-again-btn"
+      type="button"
+    >
+      ફરીથી રમો
+    </button>
+
+  </div>
+
+</div>
+
+<!-- SOUNDS -->
+
+<audio
+  id="correctSound"
+  src="/sounds/correct.mp3"
+  preload="auto"
+></audio>
+
+<audio
+  id="wrongSound"
+  src="/sounds/wrong.mp3"
+  preload="auto"
+></audio>
+
+<audio
+  id="completeSound"
+  src="/sounds/complete.mp3"
+  preload="auto"
+></audio>
 
 <script>
-const guj=["","૧","૨","૩","૪","૫","૬","૭","૮","૯","૧૦","૧૧","૧૨","૧૩","૧૪","૧૫","૧૬","૧૭","૧૮","૧૯","૨૦"];
-let answer=1;
-let correct=0;
-let wrong=0;
 
-function random(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
+const guj = [
+  "",
+  "૧",
+  "૨",
+  "૩",
+  "૪",
+  "૫",
+  "૬",
+  "૭",
+  "૮",
+  "૯",
+  "૧૦",
+  "૧૧",
+  "૧૨",
+  "૧૩",
+  "૧૪",
+  "૧૫",
+  "૧૬",
+  "૧૭",
+  "૧૮",
+  "૧૯",
+  "૨૦"
+];
+
+const rangeButtons =
+  document.querySelectorAll(".range-btn");
+
+const questionNumber =
+  document.getElementById("questionNumber");
+
+const correctScore =
+  document.getElementById("correctScore");
+
+const wrongScore =
+  document.getElementById("wrongScore");
+
+const question =
+  document.getElementById("question");
+
+const options =
+  document.getElementById("options");
+
+const message =
+  document.getElementById("message");
+
+const correctPopup =
+  document.getElementById("correctPopup");
+
+const wrongPopup =
+  document.getElementById("wrongPopup");
+
+const correctSound =
+  document.getElementById("correctSound");
+
+const wrongSound =
+  document.getElementById("wrongSound");
+
+const completeSound =
+  document.getElementById("completeSound");
+
+const resultOverlay =
+  document.getElementById("resultOverlay");
+
+const finalCorrect =
+  document.getElementById("finalCorrect");
+
+const finalWrong =
+  document.getElementById("finalWrong");
+
+let currentQuestion = 1;
+
+let currentAnswer = 1;
+
+let correctCount = 0;
+
+let wrongCount = 0;
+
+const totalQuestions = 10;
+
+let rangeMin = 1;
+
+let rangeMax = 10;
+
+let popupTimer = null;
+
+
+/* =========================
+   RANDOM
+========================= */
+
+function random(min,max){
+
+  return Math.floor(
+    Math.random() * (max - min + 1)
+  ) + min;
+
+}
+
+
+/* =========================
+   AUDIO
+========================= */
+
+function playAudio(audio){
+
+  if(!audio){
+    return;
+  }
+
+  audio.pause();
+  audio.currentTime = 0;
+
+  const promise = audio.play();
+
+  if(promise !== undefined){
+    promise.catch(function(){});
+  }
+
+}
+
+function stopSounds(){
+
+  [
+    correctSound,
+    wrongSound,
+    completeSound
+  ].forEach(function(audio){
+
+    if(audio){
+      audio.pause();
+      audio.currentTime = 0;
+    }
+
+  });
+
+}
+
+
+/* =========================
+   POPUPS
+========================= */
+
+function hidePopups(){
+
+  correctPopup.classList.remove("show");
+  wrongPopup.classList.remove("show");
+
+}
+
+function showPopup(type){
+
+  clearTimeout(popupTimer);
+
+  hidePopups();
+
+  const popup =
+    type === "correct"
+      ? correctPopup
+      : wrongPopup;
+
+  void popup.offsetWidth;
+
+  popup.classList.add("show");
+
+  popupTimer =
+    setTimeout(function(){
+
+      popup.classList.remove("show");
+
+    },850);
+
+}
+
+
+/* =========================
+   SCORE
+========================= */
 
 function updateScore(){
-document.getElementById("correctScore").textContent=guj[correct]||correct;
-document.getElementById("wrongScore").textContent=guj[wrong]||wrong;
+
+  questionNumber.textContent =
+    guj[currentQuestion];
+
+  correctScore.textContent =
+    guj[correctCount] || correctCount;
+
+  wrongScore.textContent =
+    guj[wrongCount] || wrongCount;
+
 }
 
-function newQuestion(){
-document.getElementById("message").textContent="";
-let askNext=Math.random()<0.5;
-let num;
-if(askNext){
- num=random(1,19);
- answer=num+1;
- document.getElementById("question").innerHTML=guj[num]+" પછી કઈ સંખ્યા આવે?";
-}else{
- num=random(2,20);
- answer=num-1;
- document.getElementById("question").innerHTML=guj[num]+" પહેલાં કઈ સંખ્યા આવે?";
-}
-let choices=[answer];
-while(choices.length<4){
- let n=random(1,20);
- if(!choices.includes(n)) choices.push(n);
-}
-choices.sort(()=>Math.random()-0.5);
 
-const box=document.getElementById("options");
-box.innerHTML="";
-choices.forEach(c=>{
- let b=document.createElement("button");
- b.textContent=guj[c];
- b.onclick=()=>check(b,c);
- box.appendChild(b);
+/* =========================
+   ANSWERS
+========================= */
+
+function generateAnswers(correctAnswer){
+
+  const answers = [
+    correctAnswer
+  ];
+
+  while(answers.length < 4){
+
+    const randomNumber =
+      random(
+        rangeMin,
+        rangeMax
+      );
+
+    if(!answers.includes(randomNumber)){
+      answers.push(randomNumber);
+    }
+
+  }
+
+  return answers.sort(
+    () => Math.random() - 0.5
+  );
+
+}
+
+
+/* =========================
+   QUESTION
+========================= */
+
+function createQuestion(){
+
+  hidePopups();
+
+  message.textContent = "";
+
+  message.className = "message";
+
+  options.innerHTML = "";
+
+  /*
+    ૧ થી ૧૦:
+    ૧ પછીથી ૯ સુધી "પછી"
+    ૨ થી ૧૦ સુધી "પહેલાં"
+
+    ૧૧ થી ૨૦:
+    ૧૧ પછીથી ૧૯ સુધી "પછી"
+    ૧૨ થી ૨૦ સુધી "પહેલાં"
+  */
+
+  const askNext =
+    Math.random() < 0.5;
+
+  let num;
+
+  if(askNext){
+
+    num =
+      random(
+        rangeMin,
+        rangeMax - 1
+      );
+
+    currentAnswer = num + 1;
+
+    question.textContent =
+      guj[num] +
+      " પછી કઈ સંખ્યા આવે?";
+
+  }else{
+
+    num =
+      random(
+        rangeMin + 1,
+        rangeMax
+      );
+
+    currentAnswer = num - 1;
+
+    question.textContent =
+      guj[num] +
+      " પહેલાં કઈ સંખ્યા આવે?";
+
+  }
+
+  const answers =
+    generateAnswers(
+      currentAnswer
+    );
+
+  answers.forEach(function(answer){
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+
+    button.textContent =
+      guj[answer];
+
+    button.addEventListener(
+      "click",
+      function(){
+
+        checkAnswer(
+          answer,
+          button
+        );
+
+      }
+    );
+
+    options.appendChild(button);
+
+  });
+
+  updateScore();
+
+}
+
+
+/* =========================
+   CHECK ANSWER
+========================= */
+
+function checkAnswer(
+  answer,
+  button
+){
+
+  const buttons =
+    document.querySelectorAll(
+      ".options button"
+    );
+
+  buttons.forEach(function(btn){
+
+    btn.disabled = true;
+
+  });
+
+  if(answer === currentAnswer){
+
+    button.classList.add("correct");
+
+    correctCount++;
+
+    updateScore();
+
+    message.textContent =
+      "ખૂબ સરસ! સાચો જવાબ.";
+
+    message.className =
+      "message success";
+
+    playAudio(correctSound);
+
+    showPopup("correct");
+
+  }else{
+
+    button.classList.add("wrong");
+
+    wrongCount++;
+
+    updateScore();
+
+    buttons.forEach(function(btn){
+
+      if(
+        btn.textContent ===
+        guj[currentAnswer]
+      ){
+
+        btn.classList.add("correct");
+
+      }
+
+    });
+
+    message.textContent =
+      "ફરીથી પ્રયત્ન કરો.";
+
+    message.className =
+      "message error";
+
+    playAudio(wrongSound);
+
+    showPopup("wrong");
+
+  }
+
+  setTimeout(function(){
+
+    if(currentQuestion >= totalQuestions){
+
+      showResult();
+
+      return;
+
+    }
+
+    currentQuestion++;
+
+    createQuestion();
+
+  },850);
+
+}
+
+
+/* =========================
+   RESULT
+========================= */
+
+function showResult(){
+
+  hidePopups();
+
+  finalCorrect.textContent =
+    guj[correctCount] || correctCount;
+
+  finalWrong.textContent =
+    guj[wrongCount] || wrongCount;
+
+  resultOverlay.classList.add("show");
+
+  playAudio(completeSound);
+
+}
+
+
+/* =========================
+   RANGE
+========================= */
+
+rangeButtons.forEach(function(button){
+
+  button.addEventListener(
+    "click",
+    function(){
+
+      rangeMin =
+        Number(button.dataset.min);
+
+      rangeMax =
+        Number(button.dataset.max);
+
+      rangeButtons.forEach(function(item){
+
+        item.classList.remove("active");
+
+      });
+
+      button.classList.add("active");
+
+      startGame();
+
+    }
+  );
+
 });
+
+
+/* =========================
+   START / RESET
+========================= */
+
+function startGame(){
+
+  stopSounds();
+
+  hidePopups();
+
+  resultOverlay.classList.remove("show");
+
+  currentQuestion = 1;
+
+  correctCount = 0;
+
+  wrongCount = 0;
+
+  createQuestion();
+
 }
 
-function check(btn,val){
-const buttons=document.querySelectorAll(".options button");
-buttons.forEach(b=>b.disabled=true);
 
-if(val===answer){
- btn.classList.add("correct");
- correct++;
- updateScore();
- document.getElementById("message").textContent="✅ સાચો જવાબ";
-}else{
- btn.classList.add("wrong");
- wrong++;
- updateScore();
- buttons.forEach(b=>{
-   if(b.textContent===guj[answer]) b.classList.add("correct");
- });
- document.getElementById("message").textContent="❌ ખોટો જવાબ";
-}
-setTimeout(newQuestion,1200);
-}
-updateScore();
-newQuestion();
+/* =========================
+   BUTTONS
+========================= */
+
+document
+  .getElementById("newGameBtn")
+  .addEventListener(
+    "click",
+    startGame
+  );
+
+document
+  .getElementById("playAgainBtn")
+  .addEventListener(
+    "click",
+    startGame
+  );
+
+
+/* =========================
+   START
+========================= */
+
+startGame();
+
 </script>
+
 </body>
 </html>

@@ -32,14 +32,54 @@ export const gameData = [
         slug: "mathematics",
         games: [
           {
-            title: "Number Match",
+            title: "અંક મેચ કરો .",
             slug: "number-match",
             type: "match",
             thumbnail: "",
             isActive: true,
           },
+
           {
-  title: "Odd and Even Numbers (1–20)",
+  title: "ક્રમમાં સંખ્યાઓ પસંદ કરો ",
+  slug: "connect-numbers-in-order",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+          {
+  title: "ખૂટતી સંખ્યા શોધો ?",
+  slug: "missing-number",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "શબ્દો માં શોધો ?",
+  slug: "number-name-choice",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "અંક માં શોધો ?",
+  slug: "word-to-number-choice",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "નાની - મોટી સંખ્યા શોધો ?",
+  slug: "small-big-number",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+          {
+  title: "એકી - બેકી સંખાઓ શોધો?. (૧–૨૦)",
   slug: "odd-even-numbers",
   type: "interactive",
   thumbnail: "",
@@ -53,6 +93,13 @@ export const gameData = [
   isActive: true,
 },
 
+{
+  title: "ચિત્રોની સંખ્યા પ્રમાણે અંક પસંદ કરો",
+  slug: "number-matching",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
         ],
       },
       {

@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>શબ્દનું અંક પસંદ કરો</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --blue: #2563eb;
+      --blue-light: #eff6ff;
+      --green: #16a34a;
+      --green-light: #f0fdf4;
+      --red: #dc2626;
+      --red-light: #fef2f2;
+      --text: #172033;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --panel: #f8fafc;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #fff;
+      color: var(--text);
+      font-family: "Noto Sans Gujarati", "Shruti", Arial, sans-serif;
+    }
+
+    button {
+      font: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .header {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+      background: #fff;
+      text-align: center;
+      padding: 24px 16px 20px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 32px;
+      line-height: 1.25;
+      font-weight: 900;
+    }
+
+    .header p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    .container {
+      width: min(1400px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 50px;
+    }
+
+    .range-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      width: min(760px, 100%);
+      margin: 0 auto 28px;
+    }
+
+    .range-btn {
+      min-height: 58px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: #fff;
+      color: #334155;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .range-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .range-btn.active {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .18);
+    }
+
+    .info-bar {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      min-height: 76px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--panel);
+      text-align: center;
+    }
+
+    .info-label {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .info-value {
+      margin-top: 3px;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .instruction {
+      margin-bottom: 24px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      background: var(--blue-light);
+      color: #1e40af;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .question-card {
+      width: min(900px, 100%);
+      margin: 0 auto 24px;
+      padding: 34px 20px 28px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 12px 35px rgba(15, 23, 42, .07);
+      text-align: center;
+    }
+
+    .question-label {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .word-display {
+      margin: 22px 0 30px;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 1.2;
+      font-weight: 900;
+      color: var(--blue);
+      user-select: none;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: min(800px, 100%);
+      margin: 0 auto;
+    }
+
+    .option-btn {
+      min-height: 72px;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #fff;
+      color: #1e293b;
+      font-size: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
+      touch-action: manipulation;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(.98);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--green);
+      background: var(--green-light);
+      color: var(--green);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--red);
+      background: var(--red-light);
+      color: var(--red);
+      animation: shake .28s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      75% { transform: translateX(7px); }
+    }
+
+    .message {
+      min-height: 32px;
+      margin-top: 18px;
+      font-size: 18px;
+      font-weight: 800;
+      opacity: 0;
+      transition: opacity .2s ease;
+    }
+
+    .message.show { opacity: 1; }
+    .message.success { color: var(--green); }
+    .message.error { color: var(--red); }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(15, 23, 42, .48);
+    }
+
+    .modal-overlay.show { display: flex; }
+
+    .modal {
+      width: min(460px, 100%);
+      padding: 30px 24px 26px;
+      border-radius: 24px;
+      background: #fff;
+      text-align: center;
+      box-shadow: 0 24px 70px rgba(15, 23, 42, .22);
+    }
+
+    .modal-icon {
+      font-size: 52px;
+      line-height: 1;
+    }
+
+    .modal h2 {
+      margin: 12px 0 6px;
+      font-size: 30px;
+      font-weight: 900;
+    }
+
+    .modal p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .result-score {
+      margin: 18px 0 22px;
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--blue);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .modal-btn {
+      min-height: 52px;
+      border: 0;
+      border-radius: 13px;
+      cursor: pointer;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .modal-btn.primary {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .modal-btn.secondary {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: #334155;
+    }
+
+    @media (min-width: 1440px) {
+      .container {
+        width: min(1600px, 94%);
+        padding-top: 34px;
+      }
+
+      .header h1 { font-size: 36px; }
+      .header p { font-size: 18px; }
+
+      .info-box { min-height: 84px; }
+      .info-value { font-size: 28px; }
+
+      .question-card {
+        padding: 40px 30px 34px;
+      }
+
+      .options {
+        gap: 16px;
+        width: min(900px, 100%);
+      }
+
+      .option-btn {
+        min-height: 82px;
+        font-size: 31px;
+      }
+    }
+
+    @media (min-width: 1800px) {
+      .container {
+        width: min(1750px, 94%);
+      }
+
+      .question-card {
+        width: min(1050px, 100%);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .header {
+        padding: 20px 12px 17px;
+      }
+
+      .header h1 {
+        font-size: 25px;
+      }
+
+      .header p {
+        font-size: 15px;
+      }
+
+      .container {
+        width: min(94%, 560px);
+        padding: 20px 0 34px;
+      }
+
+      .range-grid {
+        gap: 9px;
+        margin-bottom: 18px;
+      }
+
+      .range-btn {
+        min-height: 52px;
+        font-size: 16px;
+      }
+
+      .info-bar {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .info-box:first-child {
+        grid-column: 1 / -1;
+      }
+
+      .info-box {
+        min-height: 68px;
+      }
+
+      .info-label {
+        font-size: 12px;
+      }
+
+      .info-value {
+        font-size: 21px;
+      }
+
+      .instruction {
+        margin-bottom: 16px;
+        padding: 13px 12px;
+        font-size: 15px;
+      }
+
+      .question-card {
+        padding: 27px 13px 22px;
+        border-radius: 20px;
+      }
+
+      .question-label {
+        font-size: 16px;
+      }
+
+      .word-display {
+        margin: 20px 0 24px;
+        font-size: 54px;
+      }
+
+      .options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .option-btn {
+        min-height: 64px;
+        font-size: 24px;
+        border-radius: 14px;
+      }
+
+      .message {
+        font-size: 16px;
+      }
+
+      .modal-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .word-display {
+        font-size: 47px;
+      }
+
+      .option-btn {
+        min-height: 58px;
+        font-size: 21px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <h1>શબ્દનું અંક પસંદ કરો</h1>
+    <p>ગુજરાતી શબ્દ જુઓ અને તેનો સાચો અંક પસંદ કરો.</p>
+  </header>
+
+  <main class="container">
+    <div class="range-grid">
+      <button class="range-btn active" id="range1" type="button">૧ થી ૧૦</button>
+      <button class="range-btn" id="range2" type="button">૧૧ થી ૨૦</button>
+    </div>
+
+    <div class="info-bar">
+      <div class="info-box">
+        <span class="info-label">પ્રશ્ન</span>
+        <span class="info-value" id="questionNo">૧ / ૧૦</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">સાચા</span>
+        <span class="info-value" id="correctCount">૦</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">ખોટા</span>
+        <span class="info-value" id="wrongCount">૦</span>
+      </div>
+
+      <div class="info-box">
+        <span class="info-label">બાકી</span>
+        <span class="info-value" id="remaining">૧૦</span>
+      </div>
+    </div>
+
+    <div class="instruction">
+      નીચે આપેલા શબ્દનો સાચો અંક પસંદ કરો.
+    </div>
+
+    <section class="question-card">
+      <div class="question-label">આ શબ્દનો અંક કયો છે?</div>
+      <div class="word-display" id="wordDisplay">એક</div>
+
+      <div class="options" id="options"></div>
+
+      <div class="message" id="message" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="resultModal">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h2>રમત પૂર્ણ!</h2>
+      <p>તમે બધા પ્રશ્નો પૂર્ણ કર્યા.</p>
+      <div class="result-score" id="resultScore">૦ / ૧૦</div>
+
+      <div class="modal-actions">
+        <button class="modal-btn primary" id="playAgain" type="button">
+          ફરી રમો
+        </button>
+        <button class="modal-btn secondary" id="closeModal" type="button">
+          બંધ કરો
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="correctSound" preload="auto">
+    <source src="/sounds/correct.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="wrongSound" preload="auto">
+    <source src="/sounds/wrong.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="completeSound" preload="auto">
+    <source src="/sounds/complete.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const numberNames = {
+      1: "એક",
+      2: "બે",
+      3: "ત્રણ",
+      4: "ચાર",
+      5: "પાંચ",
+      6: "છ",
+      7: "સાત",
+      8: "આઠ",
+      9: "નવ",
+      10: "દસ",
+      11: "અગિયાર",
+      12: "બાર",
+      13: "તેર",
+      14: "ચૌદ",
+      15: "પંદર",
+      16: "સોળ",
+      17: "સત્તર",
+      18: "અઢાર",
+      19: "ઓગણીસ",
+      20: "વીસ"
+    };
+
+    const gujaratiDigits = {
+      0: "૦", 1: "૧", 2: "૨", 3: "૩", 4: "૪",
+      5: "૫", 6: "૬", 7: "૭", 8: "૮", 9: "૯"
+    };
+
+    function toGujaratiNumber(value) {
+      return String(value)
+        .split("")
+        .map(char => gujaratiDigits[char] ?? char)
+        .join("");
+    }
+
+    const range1Btn = document.getElementById("range1");
+    const range2Btn = document.getElementById("range2");
+    const wordDisplay = document.getElementById("wordDisplay");
+    const options = document.getElementById("options");
+    const message = document.getElementById("message");
+    const questionNo = document.getElementById("questionNo");
+    const correctCount = document.getElementById("correctCount");
+    const wrongCount = document.getElementById("wrongCount");
+    const remaining = document.getElementById("remaining");
+
+    const resultModal = document.getElementById("resultModal");
+    const resultScore = document.getElementById("resultScore");
+    const playAgain = document.getElementById("playAgain");
+    const closeModal = document.getElementById("closeModal");
+
+    const correctSound = document.getElementById("correctSound");
+    const wrongSound = document.getElementById("wrongSound");
+    const completeSound = document.getElementById("completeSound");
+
+    let minNumber = 1;
+    let maxNumber = 10;
+    let currentNumber = 1;
+    let questionIndex = 0;
+    let correct = 0;
+    let wrong = 0;
+    let questions = [];
+
+    function shuffle(array) {
+      const arr = [...array];
+
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+
+      return arr;
+    }
+
+    function makeQuestions() {
+      const allNumbers = [];
+
+      for (let number = minNumber; number <= maxNumber; number++) {
+        allNumbers.push(number);
+      }
+
+      questions = shuffle(allNumbers).slice(0, 10);
+    }
+
+    function makeOptions(answer) {
+      const candidates = [];
+
+      for (let number = minNumber; number <= maxNumber; number++) {
+        if (number !== answer) {
+          candidates.push(number);
+        }
+      }
+
+      const wrongOptions = shuffle(candidates).slice(0, 3);
+      return shuffle([answer, ...wrongOptions]);
+    }
+
+    function updateInfo() {
+      questionNo.textContent =
+        `${toGujaratiNumber(questionIndex + 1)} / ${toGujaratiNumber(10)}`;
+
+      correctCount.textContent = toGujaratiNumber(correct);
+      wrongCount.textContent = toGujaratiNumber(wrong);
+
+      const left = Math.max(10 - questionIndex, 0);
+      remaining.textContent = toGujaratiNumber(left);
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = `message show ${type}`;
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    function playSound(audio) {
+      audio.currentTime = 0;
+      audio.play().catch(() => {});
+    }
+
+    function renderQuestion() {
+      if (questionIndex >= questions.length) {
+        finishGame();
+        return;
+      }
+
+      currentNumber = questions[questionIndex];
+
+      wordDisplay.textContent = numberNames[currentNumber];
+      clearMessage();
+
+      const optionNumbers = makeOptions(currentNumber);
+      options.innerHTML = "";
+
+      optionNumbers.forEach(number => {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "option-btn";
+        button.textContent = toGujaratiNumber(number);
+        button.dataset.number = String(number);
+
+        button.addEventListener("click", () => {
+          selectAnswer(number, button);
+        });
+
+        options.appendChild(button);
+      });
+
+      updateInfo();
+    }
+
+    function selectAnswer(selectedNumber, selectedButton) {
+      const allButtons = [...options.querySelectorAll(".option-btn")];
+
+      allButtons.forEach(button => {
+        button.disabled = true;
+      });
+
+      if (selectedNumber === currentNumber) {
+        correct++;
+        selectedButton.classList.add("correct");
+
+        playSound(correctSound);
+        showMessage("સાચું! 👏", "success");
+        updateInfo();
+
+        setTimeout(() => {
+          questionIndex++;
+          renderQuestion();
+        }, 650);
+
+      } else {
+        wrong++;
+        selectedButton.classList.add("wrong");
+
+        playSound(wrongSound);
+
+        showMessage(
+          `ખોટું! સાચો અંક "${toGujaratiNumber(currentNumber)}" છે.`,
+          "error"
+        );
+
+        updateInfo();
+
+        setTimeout(() => {
+          allButtons.forEach(button => {
+            button.disabled = false;
+            button.classList.remove("wrong");
+          });
+        }, 650);
+      }
+    }
+
+    function finishGame() {
+      questionIndex = 10;
+      updateInfo();
+
+      resultScore.textContent =
+        `${toGujaratiNumber(correct)} / ${toGujaratiNumber(10)}`;
+
+      resultModal.classList.add("show");
+      playSound(completeSound);
+    }
+
+    function startGame() {
+      questionIndex = 0;
+      correct = 0;
+      wrong = 0;
+
+      resultModal.classList.remove("show");
+
+      makeQuestions();
+      renderQuestion();
+    }
+
+    function setRange(min, max, activeButton) {
+      minNumber = min;
+      maxNumber = max;
+
+      range1Btn.classList.remove("active");
+      range2Btn.classList.remove("active");
+      activeButton.classList.add("active");
+
+      startGame();
+    }
+
+    range1Btn.addEventListener("click", () => {
+      setRange(1, 10, range1Btn);
+    });
+
+    range2Btn.addEventListener("click", () => {
+      setRange(11, 20, range2Btn);
+    });
+
+    playAgain.addEventListener("click", startGame);
+
+    closeModal.addEventListener("click", () => {
+      resultModal.classList.remove("show");
+    });
+
+    resultModal.addEventListener("click", event => {
+      if (event.target === resultModal) {
+        resultModal.classList.remove("show");
+      }
+    });
+
+    startGame();
+  </script>
+</body>
+</html>
