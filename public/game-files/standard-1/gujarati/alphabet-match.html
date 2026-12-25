@@ -2,7 +2,10 @@
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=5.0, user-scalable=yes"
+  />
 
   <title>અક્ષર જોડો</title>
 
@@ -16,6 +19,12 @@
     html,
     body {
       width: 100%;
+      /*
+       * Touchscreen pinch zoom:
+       * બે આંગળીઓથી zoom in / zoom out કરવાની મંજૂરી.
+       * સામાન્ય scrolling અને game button taps ચાલુ રહેશે.
+       */
+      touch-action: pan-x pan-y pinch-zoom;
     }
 
     body {

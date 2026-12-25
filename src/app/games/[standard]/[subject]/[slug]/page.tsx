@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -95,6 +96,7 @@ function getGameData(
    * Only active games are publicly accessible.
    * Inactive games should behave like unavailable routes.
    */
+
   if (!game || !game.isActive) {
     return null;
   }
@@ -299,8 +301,6 @@ export default async function GamePage({
             className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
           >
 
-           
-
             <iframe
               src={gameUrl}
               title={game.title}
@@ -315,6 +315,9 @@ export default async function GamePage({
                 sm:min-h-[760px]
                 lg:min-h-[800px]
               "
+              style={{
+                touchAction: "pan-x pan-y pinch-zoom",
+              }}
               scrolling="yes"
               loading="eager"
               allowFullScreen

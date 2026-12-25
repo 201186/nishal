@@ -212,6 +212,18 @@
       text-align: center;
     }
 
+    /* Clean, discovery-based game: no written how-to prompts. */
+    #builderPanel .instruction,
+    #identifyPanel .question-number {
+      display: none;
+    }
+
+    /* Hide the live angle measurement while the learner is constructing it. */
+    #builderPanel .current-card,
+    #builderPanel #svgDegreeText {
+      display: none;
+    }
+
     /* =====================================================
        BUILDER LAYOUT
     ====================================================== */
@@ -269,6 +281,36 @@
       touch-action: none;
     }
 
+    /* PROTRACTOR SCALE */
+    .protractor-arc,
+    .protractor-base {
+      fill: none;
+      stroke: #94a3b8;
+      stroke-width: 2.5;
+    }
+    .protractor-tick {
+      stroke: #64748b;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+    }
+    .protractor-tick.major {
+      stroke: #334155;
+      stroke-width: 2.6;
+    }
+    .protractor-label {
+      fill: #475569;
+      font-family: Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      text-anchor: middle;
+      dominant-baseline: middle;
+    }
+    .protractor-center {
+      fill: #f59e0b;
+      stroke: #ffffff;
+      stroke-width: 2;
+    }
+
     .base-ray {
       stroke: #334155;
 
@@ -280,7 +322,7 @@
     .moving-ray {
       stroke: #2563eb;
 
-      stroke-width: 9;
+      stroke-width: 6;
 
       stroke-linecap: round;
     }
@@ -359,6 +401,10 @@
       flex-direction: column;
 
       gap: 9px;
+    }
+
+    #builderPanel .builder-side {
+      justify-content: flex-start;
     }
 
     .target-card,
@@ -565,9 +611,9 @@
     ====================================================== */
 
     .angle-preview {
-      width: min(460px, 100%);
+      width: min(620px, 100%);
 
-      height: 190px;
+      height: 250px;
 
       margin:
         0 auto 12px;
@@ -1328,7 +1374,7 @@
 
         <div class="instruction">
 
-          વાદળી બિંદુને ખેંચીને
+          કોણમાપકની નિશાનીઓ જોઈને વાદળી બિંદુ ખેંચીને
 
           <strong
             id="builderInstructionTarget"
@@ -1356,6 +1402,9 @@
               viewBox="0 0 700 500"
               preserveAspectRatio="xMidYMid meet"
             >
+
+              <!-- PROTRACTOR SCALE -->
+              <g id="builderProtractor" aria-label="કોણમાપક 0 થી 180 અંશ"></g>
 
               <!-- BASE RAY -->
 
@@ -1619,12 +1668,14 @@
             preserveAspectRatio="xMidYMid meet"
           >
 
+            <g id="previewProtractor" aria-label="કોણમાપક 0 થી 180 અંશ"></g>
+
             <line
               class="base-ray"
-              x1="200"
-              y1="220"
-              x2="500"
-              y2="220"
+              x1="300"
+              y1="245"
+              x2="570"
+              y2="245"
             />
 
 
@@ -1638,17 +1689,17 @@
             <line
               id="previewMovingRay"
               class="moving-ray"
-              x1="200"
-              y1="220"
-              x2="100"
-              y2="100"
+              x1="300"
+              y1="245"
+              x2="300"
+              y2="10"
             />
 
 
             <circle
               class="vertex-circle"
-              cx="200"
-              cy="220"
+              cx="300"
+              cy="245"
               r="10"
             />
 
@@ -1937,6 +1988,60 @@
 
     let popupTimer =
       null;
+
+    /* DRAW 0° TO 180° PROTRACTOR SCALE */
+    function drawProtractor(groupId, centerX, centerY, radius, labelRadius) {
+      const group = document.getElementById(groupId);
+      if (!group) return;
+
+      const ns = "http://www.w3.org/2000/svg";
+      group.replaceChildren();
+
+      function add(tag, attrs, text) {
+        const node = document.createElementNS(ns, tag);
+        Object.entries(attrs).forEach(([key, value]) => node.setAttribute(key, value));
+        if (text !== undefined) node.textContent = text;
+        group.appendChild(node);
+      }
+
+      add("path", {
+        d: `M ${centerX - radius} ${centerY} A ${radius} ${radius} 0 0 1 ${centerX + radius} ${centerY}`,
+        class: "protractor-arc"
+      });
+
+      add("line", {
+        x1: centerX - radius, y1: centerY,
+        x2: centerX + radius, y2: centerY,
+        class: "protractor-base"
+      });
+
+      for (let degree = 0; degree <= 180; degree += 5) {
+        const rad = degree * Math.PI / 180;
+        const major = degree % 10 === 0;
+        const inner = radius - (major ? 17 : 9);
+
+        add("line", {
+          x1: centerX + Math.cos(rad) * inner,
+          y1: centerY - Math.sin(rad) * inner,
+          x2: centerX + Math.cos(rad) * radius,
+          y2: centerY - Math.sin(rad) * radius,
+          class: major ? "protractor-tick major" : "protractor-tick"
+        });
+
+        if (degree % 10 === 0) {
+          add("text", {
+            x: centerX + Math.cos(rad) * labelRadius,
+            y: centerY - Math.sin(rad) * labelRadius,
+            class: "protractor-label"
+          }, `${degree}°`);
+        }
+      }
+
+      add("circle", { cx: centerX, cy: centerY, r: 6, class: "protractor-center" });
+    }
+
+    drawProtractor("builderProtractor", 220, 360, 145, 165);
+    drawProtractor("previewProtractor", 300, 245, 130, 148);
 
 
     /* =====================================================
@@ -3048,13 +3153,13 @@
     function updatePreviewDrawing() {
 
       const vertexPreviewX =
-        200;
+        300;
 
       const vertexPreviewY =
-        220;
+        245;
 
       const length =
-        210;
+        235;
 
 
       const radians =
@@ -3091,7 +3196,7 @@
 
 
       const radius =
-        70;
+        145;
 
 
       const startX =

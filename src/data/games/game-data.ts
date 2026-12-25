@@ -12,7 +12,7 @@ export const gameData = [
         slug: "gujarati",
         games: [
           {
-            title: "Alphabet Match",
+            title: " અક્ષર જોડો",
             slug: "alphabet-match",
             type: "match",
             thumbnail: "",
