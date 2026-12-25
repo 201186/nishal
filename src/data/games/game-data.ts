@@ -243,9 +243,50 @@ export const gameData = [
   thumbnail: "",
   isActive: true,
 },
+
 {
-  title: "સરળ ગુણાકાર",
+  title: "વદ્દી વગરનો સરવાળો (૧ થી ૫૦)",
+  slug: "addition-quiz",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "વદ્દી વાળા સરવાળા (૧ થી ૯૯)",
+  slug: "addition-with-carry",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "દસકો લીધા વગરની બાદબાકી (૧ થી ૫૦)",
+  slug: "subtraction-no-borrow-1-to-50",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "દસકો લઈને બાદબાકી (૧ થી ૯૯)",
+  slug: "subtraction-with-borrow-1-to-99",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "૧ થી ૫ ઘડિયા ના ગુણાકાર ",
   slug: "multiplication-quiz",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "૬ થી ૮ ના ઘડિયા ના ગુણાકાર ",
+  slug: "tables-6-to-8",
   type: "interactive",
   thumbnail: "",
   isActive: true,
@@ -284,10 +325,42 @@ export const gameData = [
         games: [],
       },
       {
-        title: "ગણિત",
-        slug: "mathematics",
-        games: [],
-      },
+  title: "ગણિત",
+  slug: "mathematics",
+  games: [
+
+    {
+  title: "વદ્દી વગર ના સરવાળા  (૧૦૦ થી ૯૯૯)",
+  slug: "addition-no-carry-100-to-999",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+
+{
+  title: "વદ્દી વાળા સરવાળા (૧૦૦ થી ૯૯૯)",
+  slug: "addition-single-carry-100-to-999",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+    {
+      title: "૧૧ થી ૧૫ ઘડિયા ના ગુણાકાર  ",
+      slug: "multiplication-tables-11-to-20",
+      type: "interactive",
+      thumbnail: "",
+      isActive: true,
+    },
+
+    {
+  title: "૧૬ થી ૨૦ ઘડિયા ના ગુણાકાર",
+  slug: "multiplication-tables-16-to-20",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+  ],
+},
       {
         title: "પર્યાવરણ",
         slug: "environment",
@@ -322,7 +395,22 @@ export const gameData = [
       {
         title: "ગણિત",
         slug: "mathematics",
-        games: [],
+        games: [
+          {
+  title: "11 થી 15 ઘડિયા ના ગુણાકાર ",
+  slug: "multiplication-tables-11-to-15",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+{
+  title: "16 થી 20 ઘડિયા ના ગુણાકાર ",
+  slug: "multiplication-tables-16-to-20",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
+        ],
       },
       {
         title: "પર્યાવરણ",

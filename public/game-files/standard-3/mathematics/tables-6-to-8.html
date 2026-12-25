@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fff7e9"><title>૬ થી ૮ ના ઘડિયા</title>
+<style>
+/* =========================================================
+   1. FONT, RESET AND PAGE BACKGROUND
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap');
+  * {
+  box-sizing:border-box
+}
+body {
+  margin:0;
+  min-height:100vh;
+  font-family:"Noto Sans Gujarati",Arial,sans-serif;
+  color:#32105f;
+  background:radial-gradient(ellipse at 12% 10%,#d6f4ff,transparent 34%),radial-gradient(ellipse at 90% 90%,#e2ffd5,transparent 30%),linear-gradient(145deg,#f5faff,#fff9eb 55%,#fff2e6)
+}
+button {
+  font:inherit
+}
+button {
+  touch-action:manipulation
+}
+.app {
+  width:min(1120px,100%);
+  margin:auto;
+  padding:18px 20px 34px;
+  zoom:var(--game-zoom,1)
+}
+/* =========================================================
+   2. GAME TITLE AND PLAYER MODE BUTTONS
+   ========================================================= */
+h1 {
+  text-align:center;
+  margin:0 auto 16px;
+  width:max-content;
+  max-width:100%;
+  padding:10px 30px;
+  border:5px solid #ffd45c;
+  border-radius:35px;
+  background:#fffdf5;
+  box-shadow:0 6px 0 #f5dfaa;
+  font-size:clamp(24px,4vw,38px);
+  line-height:1.35
+}
+.mode-row {
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:18px 0
+}
+.mode-btn {
+  border:3px solid #b7c3e9;
+  border-radius:28px;
+  background:#fff;
+  padding:12px 24px;
+  color:#382078;
+  font-weight:800;
+  font-size:clamp(14px,2vw,19px);
+  cursor:pointer
+}
+.mode-btn.active {
+  background:linear-gradient(135deg,#a64be0,#7430bd);
+  border-color:#ffd45c;
+  color:#fff;
+  box-shadow:0 5px 0 #e4b947
+}
+/* =========================================================
+   3. PLAYER SCORE AND TIMER
+   ========================================================= */
+.players {
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:14px;
+  margin:14px 0
+}
+.player {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  padding:12px;
+  border:3px solid #64b7ed;
+  border-radius:24px;
+  background:linear-gradient(135deg,#d9f4ff,#fff);
+  min-height:92px
+}
+.player.p2 {
+  border-color:#ed8bc9;
+  background:linear-gradient(135deg,#ffe1f3,#fff)
+}
+.avatar {
+  font-size:clamp(34px,5vw,52px);
+  line-height:1
+}
+.pname {
+  font-weight:900;
+  font-size:clamp(14px,2vw,19px)
+}
+.score {
+  display:inline-block;
+  margin-top:4px;
+  padding:2px 12px;
+  border-radius:20px;
+  background:#fff;
+  font-size:clamp(22px,3vw,30px);
+  font-weight:900
+}
+.timer {
+  min-width:150px;
+  text-align:center;
+  padding:10px 18px;
+  border:4px solid #ffdc70;
+  border-radius:28px;
+  background:#fff5ca;
+  font-size:clamp(24px,4vw,36px);
+  font-weight:900;
+  box-shadow:0 4px 0 #f1dca5
+}
+/* =========================================================
+   4. QUESTION PROGRESS
+   ========================================================= */
+.status {
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin:12px 0 18px
+}
+.pill {
+  padding:8px 16px;
+  border-radius:24px;
+  background:#e0f5ff;
+  border:2px solid #b8e5ff;
+  font-weight:900
+}
+.dots {
+  display:flex;
+  gap:6px;
+  padding:9px 13px;
+  border-radius:24px;
+  background:#fff;
+  border:2px solid #e2e5ef
+}
+.dot {
+  width:17px;
+  height:17px;
+  border-radius:50%;
+  background:#d3dbe8
+}
+.dot.done {
+  background:#35c65a
+}
+/* =========================================================
+   5. MULTIPLICATION QUESTION
+   ========================================================= */
+.question-panel {
+  background:rgba(255,255,255,.94);
+  border:6px solid #c58bfa;
+  border-radius:55px;
+  padding:30px 16px;
+  margin:0 auto 14px;
+  max-width:940px;
+  box-shadow:0 10px 0 rgba(185,129,235,.12)
+}
+.equation {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(10px,3vw,28px);
+  flex-wrap:wrap
+}
+.number-box {
+  width:clamp(100px,17vw,155px);
+  height:clamp(100px,17vw,155px);
+  display:grid;
+  place-items:center;
+  border:6px solid #55aeea;
+  border-radius:30px;
+  background:linear-gradient(145deg,#d8f6ff,#aee6ff);
+  font-size:clamp(34px,5.5vw,54px);
+  font-weight:900;
+  color:#073c86;
+  box-shadow:0 7px 0 #d9edfa
+}
+.number-box.pink {
+  border-color:#e76bb9;
+  background:linear-gradient(145deg,#ffe5f6,#ffc7e8);
+  color:#5d126f;
+  box-shadow:0 7px 0 #f7d8ed
+}
+.number-box.unknown {
+  border-color:#914bd0;
+  background:#fff;
+  color:#8a3dc0
+}
+.operator {
+  font-size:clamp(42px,7vw,68px);
+  font-weight:900;
+  color:#58218d
+}
+.instruction {
+  text-align:center;
+  margin:0 auto 12px;
+  padding:8px 18px;
+  width:max-content;
+  max-width:100%;
+  border:3px solid #ffdf7a;
+  border-radius:24px;
+  background:#fff0ae;
+  font-size:clamp(16px,2.5vw,22px);
+  font-weight:900
+}
+/* =========================================================
+   6. ANSWER OPTIONS
+   ========================================================= */
+.answer-area {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  max-width:950px;
+  margin:auto
+}
+/* Single Player - Center Alignment */
+.answer-area.single-mode {
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
+  max-width: 100%;
+}
+
+.answer-area.single-mode .answer-panel {
+  width: 100%;
+}
+
+.answer-panel {
+  padding:14px;
+  border:3px solid #a5d9ff;
+  border-radius:25px;
+  background:rgba(255,255,255,.8)
+}
+.player-equation { margin: 12px 0 16px; gap: 8px; }
+.player-equation .number-box { width: clamp(42px, 6vw, 70px); height: clamp(42px, 6vw, 70px); border-width: 3px; border-radius: 14px; font-size: clamp(20px, 3vw, 30px); box-shadow: 0 3px 0 #d9edfa; }
+.player-equation .operator { font-size: clamp(20px, 3vw, 30px); }
+.answer-panel.p2 {
+  border-color:#f2a6d5
+}
+.answer-title {
+  text-align:center;
+  font-size:15px;
+  font-weight:900;
+  margin-bottom:8px
+}
+.options {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px
+}
+.option {
+  min-width:0;
+  min-height:54px;
+  border:3px solid #8cdb76;
+  border-radius:22px;
+  background:linear-gradient(145deg,#e2ffd6,#c8f7b5);
+  color:#07532a;
+  font-size:clamp(16px,2vw,22px);
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 4px 0 #d4edc7;
+  transition:transform .12s
+}
+.option:nth-child(2) {
+  border-color:#66b8ee;
+  background:linear-gradient(145deg,#ddf5ff,#bde8ff);
+  color:#063c86
+}
+.option:nth-child(3) {
+  border-color:#c58bfa;
+  background:linear-gradient(145deg,#f3e2ff,#e3c8ff);
+  color:#5c218b
+}
+.option:nth-child(4) {
+  border-color:#ffb86b;
+  background:linear-gradient(145deg,#fff0d8,#ffdbad);
+  color:#8a350d
+}
+.option:hover:not(:disabled) {
+  transform:translateY(-2px)
+}
+.option:focus-visible,.mode-btn:focus-visible,.primary:focus-visible {
+  outline:4px solid #402079;
+  outline-offset:3px
+}
+.option.wrong {
+  background:#ffe0e2!important;
+  border-color:#e74757!important;
+  color:#a31528!important;
+  animation:shake .25s
+}
+.option:disabled {
+  cursor:default;
+  opacity:.72
+}
+/* =========================================================
+   7. MESSAGE, GAME CONTROLS AND RESULT SCREEN
+   ========================================================= */
+.message {
+  display:none;
+  min-height:34px;
+  text-align:center;
+  margin:14px auto 0;
+  font-size:17px;
+  font-weight:800
+}
+.controls {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:16px
+}
+.primary {
+  border:0;
+  border-radius:16px;
+  padding:12px 22px;
+  background:linear-gradient(135deg,#8d43c8,#6126a4);
+  color:#fff;
+  font-weight:900;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 4px 0 #4c1c80
+}
+.secondary {
+  border:2px solid #cbb6e7;
+  border-radius:16px;
+  padding:10px 18px;
+  background:#fff;
+  color:#4e267c;
+  font-weight:800;
+  cursor:pointer
+}
+.hidden {
+  display:none!important
+}
+.finish {
+  margin:22px auto;
+  padding:30px 18px;
+  text-align:center;
+  border:5px solid #c38cf4;
+  border-radius:35px;
+  background:linear-gradient(145deg,#fff,#f8eaff);
+  max-width:760px
+}
+.trophy {
+  font-size:76px
+}
+.finish h2 {
+  font-size:clamp(28px,5vw,42px);
+  margin:8px 0
+}
+.finish-grid {
+  display:flex;
+  justify-content:center;
+  gap:14px;
+  flex-wrap:wrap;
+  margin:20px 0
+}
+.finish-card {
+  min-width:150px;
+  padding:16px;
+  border:3px solid #b9dfff;
+  border-radius:20px;
+  background:#fff;
+  font-weight:800
+}
+.finish-card strong {
+  display:block;
+  font-size:30px;
+  color:#6c2eaa
+}
+/* =========================================================
+   8. CORRECT / WRONG ANSWER POPUPS
+   ========================================================= */
+.answer-popup {
+  display:none!important; /* Correct/wrong popup removed as requested */
+  position:fixed;
+  left:50%;
+  top:50%;
+  z-index:20;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  min-width:210px;
+  padding:20px 28px;
+  border:4px solid #fff;
+  border-radius:25px;
+  color:#fff;
+  text-align:center;
+  box-shadow:0 12px 35px #34204a55;
+  opacity:0;
+  pointer-events:none;
+  transform:translate(-50%,-45%) scale(.8);
+  transition:opacity .16s,transform .16s
+}
+.answer-popup.show {
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1)
+}
+.correct-popup {
+  background:linear-gradient(145deg,#27bd62,#087d3b)
+}
+.wrong-popup {
+  background:linear-gradient(145deg,#f05b68,#b71935)
+}
+.popup-icon {
+  font-size:34px;
+  font-weight:900;
+  line-height:1
+}
+.popup-title {
+  font-size:18px;
+  font-weight:900
+}
+.popup-subtitle {
+  font-size:14px;
+  font-weight:700
+}
+@keyframes shake {
+  0%,100% {
+  transform:translateX(0)
+}
+25% {
+  transform:translateX(-5px)
+}
+75% {
+  transform:translateX(5px)
+}
+}
+/* =========================================================
+   9. RESPONSIVE DESIGN: MOBILE, TABLET AND LARGE SCREENS
+   ========================================================= */
+@media(max-width:650px) {
+  .app {
+  padding:12px 8px 24px
+}
+.logo {
+  padding:6px 10px
+}
+.grade {
+  padding:8px 12px
+}
+h1 {
+  padding:8px 18px;
+  margin-bottom:10px
+}
+.players {
+  grid-template-columns:1fr 1fr;
+  gap:8px
+}
+.timer {
+  grid-column:1/-1;
+  grid-row:1;
+  justify-self:center;
+  min-width:135px
+}
+.player {
+  min-height:75px;
+  gap:6px;
+  padding:8px
+}
+.avatar {
+  font-size:34px
+}
+.question-panel {
+  border-radius:34px;
+  padding:20px 8px;
+  border-width:4px
+}
+.number-box {
+  border-radius:22px;
+  border-width:4px
+}
+.answer-area {
+  grid-template-columns:1fr;
+  gap:10px
+}
+.answer-panel {
+  padding:10px
+}
+.option {
+  min-height:48px;
+  padding:6px 2px;
+  border-radius:14px;
+  border-width:2px;
+  font-size:clamp(14px,3.8vw,19px)
+}
+.answer-title {
+  font-size:16px;
+  margin-bottom:7px
+}
+}
+@media(min-width:1000px) {
+  .app {
+  padding-top:24px
+}
+.question-panel {
+  padding:38px 20px
+}
+.answer-panel {
+  padding:18px
+}
+}
+@media (max-width:390px) {
+  .answer-panel {
+  padding:7px
+}
+.options {
+  gap:5px
+}
+.option {
+  font-size:14px;
+  min-height:42px
+}
+.answer-title {
+  font-size:13px
+}
+}
+@media (min-width:900px) {
+  .option {
+  min-height:58px;
+  font-size:20px
+}
+.answer-title {
+  font-size:17px
+}
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+  animation-duration:.01ms!important;
+  transition-duration:.01ms!important
+}
+}
+</style>
+</head>
+<body>
+<!-- Game interface -->
+<main class="app">
+
+<div class="mode-row">
+<button class="mode-btn" id="singleMode" type="button">👤 ૧ ખેલાડી</button>
+<button class="mode-btn active" id="twoMode" type="button">👥 ૨ ખેલાડી</button>
+</div>
+<!-- Player scores and countdown timer -->
+<section class="players" aria-label="ખેલાડીઓનો સ્કોર">
+<div class="player">
+<div class="avatar">👦🏻</div>
+<div>
+<div class="pname">ખેલાડી ૧</div>
+<div class="score" id="score1">૦</div>
+</div>
+</div>
+<div class="timer" id="timer">૦૧:૦૦</div>
+<div class="player p2" id="player2">
+<div class="avatar">👧🏻</div>
+<div>
+<div class="pname">ખેલાડી ૨</div>
+<div class="score" id="score2">૦</div>
+</div>
+</div>
+</section>
+<!-- Question and answer area -->
+<section id="gameArea">
+  <div class="instruction">🎯 દરેક ખેલાડીનો પ્રશ્ન અલગ છે. પોતાનો જવાબ પસંદ કરો.</div>
+
+  <div class="answer-area">
+    <section class="answer-panel" id="panel1">
+      <div class="answer-title">👦🏻 ખેલાડી ૧ — પ્રશ્ન <span id="round1">૧</span> / ૧૦</div>
+      <div class="equation player-equation">
+        <div class="number-box" id="factor1P1">૨</div>
+        <div class="operator">×</div>
+        <div class="number-box pink" id="factor2P1">૫</div>
+        <div class="operator">=</div>
+        <div class="number-box unknown">?</div>
+      </div>
+      <div class="options" id="options1"></div>
+    </section>
+
+    <section class="answer-panel p2" id="panel2">
+      <div class="answer-title">👧🏻 ખેલાડી ૨ — પ્રશ્ન <span id="round2">૧</span> / ૧૦</div>
+      <div class="equation player-equation">
+        <div class="number-box" id="factor1P2">૩</div>
+        <div class="operator">×</div>
+        <div class="number-box pink" id="factor2P2">૪</div>
+        <div class="operator">=</div>
+        <div class="number-box unknown">?</div>
+      </div>
+      <div class="options" id="options2"></div>
+    </section>
+  </div>
+
+  <div class="message" id="message" aria-live="polite">બંને ખેલાડીઓના પ્રશ્નો અલગ છે. તૈયાર?</div>
+  <div class="controls">
+    <button class="primary" id="startBtn" type="button">▶ રમત શરૂ કરો</button>
+    <button class="secondary" id="restartBtn" type="button">↻ ફરીથી શરૂ કરો</button>
+  </div>
+</section>
+<section class="finish hidden" id="finishArea" aria-live="polite">
+<div class="trophy" id="finishIcon">🏆</div>
+<h2 id="finishTitle">વિજેતા!</h2>
+<p id="finishText">
+</p>
+<div class="finish-grid">
+<div class="finish-card">ખેલાડી ૧<strong id="final1">૦</strong>
+</div>
+<div class="finish-card" id="finalCard2">ખેલાડી ૨<strong id="final2">૦</strong>
+</div>
+<div class="finish-card">રમવાનો સમય<strong id="finalTime">૦૦:૦૦</strong></div>
+</div>
+<button class="primary" id="playAgain" type="button">▶ ફરીથી રમો</button>
+</section>
+</main>
+
+<audio id="correctSound" src="/sounds/correct.mp3" preload="auto"></audio>
+<audio id="wrongSound" src="/sounds/wrong.mp3" preload="auto"></audio>
+<audio id="completeSound" src="/sounds/complete.mp3" preload="auto"></audio>
+
+
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================
+  // 1. GAME SETTINGS
+  // =========================================================
+
+  const TOTAL_QUESTIONS = 10;
+  const TOTAL_TIME = 60;
+  const DIGITS = ["૦", "૧", "૨", "૩", "૪", "૫", "૬", "૭", "૮", "૯"];
+  const $ = (id) => document.getElementById(id);
+
+  const toGujarati = (value) =>
+    String(value).replace(/\d/g, (digit) => DIGITS[Number(digit)]);
+
+  // =========================================================
+  // 2. GAME STATE
+  //    Each player has their own question list and question index.
+  // =========================================================
+
+  let mode = "two";
+  let playerQuestions = [[], []];
+  let playerIndexes = [0, 0];
+  let scores = [0, 0];
+  let playerFinished = [false, false];
+
+  let timeLeft = TOTAL_TIME;
+  let timerId = null;
+  let isRunning = false;
+  let gameZoom = 1;
+
+  // =========================================================
+  // 3. QUESTION GENERATION
+  //    First factor: 1–5 | Second factor: 1–10
+  // =========================================================
+
+  function shuffle(items) {
+    const result = [...items];
+
+    for (let i = result.length - 1; i > 0; i--) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+      [result[i], result[randomIndex]] = [result[randomIndex], result[i]];
+    }
+
+    return result;
+  }
+
+  function createQuestion() {
+    // First factor: tables 6, 7, 8 | Second factor: 1 to 10
+    const first = 6 + Math.floor(Math.random() * 3);
+    const second = 1 + Math.floor(Math.random() * 10);
+    const answer = first * second;
+    const options = new Set([answer]);
+
+    while (options.size < 4) {
+      const offset = 1 + Math.floor(Math.random() * 9);
+      const value = answer + (Math.random() < 0.5 ? -offset : offset);
+
+      if (value > 0 && value <= 100) {
+        options.add(value);
+      }
+    }
+
+    return {
+      first,
+      second,
+      answer,
+      options: shuffle([...options]),
+    };
+  }
+
+  // =========================================================
+  // 4. AUDIO AND FEEDBACK POPUPS
+  // =========================================================
+
+  let popupTimerId = null;
+
+  function playAudio(audioId) {
+    const audio = $(audioId);
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+
+    const promise = audio.play();
+    if (promise) promise.catch(() => {});
+  }
+
+  function stopAllAudio() {
+    ["correctSound", "wrongSound", "completeSound"].forEach((id) => {
+      const audio = $(id);
+      audio.pause();
+      audio.currentTime = 0;
+    });
+  }
+
+  function showPopup(type) {
+    // Popups are intentionally not displayed in this game.
+    // Keep this function safe if popup elements are not present.
+    const correct = $("correctPopup");
+    const wrong = $("wrongPopup");
+
+    if (!correct || !wrong) return;
+
+    correct.classList.remove("show");
+    wrong.classList.remove("show");
+
+    const popup = type === "correct" ? correct : wrong;
+    popup.classList.add("show");
+
+    clearTimeout(popupTimerId);
+    popupTimerId = setTimeout(() => popup.classList.remove("show"), 850);
+  }
+
+  // =========================================================
+  // 5. SCORE, TIMER AND PLAYER PROGRESS
+  // =========================================================
+
+  function updateScores() {
+    $("score1").textContent = toGujarati(scores[0]);
+    $("score2").textContent = toGujarati(scores[1]);
+  }
+
+  function updateTimer() {
+    const minutes = String(Math.floor(timeLeft / 60)).padStart(2, "0");
+    const seconds = String(timeLeft % 60).padStart(2, "0");
+    $("timer").textContent = toGujarati(`${minutes}:${seconds}`);
+  }
+
+  function updatePlayerProgress(playerIndex) {
+    const roundElement = $(`round${playerIndex + 1}`);
+    const nextNumber = Math.min(playerIndexes[playerIndex] + 1, TOTAL_QUESTIONS);
+    roundElement.textContent = toGujarati(nextNumber);
+  }
+
+  // =========================================================
+  // 6. PLAYER MODE
+  // =========================================================
+
+  function setMode(selectedMode) {
+    if (isRunning) return;
+
+    mode = selectedMode;
+
+    $("singleMode").classList.toggle("active", mode === "single");
+    $("twoMode").classList.toggle("active", mode === "two");
+
+    $("panel2").classList.toggle("hidden", mode === "single");
+    $("gameArea").querySelector(".answer-area")
+  .classList.toggle("single-mode", mode === "single");
+    $("player2").classList.toggle("hidden", mode === "single");
+
+    $("message").textContent = mode === "single"
+      ? "તમારો પ્રશ્ન ઉકેલો અને સાચો જવાબ પસંદ કરો."
+      : "દરેક ખેલાડીને અલગ પ્રશ્ન મળશે.";
+  }
+
+  // =========================================================
+  // 7. RENDER ONE PLAYER'S QUESTION
+  // =========================================================
+
+  function renderPlayerQuestion(playerIndex) {
+    const playerNumber = playerIndex + 1;
+    const questionIndex = playerIndexes[playerIndex];
+
+    if (questionIndex >= TOTAL_QUESTIONS) {
+      finishPlayer(playerIndex);
+      return;
+    }
+
+    const question = playerQuestions[playerIndex][questionIndex];
+
+    $(`factor1P${playerNumber}`).textContent = toGujarati(question.first);
+    $(`factor2P${playerNumber}`).textContent = toGujarati(question.second);
+    updatePlayerProgress(playerIndex);
+
+    const optionsArea = $(`options${playerNumber}`);
+    optionsArea.innerHTML = "";
+
+    question.options.forEach((value) => {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "option";
+      button.textContent = toGujarati(value);
+
+      button.addEventListener("click", () => {
+        checkPlayerAnswer(playerIndex, value, button);
+      });
+
+      optionsArea.appendChild(button);
+    });
+  }
+
+  // =========================================================
+  // 8. START GAME AND RUN THE SHARED TIMER
+  // =========================================================
+
+  function startGame() {
+    stopAllAudio();
+    clearInterval(timerId);
+
+    playerQuestions = [
+      Array.from({ length: TOTAL_QUESTIONS }, createQuestion),
+      Array.from({ length: TOTAL_QUESTIONS }, createQuestion),
+    ];
+
+    playerIndexes = [0, 0];
+    scores = [0, 0];
+    playerFinished = [false, mode === "single"];
+
+    timeLeft = TOTAL_TIME;
+    isRunning = true;
+
+    $("finishArea").classList.add("hidden");
+    $("gameArea").classList.remove("hidden");
+    $("startBtn").classList.add("hidden");
+
+    updateScores();
+    updateTimer();
+
+    renderPlayerQuestion(0);
+    if (mode === "two") renderPlayerQuestion(1);
+
+    $("message").textContent = mode === "two"
+      ? "બંને ખેલાડીઓ પોતપોતાના અલગ પ્રશ્ન ઉકેલો!"
+      : "તમારો પ્રશ્ન ઉકેલો.";
+
+    timerId = setInterval(() => {
+      if (!isRunning) return;
+
+      timeLeft--;
+      updateTimer();
+
+      if (timeLeft <= 0) {
+        finishGame("time");
+      }
+    }, 1000);
+  }
+
+  // =========================================================
+  // 9. CHECK ANSWER AND ADVANCE ONLY THAT PLAYER
+  // =========================================================
+
+  function checkPlayerAnswer(playerIndex, selectedAnswer, clickedButton) {
+    if (!isRunning || playerFinished[playerIndex]) return;
+
+    const question = playerQuestions[playerIndex][playerIndexes[playerIndex]];
+    const playerNumber = playerIndex + 1;
+
+    const buttons = $(`options${playerNumber}`).querySelectorAll("button");
+    buttons.forEach((button) => {
+      button.disabled = true;
+    });
+
+    if (selectedAnswer === question.answer) {
+      playAudio("correctSound");
+      showPopup("correct");
+
+      scores[playerIndex]++;
+      clickedButton.classList.add("correct");
+      clickedButton.style.background = "linear-gradient(145deg,#d8ffd8,#a5f0b0)";
+      clickedButton.style.borderColor = "#25a84a";
+
+      $("message").textContent = `🎉 ખેલાડી ${toGujarati(playerNumber)} ને ૧ પોઇન્ટ!`;
+    } else {
+      playAudio("wrongSound");
+      showPopup("wrong");
+      clickedButton.classList.add("wrong");
+
+      $("message").textContent = `❌ ખેલાડી ${toGujarati(playerNumber)} નો જવાબ ખોટો છે.`;
+    }
+
+    updateScores();
+
+    // Only the answering player's question advances.
+    setTimeout(() => {
+      if (!isRunning) return;
+
+      playerIndexes[playerIndex]++;
+
+      if (playerIndexes[playerIndex] >= TOTAL_QUESTIONS) {
+        finishPlayer(playerIndex);
+      } else {
+        renderPlayerQuestion(playerIndex);
+      }
+
+      if (playerFinished.every(Boolean)) {
+        finishGame("complete");
+      }
+    }, 550);
+  }
+
+  // =========================================================
+  // 10. FINISH ONE PLAYER'S QUESTIONS
+  // =========================================================
+
+  function finishPlayer(playerIndex) {
+    playerFinished[playerIndex] = true;
+
+    const panel = $(`panel${playerIndex + 1}`);
+    panel.querySelectorAll("button").forEach((button) => {
+      button.disabled = true;
+    });
+
+    panel.querySelector(".answer-title").textContent =
+      `ખેલાડી ${toGujarati(playerIndex + 1)} — બધા પ્રશ્નો પૂર્ણ!`;
+  }
+
+  // =========================================================
+  // 11. FINAL RESULT
+  // =========================================================
+
+  function finishGame(reason) {
+    if (!isRunning) return;
+
+    isRunning = false;
+    clearInterval(timerId);
+    playAudio("completeSound");
+
+    $("gameArea").classList.add("hidden");
+    $("finishArea").classList.remove("hidden");
+
+    $("final1").textContent = toGujarati(scores[0]);
+    $("final2").textContent = toGujarati(scores[1]);
+
+    const elapsed = TOTAL_TIME - timeLeft;
+    const minutes = String(Math.floor(elapsed / 60)).padStart(2, "0");
+    const seconds = String(elapsed % 60).padStart(2, "0");
+
+    $("finalTime").textContent = toGujarati(`${minutes}:${seconds}`);
+    $("finalCard2").classList.toggle("hidden", mode === "single");
+
+    if (mode === "single") {
+      $("finishIcon").textContent = "🌟";
+      $("finishTitle").textContent = "શાબાશ!";
+      $("finishText").textContent = reason === "time"
+        ? "સમય પૂરો થયો! તમારો સ્કોર જુઓ."
+        : "તમે બધા પ્રશ્નો પૂર્ણ કર્યા!";
+      return;
+    }
+
+    if (scores[0] === scores[1]) {
+      $("finishIcon").textContent = "🤝";
+      $("finishTitle").textContent = "મેચ ડ્રો!";
+      $("finishText").textContent = "બંને ખેલાડીઓના ગુણ સરખા છે.";
+      return;
+    }
+
+    const winner = scores[0] > scores[1] ? "ખેલાડી ૧" : "ખેલાડી ૨";
+    $("finishIcon").textContent = "🏆";
+    $("finishTitle").textContent = `${winner} વિજેતા!`;
+    $("finishText").textContent = `અભિનંદન! ${winner} એ વધુ ગુણ મેળવ્યા.`;
+  }
+
+  // =========================================================
+  // 12. RESET GAME
+  // =========================================================
+
+  function resetGame() {
+    clearInterval(timerId);
+    stopAllAudio();
+
+    isRunning = false;
+    playerIndexes = [0, 0];
+    scores = [0, 0];
+    playerFinished = [false, mode === "single"];
+    timeLeft = TOTAL_TIME;
+
+    updateScores();
+    updateTimer();
+
+    $("finishArea").classList.add("hidden");
+    $("gameArea").classList.remove("hidden");
+    $("startBtn").classList.remove("hidden");
+
+    $("panel1").querySelector(".answer-title").innerHTML =
+      '👦🏻 ખેલાડી ૧ — પ્રશ્ન <span id="round1">૧</span> / ૧૦';
+    $("panel2").querySelector(".answer-title").innerHTML =
+      '👧🏻 ખેલાડી ૨ — પ્રશ્ન <span id="round2">૧</span> / ૧૦';
+
+    $("factor1P1").textContent = "૨";
+    $("factor2P1").textContent = "૫";
+    $("factor1P2").textContent = "૩";
+    $("factor2P2").textContent = "૪";
+
+    $("options1").innerHTML = "";
+    $("options2").innerHTML = "";
+
+    $("message").textContent = "રમત શરૂ કરવા બટન દબાવો.";
+  }
+
+  // =========================================================
+  // 13. TWO-FINGER PINCH ZOOM
+  // =========================================================
+
+  let pinchStartDistance = 0;
+  let pinchStartZoom = gameZoom;
+  const activeTouches = new Map();
+
+  function touchDistance(first, second) {
+    return Math.hypot(second.x - first.x, second.y - first.y);
+  }
+
+  function applyZoom() {
+    document.documentElement.style.setProperty("--game-zoom", String(gameZoom));
+  }
+
+  document.addEventListener("pointerdown", (event) => {
+    if (event.pointerType !== "touch") return;
+
+    activeTouches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (activeTouches.size === 2) {
+      const points = [...activeTouches.values()];
+      pinchStartDistance = touchDistance(points[0], points[1]);
+      pinchStartZoom = gameZoom;
+    }
+  });
+
+  document.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "touch" || !activeTouches.has(event.pointerId)) return;
+
+    activeTouches.set(event.pointerId, { x: event.clientX, y: event.clientY });
+
+    if (activeTouches.size !== 2 || pinchStartDistance <= 0) return;
+
+    const points = [...activeTouches.values()];
+    const distance = touchDistance(points[0], points[1]);
+
+    gameZoom = Math.max(0.75, Math.min(1.15,
+      pinchStartZoom * distance / pinchStartDistance
+    ));
+
+    applyZoom();
+  });
+
+  function clearTouch(event) {
+    activeTouches.delete(event.pointerId);
+    if (activeTouches.size < 2) pinchStartDistance = 0;
+  }
+
+  document.addEventListener("pointerup", clearTouch);
+  document.addEventListener("pointercancel", clearTouch);
+
+  // =========================================================
+  // 14. BUTTON EVENTS AND INITIAL STATE
+  // =========================================================
+
+  $("singleMode").addEventListener("click", () => setMode("single"));
+  $("twoMode").addEventListener("click", () => setMode("two"));
+
+  $("startBtn").addEventListener("click", startGame);
+  $("restartBtn").addEventListener("click", resetGame);
+  $("playAgain").addEventListener("click", startGame);
+
+  setMode("two");
+  updateTimer();
+  updateScores();
+
+  // Show each player's own sample question and four disabled options
+  // on the initial screen. startGame() creates fresh questions and enables them.
+  playerQuestions = [
+    Array.from({ length: TOTAL_QUESTIONS }, createQuestion),
+    Array.from({ length: TOTAL_QUESTIONS }, createQuestion),
+  ];
+  renderPlayerQuestion(0);
+  renderPlayerQuestion(1);
+  document.querySelectorAll(".answer-panel .option").forEach((button) => {
+    button.disabled = true;
+  });
+})();
+</script>
+</body>
+</html>

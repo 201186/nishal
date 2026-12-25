@@ -11,6 +11,7 @@
   <title>એકી અને બેકી સંખ્યાઓ શોધો | ધોરણ 3 ગણિત</title>
 
   <style>
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -1103,1527 +1104,422 @@
         font-size: 14px;
       }
     }
-  </style>
-</head>
+  
+
+/* Nishal multiplication-game visual theme */
+body{background:linear-gradient(135deg,#fff7e6 0%,#f0f7ff 52%,#f7efff 100%);color:#26324a}
+.game-header{background:linear-gradient(135deg,#fff0b8,#ffe3f0);border-bottom:4px solid #ffd166;padding:24px 16px}
+.game-header h1{display:inline-block;padding:10px 24px;background:#fff;border:3px solid #ffc83d;border-radius:22px;color:#6b3fa0;box-shadow:0 5px 0 #f3c85b;font-size:clamp(23px,3vw,36px)}
+.game-header p{color:#65527d;font-weight:700}
+.container{width:min(1500px,96%);padding-top:24px}
+.section-title{color:#56358c}
+.mode-grid{max-width:900px}
+.mode-btn{border:2px solid #d8c7f3;border-radius:16px;background:#fff;color:#65439a;box-shadow:0 4px 0 #e6dafa}
+.mode-btn.active{background:linear-gradient(135deg,#8b5cf6,#6536b1);border-color:#6536b1;color:#fff;box-shadow:0 4px 0 #4d278d}
+.player-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.player-card{min-width:0;padding:18px;background:rgba(255,255,255,.92);border:3px solid #e6dafa;border-radius:22px;box-shadow:0 8px 0 rgba(119,83,170,.10)}
+.player-card.player-two{border-color:#c5e7ff}
+.player-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.player-name{font-size:22px;font-weight:900;color:#7544ad}
+.player-two .player-name{color:#2476b9}
+.player-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.stat-pill{padding:9px 5px;background:#fff5d9;border:1px solid #ffe29a;border-radius:12px;text-align:center}
+.player-two .stat-pill{background:#eaf6ff;border-color:#c8e8ff}
+.stat-pill span{display:block;font-size:12px;color:#6d6680;font-weight:700}
+.stat-pill strong{display:block;font-size:21px;color:#55358c}
+.player-two .stat-pill strong{color:#176ca8}
+.player-instruction{padding:11px 10px;margin-bottom:12px;background:#f2eaff;border-radius:12px;color:#643ba1;text-align:center;font-weight:800;line-height:1.5}
+.player-two .player-instruction{background:#e9f5ff;color:#176ca8}
+.number-board{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.number-box{min-height:58px;padding:6px;background:#fff;border:2px solid #d9d4ef;border-radius:13px;color:#5b4290;font-size:23px;box-shadow:0 3px 0 #eee7fa}
+.player-two .number-box{border-color:#c9e5f7;color:#2875a9;box-shadow:0 3px 0 #e4f3fd}
+.number-box:hover:not(:disabled){background:#fff8dc;border-color:#ffca4b}
+.number-box.correct{background:#dcfce7;border-color:#22c55e;color:#15803d}
+.number-box.wrong{background:#fee2e2;border-color:#ef4444;color:#b91c1c}
+.player-message{min-height:42px;margin-top:10px;text-align:center;font-size:15px;font-weight:800}
+.player-message.success{color:#15803d}.player-message.error{color:#dc2626}
+.timer-track{height:9px;background:#eee7fa;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#22c55e,#a3e635);transition:width .3s linear}
+.player-two .timer-fill{background:linear-gradient(90deg,#38bdf8,#6366f1)}
+.actions{gap:10px;flex-wrap:wrap}
+.new-game-btn{border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#6536b1);box-shadow:0 4px 0 #4d278d}
+.answer-popup{z-index:7000}
+.result-overlay{background:rgba(43,27,70,.42);backdrop-filter:blur(5px)}
+.result-card{border:3px solid #ffd166;background:linear-gradient(145deg,#fff,#fff8e8)}
+.result-card h2{color:#7544ad}
+.result-mode{background:#f1eaff;color:#633b9c}
+.result-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.result-stat{border:1px solid #eee2ff;background:#fff}
+.hidden{display:none!important}
+@media(max-width:850px){.player-grid{grid-template-columns:1fr}.player-card{padding:14px}}
+@media(max-width:600px){
+ .container{width:96%;padding-top:16px}
+ .player-grid{gap:14px}
+ .player-card{padding:12px;border-radius:17px}
+ .player-name{font-size:19px}
+ .number-board{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+ .number-box{min-height:50px;font-size:19px;border-radius:10px}
+ .player-stats{gap:5px}
+ .stat-pill{padding:7px 3px}
+ .stat-pill strong{font-size:18px}
+}
 
 
+/* Centered single-player and balanced two-player layout */
+.container {
+  width: min(1320px, 94%);
+  margin-inline: auto;
+}
+.player-grid {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  align-items: stretch;
+}
+.player-grid.single-player {
+  grid-template-columns: minmax(0, 760px);
+  justify-content: center;
+}
+.player-card {
+  width: 100%;
+  min-width: 0;
+}
+.player-card .number-board {
+  width: 100%;
+}
+@media (max-width: 850px) {
+  .player-grid,
+  .player-grid.single-player {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 720px;
+  }
+}
+@media (min-width: 851px) {
+  .player-grid:not(.single-player) .player-card {
+    height: 100%;
+  }
+}
+
+</style>
 <body>
+<header class="game-header">
+  <h1>એકી અને બેકી સંખ્યાઓ શોધો</h1>
+  
+</header>
 
-  <!-- =========================
-       HEADER
-  ========================== -->
-
-  <header class="game-header">
-
-    <h1>
-      એકી અને બેકી સંખ્યાઓ શોધો
-    </h1>
-
-    <p>
-      શું શોધવું છે તે પસંદ કરો અને બોર્ડમાંથી બધી સાચી સંખ્યાઓ શોધો
-    </p>
-
-  </header>
-
-
-  <!-- =========================
-       MAIN GAME
-  ========================== -->
-
-  <main class="container">
-
-    <h2 class="section-title">
-      શું શોધવું છે?
-    </h2>
-
-
-    <!-- MODE BUTTONS -->
-
-    <div class="mode-grid">
-
-      <button
-        class="mode-btn active"
-        data-mode="odd"
-        type="button"
-      >
-        એકી સંખ્યાઓ શોધો
-      </button>
-
-
-      <button
-        class="mode-btn"
-        data-mode="even"
-        type="button"
-      >
-        બેકી સંખ્યાઓ શોધો
-      </button>
-
-    </div>
-
-
-    <!-- =========================
-         SCORE / INFO
-    ========================== -->
-
-    <div class="info-bar">
-
-      <div
-        class="info-box current-mode"
-      >
-
-        <span class="info-label">
-          શોધવાનું
-        </span>
-
-        <span
-          class="info-value"
-          id="modeName"
-        >
-          એકી સંખ્યાઓ
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          સાચા
-        </span>
-
-        <span
-          class="info-value"
-          id="correctScore"
-        >
-          ૦
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          ખોટા
-        </span>
-
-        <span
-          class="info-value"
-          id="wrongScore"
-        >
-          ૦
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          બાકી
-        </span>
-
-        <span
-          class="info-value"
-          id="remainingScore"
-        >
-          ૦
-        </span>
-
-      </div>
-
-    </div>
-
-
-    <!-- =========================
-         INSTRUCTION
-    ========================== -->
-
-    <div
-      class="instruction"
-      id="instruction"
-    >
-      બોર્ડમાંથી બધી એકી સંખ્યાઓ પસંદ કરો.
-    </div>
-
-
-    <!-- =========================
-         NUMBER BOARD
-    ========================== -->
-
-    <div
-      class="number-board"
-      id="numberBoard"
-    ></div>
-
-
-    <!-- =========================
-         MESSAGE
-    ========================== -->
-
-    <div
-      class="message"
-      id="message"
-      aria-live="polite"
-    ></div>
-
-
-    <!-- =========================
-         NEW GAME
-    ========================== -->
-
-    <div class="actions">
-
-      <button
-        class="new-game-btn"
-        id="newGameBtn"
-        type="button"
-      >
-        નવી રમત
-      </button>
-
-    </div>
-
-  </main>
-
-
-  <!-- =========================
-       CORRECT POPUP
-  ========================== -->
-
-  <div
-    class="answer-popup correct-popup"
-    id="correctPopup"
-    role="status"
-  >
-
-    <div class="popup-icon">
-      ✓
-    </div>
-
-    <span class="popup-title">
-      ખૂબ સરસ!
-    </span>
-
-    <span class="popup-subtitle">
-      સાચો જવાબ
-    </span>
-
+<main class="container">
+  
+  <div class="mode-grid">
+    <button class="mode-btn active" id="singleMode" type="button">એક ખેલાડી</button>
+    <button class="mode-btn" id="twoMode" type="button">બે ખેલાડી</button>
   </div>
 
-
-  <!-- =========================
-       WRONG POPUP
-  ========================== -->
-
-  <div
-    class="answer-popup wrong-popup"
-    id="wrongPopup"
-    role="status"
-  >
-
-    <div class="popup-icon">
-      ×
-    </div>
-
-    <span class="popup-title">
-      ફરી પ્રયત્ન કરો
-    </span>
-
-    <span
-      class="popup-subtitle"
-      id="wrongPopupText"
-    >
-      આ સાચી સંખ્યા નથી
-    </span>
-
+  
+  <div class="mode-grid">
+    <button class="mode-btn active" id="oddMode" type="button">એકી સંખ્યાઓ શોધો</button>
+    <button class="mode-btn" id="evenMode" type="button">બેકી સંખ્યાઓ શોધો</button>
   </div>
 
+  <div class="instruction" id="startMessage">રમત શરૂ કરવા માટે નીચેનું બટન દબાવો.</div>
 
-  <!-- =========================
-       RESULT MODAL
-  ========================== -->
-
-  <div
-    class="result-overlay"
-    id="resultOverlay"
-  >
-
-    <div class="result-card">
-
-      <div class="result-icon">
-        ✓
+  <div class="player-grid" id="playerGrid">
+    <section class="player-card" id="player1Card">
+      <div class="player-head">
+        <div class="player-name">🟣 ખેલાડી ૧</div>
+        <div class="info-value" id="timer1">૦૧:૦૦</div>
       </div>
-
-      <h2>
-        રમત પૂર્ણ
-      </h2>
-
-      <p>
-        તમે બધી સાચી સંખ્યાઓ શોધી લીધી.
-      </p>
-
-
-      <div
-        class="result-mode"
-        id="finalMode"
-      >
-        એકી સંખ્યાઓ
+      <div class="timer-track"><div class="timer-fill" id="timerFill1"></div></div>
+      <div class="player-stats">
+        <div class="stat-pill"><span>સાચા</span><strong id="correct1">૦</strong></div>
+        <div class="stat-pill"><span>ખોટા</span><strong id="wrong1">૦</strong></div>
+        <div class="stat-pill"><span>બાકી</span><strong id="remaining1">૧૦</strong></div>
       </div>
+      <div class="player-instruction" id="instruction1">બોર્ડમાંથી બધી એકી સંખ્યાઓ શોધો.</div>
+      <div class="number-board" id="board1"></div>
+      <div class="player-message" id="message1">રમત શરૂ કરવા તૈયાર રહો.</div>
+    </section>
 
-
-      <div class="result-stats">
-
-        <div class="result-stat">
-
-          <span>
-            સાચા જવાબ
-          </span>
-
-          <strong
-            id="finalCorrect"
-          >
-            ૦
-          </strong>
-
-        </div>
-
-
-        <div class="result-stat">
-
-          <span>
-            ખોટા પ્રયત્ન
-          </span>
-
-          <strong
-            id="finalWrong"
-          >
-            ૦
-          </strong>
-
-        </div>
-
+    <section class="player-card player-two hidden" id="player2Card">
+      <div class="player-head">
+        <div class="player-name">🔵 ખેલાડી ૨</div>
+        <div class="info-value" id="timer2">૦૧:૦૦</div>
       </div>
-
-
-      <button
-        class="play-again-btn"
-        id="playAgainBtn"
-        type="button"
-      >
-        ફરીથી રમો
-      </button>
-
-    </div>
-
+      <div class="timer-track"><div class="timer-fill" id="timerFill2"></div></div>
+      <div class="player-stats">
+        <div class="stat-pill"><span>સાચા</span><strong id="correct2">૦</strong></div>
+        <div class="stat-pill"><span>ખોટા</span><strong id="wrong2">૦</strong></div>
+        <div class="stat-pill"><span>બાકી</span><strong id="remaining2">૧૦</strong></div>
+      </div>
+      <div class="player-instruction" id="instruction2">બોર્ડમાંથી બધી એકી સંખ્યાઓ શોધો.</div>
+      <div class="number-board" id="board2"></div>
+      <div class="player-message" id="message2">રમત શરૂ કરવા તૈયાર રહો.</div>
+    </section>
   </div>
 
-
-  <!-- =========================
-       SHARED GAME SOUNDS
-
-       FILES:
-       public/sounds/correct.mp3
-       public/sounds/wrong.mp3
-       public/sounds/complete.mp3
-  ========================== -->
-
-  <audio
-    id="correctSound"
-    src="/sounds/correct.mp3"
-    preload="auto"
-  ></audio>
-
-  <audio
-    id="wrongSound"
-    src="/sounds/wrong.mp3"
-    preload="auto"
-  ></audio>
-
-  <audio
-    id="completeSound"
-    src="/sounds/complete.mp3"
-    preload="auto"
-  ></audio>
-
-
-  <script>
-
-    /* =========================
-       ELEMENTS
-    ========================== */
-
-    const modeButtons =
-      document.querySelectorAll(
-        ".mode-btn"
-      );
-
-
-    const numberBoard =
-      document.getElementById(
-        "numberBoard"
-      );
-
-
-    const modeName =
-      document.getElementById(
-        "modeName"
-      );
-
-
-    const correctScore =
-      document.getElementById(
-        "correctScore"
-      );
-
-
-    const wrongScore =
-      document.getElementById(
-        "wrongScore"
-      );
-
-
-    const remainingScore =
-      document.getElementById(
-        "remainingScore"
-      );
-
-
-    const instruction =
-      document.getElementById(
-        "instruction"
-      );
-
-
-    const message =
-      document.getElementById(
-        "message"
-      );
-
-
-    const correctPopup =
-      document.getElementById(
-        "correctPopup"
-      );
-
-
-    const wrongPopup =
-      document.getElementById(
-        "wrongPopup"
-      );
-
-
-    const wrongPopupText =
-      document.getElementById(
-        "wrongPopupText"
-      );
-
-
-    const resultOverlay =
-      document.getElementById(
-        "resultOverlay"
-      );
-
-
-    const finalMode =
-      document.getElementById(
-        "finalMode"
-      );
-
-
-    const finalCorrect =
-      document.getElementById(
-        "finalCorrect"
-      );
-
-
-    const finalWrong =
-      document.getElementById(
-        "finalWrong"
-      );
-
-
-    /* =========================
-       AUDIO
-    ========================== */
-
-    const correctSound =
-      document.getElementById(
-        "correctSound"
-      );
-
-
-    const wrongSound =
-      document.getElementById(
-        "wrongSound"
-      );
-
-
-    const completeSound =
-      document.getElementById(
-        "completeSound"
-      );
-
-
-    /* =========================
-       GAME STATE
-    ========================== */
-
-    let currentMode =
-      "odd";
-
-
-    let correctCount =
-      0;
-
-
-    let wrongCount =
-      0;
-
-
-    let totalTargets =
-      0;
-
-
-    let popupTimer =
-      null;
-
-
-    let resultTimer =
-      null;
-
-
-    /* =========================
-       GAME SETTINGS
-    ========================== */
-
-    const TOTAL_BOARD_NUMBERS =
-      30;
-
-
-    const TOTAL_CORRECT_TARGETS =
-      10;
-
-
-    /* =========================
-       MODE DATA
-    ========================== */
-
-    const modeData = {
-
-      odd: {
-
-        name:
-          "એકી સંખ્યાઓ",
-
-        instruction:
-          "૧ થી ૧૦૦માંથી આપેલી બધી એકી સંખ્યાઓ શોધો.",
-
-        wrongMessage:
-          "આ બેકી સંખ્યા છે. એકી સંખ્યા શોધો.",
-
-        rule:
-          function (number) {
-
-            return (
-              number % 2 !== 0
-            );
-
-          }
-
-      },
-
-
-      even: {
-
-        name:
-          "બેકી સંખ્યાઓ",
-
-        instruction:
-          "૧ થી ૧૦૦માંથી આપેલી બધી બેકી સંખ્યાઓ શોધો.",
-
-        wrongMessage:
-          "આ એકી સંખ્યા છે. બેકી સંખ્યા શોધો.",
-
-        rule:
-          function (number) {
-
-            return (
-              number % 2 === 0
-            );
-
-          }
-
-      }
-
-    };
-
-
-    /* =========================
-       GUJARATI NUMBERS
-    ========================== */
-
-    function toGujaratiNumber(
-      number
-    ) {
-
-      const englishDigits =
-        "0123456789";
-
-
-      const gujaratiDigits =
-        "૦૧૨૩૪૫૬૭૮૯";
-
-
-      return String(
-        number
-      ).replace(
-        /[0-9]/g,
-
-        function (
-          digit
-        ) {
-
-          return (
-            gujaratiDigits[
-              englishDigits.indexOf(
-                digit
-              )
-            ]
-          );
-
-        }
-      );
-
+  <div class="actions">
+    <button class="new-game-btn" id="startBtn" type="button">રમત શરૂ કરો</button>
+    <button class="new-game-btn hidden" id="restartBtn" type="button">નવી રમત</button>
+  </div>
+</main>
+
+<div class="answer-popup correct-popup" id="correctPopup"><div class="popup-icon">✓</div><span class="popup-title">ખૂબ સરસ!</span><span class="popup-subtitle">સાચો જવાબ</span></div>
+<div class="answer-popup wrong-popup" id="wrongPopup"><div class="popup-icon">×</div><span class="popup-title">ફરી પ્રયત્ન કરો</span><span class="popup-subtitle">આ સાચી સંખ્યા નથી.</span></div>
+
+<div class="result-overlay" id="resultOverlay">
+  <div class="result-card">
+    <div class="result-icon" id="resultIcon">🏆</div>
+    <h2 id="resultTitle">રમત પૂર્ણ!</h2>
+    <p id="resultText">તમારો પરિણામ અહીં છે.</p>
+    <div class="result-mode" id="resultMode">એકી સંખ્યાઓ</div>
+    <div class="result-stats">
+      <div class="result-stat"><span>ખેલાડી ૧ ના ગુણ</span><strong id="final1">૦</strong></div>
+      <div class="result-stat" id="finalCard2"><span>ખેલાડી ૨ ના ગુણ</span><strong id="final2">૦</strong></div>
+    </div>
+    <button class="play-again-btn" id="playAgainBtn" type="button">ફરીથી રમો</button>
+  </div>
+</div>
+
+<audio id="correctSound" src="/sounds/correct.mp3" preload="auto"></audio>
+<audio id="wrongSound" src="/sounds/wrong.mp3" preload="auto"></audio>
+<audio id="completeSound" src="/sounds/complete.mp3" preload="auto"></audio>
+
+<script>
+(() => {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const DIGITS = "૦૧૨૩૪૫૬૭૮૯";
+  const TOTAL_TIME = 60;
+  const TOTAL_TARGETS = 10;
+  const BOARD_SIZE = 30;
+
+  const toGu = (value) => String(value).replace(/\d/g, d => DIGITS[Number(d)]);
+  let mode = "single";
+  let targetMode = "odd";
+  let running = false;
+  let players = [];
+  let popupTimer = null;
+
+  const modeInfo = {
+    odd: { name: "એકી સંખ્યાઓ", instruction: "બોર્ડમાંથી બધી એકી સંખ્યાઓ શોધો.", rule: n => n % 2 !== 0 },
+    even: { name: "બેકી સંખ્યાઓ", instruction: "બોર્ડમાંથી બધી બેકી સંખ્યાઓ શોધો.", rule: n => n % 2 === 0 }
+  };
+
+  function shuffle(array) {
+    const result = [...array];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
     }
+    return result;
+  }
 
+  function createBoardNumbers() {
+    const all = Array.from({length: 100}, (_, i) => i + 1);
+    const rule = modeInfo[targetMode].rule;
+    const targets = shuffle(all.filter(rule)).slice(0, TOTAL_TARGETS);
+    const others = shuffle(all.filter(n => !rule(n))).slice(0, BOARD_SIZE - TOTAL_TARGETS);
+    return shuffle([...targets, ...others]);
+  }
 
-    /* =========================
-       SHUFFLE ARRAY
-    ========================== */
+  function playSound(id) {
+    const audio = $(id);
+    if (!audio) return;
+    audio.pause();
+    audio.currentTime = 0;
+    const promise = audio.play();
+    if (promise) promise.catch(() => {});
+  }
 
-    function shuffle(
-      array
-    ) {
+  function popup(type) {
+    $("correctPopup").classList.remove("show");
+    $("wrongPopup").classList.remove("show");
+    const element = type === "correct" ? $("correctPopup") : $("wrongPopup");
+    element.classList.add("show");
+    clearTimeout(popupTimer);
+    popupTimer = setTimeout(() => element.classList.remove("show"), 650);
+  }
 
-      const newArray =
-        [...array];
+  function updatePlayer(index) {
+    const p = players[index];
+    const n = index + 1;
+    $(`correct${n}`).textContent = toGu(p.correct);
+    $(`wrong${n}`).textContent = toGu(p.wrong);
+    $(`remaining${n}`).textContent = toGu(Math.max(0, TOTAL_TARGETS - p.correct));
+    const seconds = Math.max(0, p.time);
+    $(`timer${n}`).textContent = toGu(`00:${String(seconds).padStart(2, "0")}`);
+    $(`timerFill${n}`).style.width = `${(seconds / TOTAL_TIME) * 100}%`;
+  }
 
+  function finishPlayer(index, reason) {
+    const p = players[index];
+    if (p.finished) return;
+    p.finished = true;
+    p.time = Math.max(0, p.time);
+    updatePlayer(index);
+    const n = index + 1;
+    $(`message${n}`).textContent = reason === "complete" ? "🎉 બધી સાચી સંખ્યાઓ મળી ગઈ!" : "⏰ સમય પૂરો થયો!";
+    $(`message${n}`).className = "player-message " + (reason === "complete" ? "success" : "error");
+    if (players.every(player => player.finished)) finishGame();
+  }
 
-      for (
-        let i =
-          newArray.length - 1;
+  function handlePick(index, number, button) {
+    const p = players[index];
+    if (!running || p.finished || button.disabled) return;
+    const rule = modeInfo[targetMode].rule;
 
-        i > 0;
-
-        i--
-      ) {
-
-        const j =
-          Math.floor(
-            Math.random() *
-            (i + 1)
-          );
-
-
-        [
-          newArray[i],
-          newArray[j]
-        ] = [
-          newArray[j],
-          newArray[i]
-        ];
-
-      }
-
-
-      return newArray;
-
+    if (rule(number)) {
+      button.classList.add("correct");
+      button.disabled = true;
+      p.correct++;
+      playSound("correctSound");
+      popup("correct");
+      $(`message${index + 1}`).textContent = "સાચો જવાબ!";
+      $(`message${index + 1}`).className = "player-message success";
+      updatePlayer(index);
+      if (p.correct >= TOTAL_TARGETS) finishPlayer(index, "complete");
+    } else {
+      if (button.classList.contains("wrong")) return;
+      button.classList.add("wrong");
+      p.wrong++;
+      playSound("wrongSound");
+      popup("wrong");
+      $(`message${index + 1}`).textContent = "આ ખોટી સંખ્યા છે. ફરી પ્રયાસ કરો.";
+      $(`message${index + 1}`).className = "player-message error";
+      updatePlayer(index);
+      setTimeout(() => button.classList.remove("wrong"), 650);
     }
+  }
 
+  function buildPlayer(index) {
+    const n = index + 1;
+    const board = $(`board${n}`);
+    board.innerHTML = "";
+    const numbers = createBoardNumbers();
+    numbers.forEach(number => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "number-box";
+      button.textContent = toGu(number);
+      button.setAttribute("aria-label", `સંખ્યા ${toGu(number)}`);
+      button.addEventListener("click", () => handlePick(index, number, button));
+      board.appendChild(button);
+    });
+    $(`instruction${n}`).textContent = modeInfo[targetMode].instruction;
+  }
 
-    /* =========================
-       GENERATE BOARD NUMBERS
-       1 TO 100
-    ========================== */
+  function startGame() {
+    clearInterval(window.__oddEvenTimer);
+    $("resultOverlay").classList.remove("show");
+    $("correctPopup").classList.remove("show");
+    $("wrongPopup").classList.remove("show");
+    const count = mode === "two" ? 2 : 1;
+    players = Array.from({length: count}, () => ({
+      correct: 0, wrong: 0, time: TOTAL_TIME, finished: false
+    }));
+    $("player2Card").classList.toggle("hidden", count === 1);
+    $("playerGrid").classList.toggle("single-player", count === 1);
+    $("startBtn").classList.add("hidden");
+    $("restartBtn").classList.remove("hidden");
+    $("startMessage").textContent = `${modeInfo[targetMode].name} શોધો. બંને ખેલાડીને અલગ અલગ નંબરનું બોર્ડ મળશે.`;
+    running = true;
+    players.forEach((p, i) => {
+      buildPlayer(i);
+      updatePlayer(i);
+      $(`message${i + 1}`).textContent = "રમત ચાલુ છે. ઝડપથી સાચી સંખ્યાઓ શોધો!";
+      $(`message${i + 1}`).className = "player-message";
+    });
+    window.__oddEvenTimer = setInterval(() => {
+      if (!running) return;
+      players.forEach((p, i) => {
+        if (p.finished) return;
+        p.time--;
+        updatePlayer(i);
+        if (p.time <= 0) finishPlayer(i, "time");
+      });
+    }, 1000);
+  }
 
-    function generateNumbers() {
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      const allNumbers =
-        [];
-
-
-      /*
-        Create numbers 1 to 100
-      */
-
-      for (
-        let number = 1;
-
-        number <= 100;
-
-        number++
-      ) {
-
-        allNumbers.push(
-          number
-        );
-
-      }
-
-
-      /*
-        Correct numbers
-      */
-
-      let targetNumbers =
-        allNumbers.filter(
-          function (
-            number
-          ) {
-
-            return (
-              data.rule(
-                number
-              )
-            );
-
-          }
-        );
-
-
-      /*
-        Wrong numbers
-      */
-
-      let wrongNumbers =
-        allNumbers.filter(
-          function (
-            number
-          ) {
-
-            return (
-              !data.rule(
-                number
-              )
-            );
-
-          }
-        );
-
-
-      /*
-        Select 10 correct numbers
-      */
-
-      targetNumbers =
-        shuffle(
-          targetNumbers
-        ).slice(
-          0,
-          TOTAL_CORRECT_TARGETS
-        );
-
-
-      /*
-        Select 20 wrong numbers
-      */
-
-      const wrongNeeded =
-        TOTAL_BOARD_NUMBERS -
-        targetNumbers.length;
-
-
-      wrongNumbers =
-        shuffle(
-          wrongNumbers
-        ).slice(
-          0,
-          wrongNeeded
-        );
-
-
-      /*
-        Mix all numbers
-      */
-
-      return shuffle(
-        [
-          ...targetNumbers,
-          ...wrongNumbers
-        ]
-      );
-
+  function finishGame() {
+    if (!running) return;
+    running = false;
+    clearInterval(window.__oddEvenTimer);
+    playSound("completeSound");
+    $("final1").textContent = toGu(players[0].correct);
+    $("finalCard2").classList.toggle("hidden", mode === "single");
+    $("final2").textContent = toGu(players[1] ? players[1].correct : 0);
+    $("resultMode").textContent = modeInfo[targetMode].name;
+    if (mode === "single") {
+      $("resultIcon").textContent = "🌟";
+      $("resultTitle").textContent = "શાબાશ!";
+      $("resultText").textContent = `તમે ${toGu(players[0].correct)} સાચી સંખ્યાઓ શોધી.`;
+    } else if (players[0].correct === players[1].correct) {
+      $("resultIcon").textContent = "🤝";
+      $("resultTitle").textContent = "મેચ ડ્રો!";
+      $("resultText").textContent = "બંને ખેલાડીઓના ગુણ સરખા છે.";
+    } else {
+      const winner = players[0].correct > players[1].correct ? "ખેલાડી ૧" : "ખેલાડી ૨";
+      $("resultIcon").textContent = "🏆";
+      $("resultTitle").textContent = `${winner} વિજેતા!`;
+      $("resultText").textContent = `${winner} એ વધુ સાચી સંખ્યાઓ શોધી.`;
     }
-
-
-    /* =========================
-       AUDIO PLAYER
-    ========================== */
-
-    function playAudio(
-      audio
-    ) {
-
-      if (
-        !audio
-      ) {
-
-        return;
-
-      }
-
-
-      audio.pause();
-
-
-      audio.currentTime =
-        0;
-
-
-      const playPromise =
-        audio.play();
-
-
-      if (
-        playPromise !==
-        undefined
-      ) {
-
-        playPromise.catch(
-          function () {
-
-            /*
-              Browser audio block કરે
-              તો પણ game ચાલુ રહેશે.
-            */
-
-          }
-        );
-
-      }
-
-    }
-
-
-    function playCorrectSound() {
-
-      playAudio(
-        correctSound
-      );
-
-    }
-
-
-    function playWrongSound() {
-
-      playAudio(
-        wrongSound
-      );
-
-    }
-
-
-    function playWinSound() {
-
-      playAudio(
-        completeSound
-      );
-
-    }
-
-
-    function stopAllSounds() {
-
-      [
-        correctSound,
-        wrongSound,
-        completeSound
-      ].forEach(
-        function (
-          audio
-        ) {
-
-          if (
-            !audio
-          ) {
-
-            return;
-
-          }
-
-
-          audio.pause();
-
-
-          audio.currentTime =
-            0;
-
-        }
-      );
-
-    }
-
-
-    /* =========================
-       HIDE ANSWER POPUPS
-    ========================== */
-
-    function hideAnswerPopups() {
-
-      correctPopup.classList.remove(
-        "show"
-      );
-
-
-      wrongPopup.classList.remove(
-        "show"
-      );
-
-    }
-
-
-    /* =========================
-       SHOW ANSWER POPUP
-    ========================== */
-
-    function showAnswerPopup(
-      type
-    ) {
-
-      clearTimeout(
-        popupTimer
-      );
-
-
-      hideAnswerPopups();
-
-
-      const popup =
-        type ===
-        "correct"
-
-          ? correctPopup
-
-          : wrongPopup;
-
-
-      void popup.offsetWidth;
-
-
-      popup.classList.add(
-        "show"
-      );
-
-
-      popupTimer =
-        setTimeout(
-          function () {
-
-            popup.classList.remove(
-              "show"
-            );
-
-          },
-
-          900
-        );
-
-    }
-
-
-    /* =========================
-       CREATE GAME BOARD
-    ========================== */
-
-    function createBoard() {
-
-      /*
-        Clear old timers
-      */
-
-      clearTimeout(
-        popupTimer
-      );
-
-
-      clearTimeout(
-        resultTimer
-      );
-
-
-      /*
-        Stop previous sounds
-      */
-
-      stopAllSounds();
-
-
-      /*
-        Hide popups
-      */
-
-      hideAnswerPopups();
-
-
-      resultOverlay.classList.remove(
-        "show"
-      );
-
-
-      /*
-        Reset board
-      */
-
-      numberBoard.innerHTML =
-        "";
-
-
-      /*
-        Reset score
-      */
-
-      correctCount =
-        0;
-
-
-      wrongCount =
-        0;
-
-
-      totalTargets =
-        0;
-
-
-      /*
-        Reset message
-      */
-
-      message.textContent =
-        "";
-
-
-      message.className =
-        "message";
-
-
-      /*
-        Current mode data
-      */
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      modeName.textContent =
-        data.name;
-
-
-      instruction.textContent =
-        data.instruction;
-
-
-      wrongPopupText.textContent =
-        data.wrongMessage;
-
-
-      /*
-        Generate random numbers
-      */
-
-      const numbers =
-        generateNumbers();
-
-
-      /*
-        Count targets
-      */
-
-      totalTargets =
-        numbers.filter(
-          function (
-            number
-          ) {
-
-            return (
-              data.rule(
-                number
-              )
-            );
-
-          }
-        ).length;
-
-
-      /*
-        Update score
-      */
-
-      updateScore();
-
-
-      /*
-        Create buttons
-      */
-
-      numbers.forEach(
-        function (
-          number
-        ) {
-
-          const box =
-            document.createElement(
-              "button"
-            );
-
-
-          box.type =
-            "button";
-
-
-          box.className =
-            "number-box";
-
-
-          /*
-            Show Gujarati number
-          */
-
-          box.textContent =
-            toGujaratiNumber(
-              number
-            );
-
-
-          box.setAttribute(
-            "aria-label",
-
-            "સંખ્યા " +
-            toGujaratiNumber(
-              number
-            )
-          );
-
-
-          box.addEventListener(
-            "click",
-
-            function () {
-
-              checkNumber(
-                number,
-                box
-              );
-
-            }
-          );
-
-
-          numberBoard.appendChild(
-            box
-          );
-
-        }
-      );
-
-    }
-
-
-    /* =========================
-       CHECK NUMBER
-    ========================== */
-
-    function checkNumber(
-      number,
-      box
-    ) {
-
-      /*
-        Correct number already selected
-      */
-
-      if (
-        box.classList.contains(
-          "correct"
-        )
-      ) {
-
-        return;
-
-      }
-
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      /* =========================
-         CORRECT ANSWER
-      ========================= */
-
-      if (
-        data.rule(
-          number
-        )
-      ) {
-
-        box.classList.remove(
-          "wrong"
-        );
-
-
-        box.classList.add(
-          "correct"
-        );
-
-
-        box.disabled =
-          true;
-
-
-        correctCount++;
-
-
-        /*
-          Sound
-        */
-
-        playCorrectSound();
-
-
-        /*
-          Popup
-        */
-
-        showAnswerPopup(
-          "correct"
-        );
-
-
-        /*
-          Message
-        */
-
-        message.textContent =
-          "સાચો જવાબ";
-
-
-        message.className =
-          "message success";
-
-
-        /*
-          Score
-        */
-
-        updateScore();
-
-
-        /*
-          Game complete
-        */
-
-        if (
-          correctCount ===
-          totalTargets
-        ) {
-
-          resultTimer =
-            setTimeout(
-              showResult,
-
-              1100
-            );
-
-        }
-
-      }
-
-
-      /* =========================
-         WRONG ANSWER
-      ========================= */
-
-      else {
-
-        if (
-          box.classList.contains(
-            "wrong"
-          )
-        ) {
-
-          return;
-
-        }
-
-
-        wrongCount++;
-
-
-        box.classList.add(
-          "wrong"
-        );
-
-
-        /*
-          Sound
-        */
-
-        playWrongSound();
-
-
-        /*
-          Popup
-        */
-
-        showAnswerPopup(
-          "wrong"
-        );
-
-
-        /*
-          Message
-        */
-
-        message.textContent =
-          data.wrongMessage;
-
-
-        message.className =
-          "message error";
-
-
-        /*
-          Score
-        */
-
-        updateScore();
-
-
-        /*
-          Remove red state
-        */
-
-        setTimeout(
-          function () {
-
-            box.classList.remove(
-              "wrong"
-            );
-
-          },
-
-          700
-        );
-
-      }
-
-    }
-
-
-    /* =========================
-       UPDATE SCORE
-    ========================== */
-
-    function updateScore() {
-
-      correctScore.textContent =
-        toGujaratiNumber(
-          correctCount
-        );
-
-
-      wrongScore.textContent =
-        toGujaratiNumber(
-          wrongCount
-        );
-
-
-      remainingScore.textContent =
-        toGujaratiNumber(
-          Math.max(
-            0,
-
-            totalTargets -
-            correctCount
-          )
-        );
-
-    }
-
-
-    /* =========================
-       SHOW RESULT
-    ========================== */
-
-    function showResult() {
-
-      hideAnswerPopups();
-
-
-      /*
-        Stop correct sound
-      */
-
-      correctSound.pause();
-
-
-      correctSound.currentTime =
-        0;
-
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      finalMode.textContent =
-        data.name;
-
-
-      finalCorrect.textContent =
-        toGujaratiNumber(
-          correctCount
-        );
-
-
-      finalWrong.textContent =
-        toGujaratiNumber(
-          wrongCount
-        );
-
-
-      resultOverlay.classList.add(
-        "show"
-      );
-
-
-      /*
-        Complete sound
-      */
-
-      playWinSound();
-
-    }
-
-
-    /* =========================
-       MODE BUTTON EVENTS
-    ========================== */
-
-    modeButtons.forEach(
-      function (
-        button
-      ) {
-
-        button.addEventListener(
-          "click",
-
-          function () {
-
-            /*
-              Remove active state
-            */
-
-            modeButtons.forEach(
-              function (
-                btn
-              ) {
-
-                btn.classList.remove(
-                  "active"
-                );
-
-              }
-            );
-
-
-            /*
-              Selected button active
-            */
-
-            button.classList.add(
-              "active"
-            );
-
-
-            /*
-              Change mode
-            */
-
-            currentMode =
-              button.dataset.mode;
-
-
-            /*
-              New board
-            */
-
-            createBoard();
-
-          }
-        );
-
-      }
-    );
-
-
-    /* =========================
-       NEW GAME BUTTON
-    ========================== */
-
-    document
-      .getElementById(
-        "newGameBtn"
-      )
-      .addEventListener(
-        "click",
-
-        function () {
-
-          createBoard();
-
-        }
-      );
-
-
-    /* =========================
-       PLAY AGAIN BUTTON
-    ========================== */
-
-    document
-      .getElementById(
-        "playAgainBtn"
-      )
-      .addEventListener(
-        "click",
-
-        function () {
-
-          createBoard();
-
-        }
-      );
-
-
-    /* =========================
-       START GAME
-    ========================== */
-
-    createBoard();
-
-  </script>
-
+    $("resultOverlay").classList.add("show");
+  }
+
+  function selectMode(value) {
+    if (running) return;
+    mode = value;
+    $("singleMode").classList.toggle("active", mode === "single");
+    $("twoMode").classList.toggle("active", mode === "two");
+    $("player2Card").classList.toggle("hidden", mode === "single");
+    $("playerGrid").classList.toggle("single-player", mode === "single");
+  }
+
+  function selectTarget(value) {
+    if (running) return;
+    targetMode = value;
+    $("oddMode").classList.toggle("active", targetMode === "odd");
+    $("evenMode").classList.toggle("active", targetMode === "even");
+    $("instruction1").textContent = modeInfo[targetMode].instruction;
+    $("instruction2").textContent = modeInfo[targetMode].instruction;
+  }
+
+  function reset() {
+    running = false;
+    clearInterval(window.__oddEvenTimer);
+    $("resultOverlay").classList.remove("show");
+    $("startBtn").classList.remove("hidden");
+    $("restartBtn").classList.add("hidden");
+    $("board1").innerHTML = "";
+    $("board2").innerHTML = "";
+    $("player2Card").classList.toggle("hidden", mode === "single");
+    $("playerGrid").classList.toggle("single-player", mode === "single");
+    $("startMessage").textContent = "રમત શરૂ કરવા માટે નીચેનું બટન દબાવો.";
+    players = [];
+    [1, 2].forEach(n => {
+      $(`correct${n}`).textContent = "૦";
+      $(`wrong${n}`).textContent = "૦";
+      $(`remaining${n}`).textContent = toGu(TOTAL_TARGETS);
+      $(`timer${n}`).textContent = "૦૧:૦૦";
+      $(`timerFill${n}`).style.width = "100%";
+      $(`message${n}`).textContent = "રમત શરૂ કરવા તૈયાર રહો.";
+      $(`message${n}`).className = "player-message";
+      $(`instruction${n}`).textContent = modeInfo[targetMode].instruction;
+    });
+  }
+
+  $("singleMode").addEventListener("click", () => selectMode("single"));
+  $("twoMode").addEventListener("click", () => selectMode("two"));
+  $("oddMode").addEventListener("click", () => selectTarget("odd"));
+  $("evenMode").addEventListener("click", () => selectTarget("even"));
+  $("startBtn").addEventListener("click", startGame);
+  $("restartBtn").addEventListener("click", reset);
+  $("playAgainBtn").addEventListener("click", reset);
+
+  selectMode("single");
+  selectTarget("odd");
+  reset();
+})();
+</script>
 </body>
-</html>

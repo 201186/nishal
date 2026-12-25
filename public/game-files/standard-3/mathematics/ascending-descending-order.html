@@ -2,6 +2,7 @@
 <html lang="gu">
 <head>
   <meta charset="UTF-8" />
+  <meta name="theme-color" content="#fff7e9" />
 
   <meta
     name="viewport"
@@ -1053,6 +1054,393 @@
         font-size: 18px;
       }
     }
+  
+    /* =========================================================
+       NISHAL KIDS GAME THEME — MATCHING MULTIPLICATION QUIZ
+       Visual-only overrides. Game logic and HTML structure kept.
+    ========================================================= */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800;900&display=swap');
+
+    :root {
+      --purple: #7430bd;
+      --purple-dark: #4d1b83;
+      --yellow: #ffd45c;
+      --blue: #55aeea;
+      --green: #35c65a;
+      --pink: #ed8bc9;
+    }
+
+    body {
+      font-family: "Noto Sans Gujarati", "Shruti", Arial, sans-serif;
+      color: #32105f;
+      background:
+        radial-gradient(ellipse at 12% 10%, #d6f4ff, transparent 34%),
+        radial-gradient(ellipse at 90% 90%, #e2ffd5, transparent 30%),
+        linear-gradient(145deg, #f5faff, #fff9eb 55%, #fff2e6);
+    }
+
+    .game-header {
+      padding: 22px 16px 8px;
+      background: transparent;
+      border: 0;
+    }
+
+    .game-header h1 {
+      display: inline-block;
+      max-width: 100%;
+      margin: 0 auto 10px;
+      padding: 10px 30px;
+      border: 5px solid var(--yellow);
+      border-radius: 35px;
+      background: #fffdf5;
+      color: #32105f;
+      box-shadow: 0 6px 0 #f5dfaa;
+      font-size: clamp(24px, 4vw, 38px);
+      font-weight: 900;
+      line-height: 1.35;
+    }
+
+    .game-header p {
+      color: #69458f;
+      font-weight: 700;
+    }
+
+    .container {
+      width: min(1120px, 94%);
+      padding: 20px 0 38px;
+    }
+
+    .section-title {
+      color: #4d1b83;
+      font-size: clamp(19px, 2.5vw, 24px);
+      font-weight: 900;
+    }
+
+    .mode-grid {
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      min-height: 58px;
+      border: 3px solid #b7c3e9;
+      border-radius: 28px;
+      background: #fff;
+      color: #382078;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #e4e8f4;
+    }
+
+    .mode-btn:hover {
+      border-color: #a64be0;
+      color: #7430bd;
+      transform: translateY(-2px);
+    }
+
+    .mode-btn.active {
+      background: linear-gradient(135deg, #a64be0, #7430bd);
+      border-color: var(--yellow);
+      color: #fff;
+      box-shadow: 0 5px 0 #e4b947;
+    }
+
+    .info-bar {
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .info-box {
+      padding: 14px 12px;
+      border: 2px solid #d9c5f2;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #fff, #f7efff);
+      box-shadow: 0 5px 0 rgba(185, 129, 235, .12);
+    }
+
+    .info-box:nth-child(2) {
+      border-color: #a9dcf8;
+      background: linear-gradient(145deg, #fff, #e9f8ff);
+    }
+
+    .info-box:nth-child(3) {
+      border-color: #a9e5b6;
+      background: linear-gradient(145deg, #fff, #edffef);
+    }
+
+    .info-box:nth-child(4) {
+      border-color: #f3c1df;
+      background: linear-gradient(145deg, #fff, #fff0f8);
+    }
+
+    .info-label {
+      color: #765b91;
+      font-weight: 700;
+    }
+
+    .info-value {
+      color: #32105f;
+      font-weight: 900;
+    }
+
+    .current-mode .info-value {
+      color: #7430bd;
+    }
+
+    .progress-track {
+      height: 13px;
+      border: 2px solid #d9c5f2;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    .progress-fill {
+      background: linear-gradient(90deg, #a64be0, #55aeea, #35c65a);
+      border-radius: 999px;
+    }
+
+    .progress-info {
+      color: #69458f;
+      font-weight: 800;
+    }
+
+    .instruction {
+      padding: 13px 18px;
+      border: 3px solid #ffdf7a;
+      border-radius: 24px;
+      background: #fff0ae;
+      color: #75420a;
+      font-size: clamp(16px, 2.2vw, 21px);
+      font-weight: 900;
+      box-shadow: 0 4px 0 #f5dfaa;
+    }
+
+    .selected-area {
+      padding: 16px;
+      border: 4px solid #c58bfa;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, .94);
+      box-shadow: 0 7px 0 rgba(185, 129, 235, .12);
+    }
+
+    .selected-title {
+      color: #65318f;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .selected-slot {
+      min-height: 76px;
+      border: 3px dashed #b9a1d8;
+      border-radius: 18px;
+      background: #fffdf5;
+      color: #a18bb9;
+      box-shadow: 0 3px 0 #f1e9fa;
+    }
+
+    .selected-slot.filled {
+      border: 3px solid #55aeea;
+      background: linear-gradient(145deg, #d8f6ff, #aee6ff);
+      color: #073c86;
+      box-shadow: 0 4px 0 #d9edfa;
+    }
+
+    .number-board {
+      gap: 15px;
+    }
+
+    .number-box {
+      min-height: 120px;
+      border: 4px solid #55aeea;
+      border-radius: 25px;
+      background: linear-gradient(145deg, #d8f6ff, #aee6ff);
+      color: #073c86;
+      font-size: clamp(30px, 4vw, 42px);
+      font-weight: 900;
+      box-shadow: 0 7px 0 #d9edfa;
+    }
+
+    .number-box:nth-child(2) {
+      border-color: #e76bb9;
+      background: linear-gradient(145deg, #ffe5f6, #ffc7e8);
+      color: #5d126f;
+      box-shadow: 0 7px 0 #f7d8ed;
+    }
+
+    .number-box:nth-child(3) {
+      border-color: #a6d77b;
+      background: linear-gradient(145deg, #e7ffd8, #c8f7b5);
+      color: #245d16;
+      box-shadow: 0 7px 0 #d8efc9;
+    }
+
+    .number-box:nth-child(4) {
+      border-color: #ffb86b;
+      background: linear-gradient(145deg, #fff0d8, #ffdbad);
+      color: #8a350d;
+      box-shadow: 0 7px 0 #f8e2c7;
+    }
+
+    .number-box:hover:not(:disabled) {
+      transform: translateY(-4px);
+      filter: saturate(1.08);
+    }
+
+    .number-box.selected {
+      opacity: .62;
+      filter: grayscale(.25);
+    }
+
+    .number-box.correct {
+      background: linear-gradient(145deg, #d8ffd8, #a5f0b0);
+      border-color: #25a84a;
+      color: #07532a;
+    }
+
+    .number-box.wrong {
+      background: #ffe0e2;
+      border-color: #e74757;
+      color: #a31528;
+    }
+
+    .message {
+      font-weight: 900;
+    }
+
+    .message.success {
+      color: #13803d;
+    }
+
+    .message.error {
+      color: #c52236;
+    }
+
+    .new-game-btn,
+    .play-again-btn {
+      border: 0;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #8d43c8, #6126a4);
+      color: #fff;
+      font-weight: 900;
+      box-shadow: 0 5px 0 #4c1c80;
+      transition: transform .15s ease, filter .15s ease;
+    }
+
+    .new-game-btn:hover,
+    .play-again-btn:hover {
+      background: linear-gradient(135deg, #a64be0, #7430bd);
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+
+    .answer-popup {
+      border: 4px solid #fff;
+      border-radius: 28px;
+      box-shadow: 0 12px 35px #34204a55;
+    }
+
+    .result-overlay {
+      background: rgba(35, 14, 62, .42);
+      backdrop-filter: blur(4px);
+    }
+
+    .result-card {
+      border: 5px solid #c58bfa;
+      border-radius: 32px;
+      background: linear-gradient(145deg, #fff, #f8eaff);
+      box-shadow: 0 15px 45px rgba(52, 32, 74, .25);
+    }
+
+    .result-icon {
+      background: linear-gradient(145deg, #d8ffd8, #a5f0b0);
+      color: #087d3b;
+      box-shadow: 0 5px 0 #c5ebca;
+    }
+
+    .result-card h2 {
+      color: #6126a4;
+      font-weight: 900;
+    }
+
+    .result-mode {
+      border: 2px solid #b8e5ff;
+      border-radius: 18px;
+      background: #e0f5ff;
+      color: #1d4ed8;
+    }
+
+    .result-stat {
+      border: 2px solid #d9c5f2;
+      border-radius: 18px;
+      background: #fff;
+    }
+
+    .result-stat strong {
+      color: #6c2eaa;
+      font-weight: 900;
+    }
+
+    @media (max-width: 600px) {
+      .game-header h1 {
+        padding: 8px 16px;
+        border-width: 4px;
+        border-radius: 28px;
+      }
+
+      .number-board {
+        gap: 9px;
+      }
+
+      .number-box {
+        min-height: 78px;
+        border-radius: 16px;
+        border-width: 3px;
+        box-shadow: 0 4px 0 #d9edfa;
+      }
+
+      .selected-slot {
+        min-height: 58px;
+        border-radius: 13px;
+      }
+
+      .selected-slot.filled {
+        box-shadow: 0 3px 0 #d9edfa;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+    }
+
+  
+    .player-mode-grid { margin-bottom: 12px; }
+    .turn-banner { margin: 0 0 18px; padding: 13px 18px; border: 3px solid #f2c94c; border-radius: 18px; background: linear-gradient(100deg,#fff7cc,#ffe6f2); color:#4d1b83; text-align:center; font-size:20px; font-weight:900; box-shadow:0 4px 0 #f5dfaa; }
+    .player-mode-grid .mode-btn { min-height:50px; }
+    @media(max-width:560px){ .turn-banner{font-size:17px;padding:11px;} }
+
+
+    .race-status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 22px}
+    .race-stat{padding:13px 8px;text-align:center;border:2px solid #dfc5f7;border-radius:18px;background:linear-gradient(145deg,#fff,#f5eaff);box-shadow:0 4px 0 #e4d2f5}
+    .race-stat span{display:block;color:#67428b;font-size:14px;font-weight:800;margin-bottom:4px}
+    .race-stat strong{font-size:25px;color:#6326a2;font-weight:900}
+    .players-board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+    .player-game{min-width:0;padding:18px;border:3px solid #d9b8f4;border-radius:24px;background:linear-gradient(160deg,#fff,#fbf4ff);box-shadow:0 6px 0 #e4d2f5}
+    .player-game:nth-child(2){border-color:#f4b9d5;background:linear-gradient(160deg,#fff,#fff3f8);box-shadow:0 6px 0 #f7d8e7}
+    .player-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;color:#6326a2;font-size:18px;font-weight:900}
+    .player-game:nth-child(2) .player-heading{color:#b52b70}
+    .player-progress{height:9px;background:#eadcf7;border-radius:20px;overflow:hidden;margin-bottom:18px}
+    .player-progress div{height:100%;width:0;background:linear-gradient(90deg,#8e43ca,#c77df2);border-radius:20px;transition:width .25s}
+    .player-game:nth-child(2) .player-progress div{background:linear-gradient(90deg,#e34e91,#ff9cc4)}
+    .player-game .selected-order{gap:7px;margin:10px 0 16px}
+    .player-game .selected-slot{min-width:0;flex:1}
+    .player-game .number-board{gap:9px}
+    .player-game .number-box{min-width:0;min-height:68px;font-size:24px}
+    .player-game .message{min-height:44px;font-size:14px;margin-top:12px}
+    .hidden{display:none!important}
+    @media(max-width:760px){.players-board{grid-template-columns:1fr}.player-game{padding:14px}.player-game .number-box{min-height:62px}.race-stat span{font-size:12px}.race-stat strong{font-size:21px}}
+
   </style>
 </head>
 
@@ -1069,10 +1457,7 @@
       ચડતો અને ઉતરતો ક્રમ
     </h1>
 
-    <p>
-      સંખ્યાઓને સાચા ક્રમમાં પસંદ કરો
-    </p>
-
+    
   </header>
 
 
@@ -1081,192 +1466,41 @@
   ========================== -->
 
   <main class="container">
-
-    <h2 class="section-title">
-      કયો ક્રમ બનાવવો છે?
-    </h2>
-
-
-    <!-- MODE BUTTONS -->
-
+    
+    <div class="mode-grid player-mode-grid">
+      <button class="mode-btn" data-players="1" type="button">એક ખેલાડી</button>
+      <button class="mode-btn active" data-players="2" type="button">બે ખેલાડી</button>
+    </div>
+    
     <div class="mode-grid">
-
-      <button
-        class="mode-btn active"
-        data-mode="ascending"
-        type="button"
-      >
-        ચડતો ક્રમ
-      </button>
-
-
-      <button
-        class="mode-btn"
-        data-mode="descending"
-        type="button"
-      >
-        ઉતરતો ક્રમ
-      </button>
-
+      <button class="mode-btn active" data-mode="ascending" type="button">ચડતો ક્રમ</button>
+      <button class="mode-btn" data-mode="descending" type="button">ઉતરતો ક્રમ</button>
     </div>
-
-
-    <!-- INFO BAR -->
-
-    <div class="info-bar">
-
-      <div class="info-box current-mode">
-
-        <span class="info-label">
-          બનાવવાનો ક્રમ
-        </span>
-
-        <span
-          class="info-value"
-          id="modeName"
-        >
-          ચડતો ક્રમ
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          રાઉન્ડ
-        </span>
-
-        <span
-          class="info-value"
-          id="roundScore"
-        >
-          ૧ / ૧૦
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          સાચા
-        </span>
-
-        <span
-          class="info-value"
-          id="correctScore"
-        >
-          ૦
-        </span>
-
-      </div>
-
-
-      <div class="info-box">
-
-        <span class="info-label">
-          ખોટા
-        </span>
-
-        <span
-          class="info-value"
-          id="wrongScore"
-        >
-          ૦
-        </span>
-
-      </div>
-
+    <section class="race-status">
+      <div class="race-stat"><span>બાકી સમય</span><strong id="timer">૦૧:૦૦</strong></div>
+      <div class="race-stat"><span>ખેલાડી ૧ના ગુણ</span><strong id="score1">૦</strong></div>
+      <div class="race-stat" id="score2Box"><span>ખેલાડી ૨ના ગુણ</span><strong id="score2">૦</strong></div>
+    </section>
+    
+    <div class="players-board" id="playersBoard">
+      <section class="player-game" id="playerPanel1">
+        <div class="player-heading"><strong>👦🏻 ખેલાડી ૧</strong><span>પ્રશ્ન <b id="round1">૧</b> / ૧૦</span></div>
+        <div class="player-progress"><div id="progress1"></div></div>
+        <div class="selected-title">તમારો ક્રમ</div>
+        <div class="selected-order" id="selectedOrder1"></div>
+        <div class="number-board" id="numberBoard1"></div>
+        <div class="message" id="message1" aria-live="polite">રમત શરૂ કરવા તૈયાર રહો!</div>
+      </section>
+      <section class="player-game" id="playerPanel2">
+        <div class="player-heading"><strong>👧🏻 ખેલાડી ૨</strong><span>પ્રશ્ન <b id="round2">૧</b> / ૧૦</span></div>
+        <div class="player-progress"><div id="progress2"></div></div>
+        <div class="selected-title">તમારો ક્રમ</div>
+        <div class="selected-order" id="selectedOrder2"></div>
+        <div class="number-board" id="numberBoard2"></div>
+        <div class="message" id="message2" aria-live="polite">રમત શરૂ કરવા તૈયાર રહો!</div>
+      </section>
     </div>
-
-
-    <!-- PROGRESS -->
-
-    <div class="progress-wrap">
-
-      <div class="progress-info">
-
-        <span>
-          રમતની પ્રગતિ
-        </span>
-
-        <span id="progressText">
-          ૦ / ૧૦
-        </span>
-
-      </div>
-
-
-      <div class="progress-track">
-
-        <div
-          class="progress-fill"
-          id="progressFill"
-        ></div>
-
-      </div>
-
-    </div>
-
-
-    <!-- INSTRUCTION -->
-
-    <div
-      class="instruction"
-      id="instruction"
-    >
-      સૌથી નાની સંખ્યાથી શરૂઆત કરીને ચડતા ક્રમમાં સંખ્યાઓ પસંદ કરો.
-    </div>
-
-
-    <!-- SELECTED ORDER -->
-
-    <div class="selected-area">
-
-      <div class="selected-title">
-        તમારો ક્રમ
-      </div>
-
-      <div
-        class="selected-order"
-        id="selectedOrder"
-      ></div>
-
-    </div>
-
-
-    <!-- NUMBER BOARD -->
-
-    <div
-      class="number-board"
-      id="numberBoard"
-    ></div>
-
-
-    <!-- MESSAGE -->
-
-    <div
-      class="message"
-      id="message"
-      aria-live="polite"
-    ></div>
-
-
-    <!-- NEW GAME -->
-
-    <div class="actions">
-
-      <button
-        class="new-game-btn"
-        id="newGameBtn"
-        type="button"
-      >
-        નવી રમત
-      </button>
-
-    </div>
-
+    <div class="actions"><button class="new-game-btn" id="newGameBtn" type="button">▶ રમત શરૂ કરો</button></div>
   </main>
 
 
@@ -1351,7 +1585,7 @@
         <div class="result-stat">
 
           <span>
-            સાચા રાઉન્ડ
+            સાચા રાઉન્ડ (ખેલાડી ૧ - ૨)
           </span>
 
           <strong id="finalCorrect">
@@ -1364,7 +1598,7 @@
         <div class="result-stat">
 
           <span>
-            ખોટા પ્રયત્ન
+            ખોટા પ્રયત્ન (ખેલાડી ૧ - ૨)
           </span>
 
           <strong id="finalWrong">
@@ -1411,1108 +1645,83 @@
 
 
   <script>
-
-    /* =========================
-       ELEMENTS
-    ========================== */
-
-    const modeButtons =
-      document.querySelectorAll(
-        ".mode-btn"
-      );
-
-    const numberBoard =
-      document.getElementById(
-        "numberBoard"
-      );
-
-    const selectedOrder =
-      document.getElementById(
-        "selectedOrder"
-      );
-
-    const modeName =
-      document.getElementById(
-        "modeName"
-      );
-
-    const roundScore =
-      document.getElementById(
-        "roundScore"
-      );
-
-    const correctScore =
-      document.getElementById(
-        "correctScore"
-      );
-
-    const wrongScore =
-      document.getElementById(
-        "wrongScore"
-      );
-
-    const instruction =
-      document.getElementById(
-        "instruction"
-      );
-
-    const message =
-      document.getElementById(
-        "message"
-      );
-
-    const progressText =
-      document.getElementById(
-        "progressText"
-      );
-
-    const progressFill =
-      document.getElementById(
-        "progressFill"
-      );
-
-    const correctPopup =
-      document.getElementById(
-        "correctPopup"
-      );
-
-    const wrongPopup =
-      document.getElementById(
-        "wrongPopup"
-      );
-
-    const resultOverlay =
-      document.getElementById(
-        "resultOverlay"
-      );
-
-    const finalMode =
-      document.getElementById(
-        "finalMode"
-      );
-
-    const finalCorrect =
-      document.getElementById(
-        "finalCorrect"
-      );
-
-    const finalWrong =
-      document.getElementById(
-        "finalWrong"
-      );
-
-
-    /* =========================
-       AUDIO
-    ========================== */
-
-    const correctSound =
-      document.getElementById(
-        "correctSound"
-      );
-
-    const wrongSound =
-      document.getElementById(
-        "wrongSound"
-      );
-
-    const completeSound =
-      document.getElementById(
-        "completeSound"
-      );
-
-
-    /* =========================
-       SETTINGS
-    ========================== */
-
-    const TOTAL_ROUNDS = 10;
-
-    const NUMBERS_PER_ROUND = 4;
-
-
-    /* =========================
-       GAME STATE
-    ========================== */
-
-    let currentMode =
-      "ascending";
-
-    let currentRound =
-      1;
-
-    let correctCount =
-      0;
-
-    let wrongCount =
-      0;
-
-    let currentNumbers =
-      [];
-
-    let correctOrder =
-      [];
-
-    let selectedNumbers =
-      [];
-
-    let roundLocked =
-      false;
-
-    let popupTimer =
-      null;
-
-    let nextRoundTimer =
-      null;
-
-
-    /* =========================
-       MODE DATA
-    ========================== */
-
-    const modeData = {
-
-      ascending: {
-
-        name:
-          "ચડતો ક્રમ",
-
-        instruction:
-          "સૌથી નાની સંખ્યાથી શરૂઆત કરીને ચડતા ક્રમમાં સંખ્યાઓ પસંદ કરો."
-
-      },
-
-      descending: {
-
-        name:
-          "ઉતરતો ક્રમ",
-
-        instruction:
-          "સૌથી મોટી સંખ્યાથી શરૂઆત કરીને ઉતરતા ક્રમમાં સંખ્યાઓ પસંદ કરો."
-
-      }
-
+  (() => {
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const DIGITS = "૦૧૨૩૪૫૬૭૮૯";
+    const TOTAL_QUESTIONS = 10;
+    const TOTAL_TIME = 60;
+    const modeButtons = document.querySelectorAll("[data-mode]");
+    const playerButtons = document.querySelectorAll("[data-players]");
+    const sounds = {
+      correct: $("correctSound"), wrong: $("wrongSound"), complete: $("completeSound")
     };
+    let mode = "ascending", playerCount = 2, timerId = null, timeLeft = TOTAL_TIME;
+    let running = false, players = [];
+    let popupTimer = null;
 
-
-    /* =========================
-       GUJARATI NUMBERS
-    ========================== */
-
-    function toGujaratiNumber(
-      number
-    ) {
-
-      const englishDigits =
-        "0123456789";
-
-      const gujaratiDigits =
-        "૦૧૨૩૪૫૬૭૮૯";
-
-
-      return String(
-        number
-      ).replace(
-        /[0-9]/g,
-
-        function (
-          digit
-        ) {
-
-          return (
-            gujaratiDigits[
-              englishDigits.indexOf(
-                digit
-              )
-            ]
-          );
-
-        }
-      );
-
+    function gu(n) { return String(n).replace(/\d/g, d => DIGITS[Number(d)]); }
+    function play(sound) {
+      if (!sound) return;
+      sound.pause(); sound.currentTime = 0;
+      const promise = sound.play(); if (promise) promise.catch(() => {});
     }
-
-
-    /* =========================
-       SHUFFLE
-    ========================== */
-
-    function shuffle(
-      array
-    ) {
-
-      const newArray =
-        [...array];
-
-
-      for (
-        let i =
-          newArray.length - 1;
-
-        i > 0;
-
-        i--
-      ) {
-
-        const j =
-          Math.floor(
-            Math.random() *
-            (i + 1)
-          );
-
-
-        [
-          newArray[i],
-          newArray[j]
-        ] = [
-          newArray[j],
-          newArray[i]
-        ];
-
-      }
-
-
-      return newArray;
-
+    function stopSounds() { Object.values(sounds).forEach(a => { if(a){a.pause();a.currentTime=0;} }); }
+    function shuffle(a) { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+    function makeQuestion() {
+      const set = new Set(); while(set.size<4) set.add(1+Math.floor(Math.random()*100));
+      const numbers = shuffle([...set]);
+      const answer = [...numbers].sort((a,b)=>mode==="ascending"?a-b:b-a);
+      return { numbers, answer, selected: [], locked: false, wrong: 0 };
     }
-
-
-    /* =========================
-       GENERATE UNIQUE NUMBERS
-       1 TO 100
-    ========================== */
-
-    function generateRoundNumbers() {
-
-      const numbers =
-        new Set();
-
-
-      while (
-        numbers.size <
-        NUMBERS_PER_ROUND
-      ) {
-
-        const randomNumber =
-          Math.floor(
-            Math.random() *
-            100
-          ) + 1;
-
-
-        numbers.add(
-          randomNumber
-        );
-
-      }
-
-
-      return shuffle(
-        Array.from(
-          numbers
-        )
-      );
-
+    function makePlayer() { return { score:0, wrong:0, questionNo:1, question:makeQuestion(), done:false }; }
+    function renderPlayer(index) {
+      const p=players[index], suffix=index+1, board=$("numberBoard"+suffix), slots=$("selectedOrder"+suffix);
+      board.innerHTML=""; slots.innerHTML="";
+      for(let i=0;i<4;i++){const slot=document.createElement("div");slot.className="selected-slot";slot.textContent="—";slots.appendChild(slot);}
+      p.question.numbers.forEach(number=>{
+        const btn=document.createElement("button");btn.type="button";btn.className="number-box";btn.textContent=gu(number);
+        btn.addEventListener("click",()=>chooseNumber(index,number,btn));board.appendChild(btn);
+      });
+      $("round"+suffix).textContent=gu(Math.min(p.questionNo,TOTAL_QUESTIONS));
+      $("progress"+suffix).style.width=((p.questionNo-1)/TOTAL_QUESTIONS*100)+"%";
+      $("message"+suffix).textContent=p.done?"તમારા બધા પ્રશ્નો પૂર્ણ થયા!":"સાચો ક્રમ પસંદ કરો.";
+      $("message"+suffix).className="message";
+      if(p.done){board.querySelectorAll("button").forEach(b=>b.disabled=true);}
     }
-
-
-    /* =========================
-       AUDIO
-    ========================== */
-
-    function playAudio(
-      audio
-    ) {
-
-      if (
-        !audio
-      ) {
-        return;
+    function updateScores(){ $("score1").textContent=gu(players[0]?.score||0); $("score2").textContent=gu(players[1]?.score||0); }
+    function updateTimer(){const m=String(Math.floor(timeLeft/60)).padStart(2,"0"),s=String(timeLeft%60).padStart(2,"0");$("timer").textContent=gu(m+":"+s);}
+    function popup(type){const el=$(type==="correct"?"correctPopup":"wrongPopup");if(!el)return;el.classList.add("show");clearTimeout(popupTimer);popupTimer=setTimeout(()=>el.classList.remove("show"),650);}
+    function chooseNumber(index,number,button){
+      if(!running)return;const p=players[index],q=p.question;if(p.done||q.locked||q.selected.includes(number)||button.disabled)return;
+      const expected=q.answer[q.selected.length];
+      if(number!==expected){q.wrong++;p.wrong++;button.classList.add("wrong");play(sounds.wrong);popup("wrong");$("message"+(index+1)).textContent="આ સંખ્યા અત્યારે સાચી નથી. ફરી પ્રયાસ કરો.";$("message"+(index+1)).className="message error";setTimeout(()=>button.classList.remove("wrong"),500);return;}
+      q.selected.push(number);button.classList.add("selected");button.disabled=true;
+      const slot=$("selectedOrder"+(index+1)).children[q.selected.length-1];slot.textContent=gu(number);slot.classList.add("filled");
+      if(q.selected.length===4){q.locked=true;p.score++;p.questionNo++;play(sounds.correct);popup("correct");
+        if(p.questionNo>TOTAL_QUESTIONS){p.done=true;$("progress"+(index+1)).style.width="100%";$("message"+(index+1)).textContent="શાબાશ! તમારા ૧૦ પ્રશ્નો પૂર્ણ થયા.";$("message"+(index+1)).className="message success";$("numberBoard"+(index+1)).querySelectorAll("button").forEach(b=>b.disabled=true);}
+        else {$("message"+(index+1)).textContent="સાચો જવાબ! આગળનો નવો પ્રશ્ન.";$("message"+(index+1)).className="message success";setTimeout(()=>{if(running){p.question=makeQuestion();renderPlayer(index);}},500);}
+        updateScores();if(players.slice(0,playerCount).every(x=>x.done))finishGame("complete");
       }
-
-
-      audio.pause();
-
-      audio.currentTime =
-        0;
-
-
-      const playPromise =
-        audio.play();
-
-
-      if (
-        playPromise !==
-        undefined
-      ) {
-
-        playPromise.catch(
-          function () {}
-        );
-
-      }
-
     }
-
-
-    function stopAllSounds() {
-
-      [
-        correctSound,
-        wrongSound,
-        completeSound
-      ].forEach(
-        function (
-          audio
-        ) {
-
-          if (
-            !audio
-          ) {
-            return;
-          }
-
-
-          audio.pause();
-
-          audio.currentTime =
-            0;
-
-        }
-      );
-
+    function finishGame(reason){if(!running)return;running=false;clearInterval(timerId);stopSounds();play(sounds.complete);$("newGameBtn").textContent="↻ ફરીથી રમો";
+      const p1=players[0],p2=players[1];let title="રમત પૂર્ણ",detail=reason==="time"?"સમય પૂરો થયો!":"બંને ખેલાડીઓએ બધા પ્રશ્નો પૂર્ણ કર્યા!";
+      if(playerCount===2){title=p1.score===p2.score?"મેચ ડ્રો!":(p1.score>p2.score?"🏆 ખેલાડી ૧ વિજેતા!":"🏆 ખેલાડી ૨ વિજેતા!");detail=`ખેલાડી ૧: ${gu(p1.score)} ગુણ • ખેલાડી ૨: ${gu(p2.score)} ગુણ`;}else{detail=`તમારા ગુણ: ${gu(p1.score)} / ${gu(TOTAL_QUESTIONS)}`;}
+      $("finalMode").textContent=title;$("finalCorrect").textContent=playerCount===2?`${gu(p1.score)} - ${gu(p2.score)}`:gu(p1.score);$("finalWrong").textContent=playerCount===2?`${gu(p1.wrong)} - ${gu(p2.wrong)}`:gu(p1.wrong);$("resultOverlay").querySelector("h2").textContent=title;$("resultOverlay").querySelector("p").textContent=detail;$("resultOverlay").classList.add("show");
     }
-
-
-    /* =========================
-       POPUPS
-    ========================== */
-
-    function hideAnswerPopups() {
-
-      correctPopup.classList.remove(
-        "show"
-      );
-
-      wrongPopup.classList.remove(
-        "show"
-      );
-
+    function startGame(){clearInterval(timerId);clearTimeout(popupTimer);stopSounds();$("resultOverlay").classList.remove("show");timeLeft=TOTAL_TIME;running=true;players=[makePlayer(),makePlayer()];$("playerPanel2").classList.toggle("hidden",playerCount===1);$("score2Box").classList.toggle("hidden",playerCount===1);$("score2").textContent="૦";$("newGameBtn").textContent="↻ રમત ફરી શરૂ કરો";
+      $("instruction").textContent=mode==="ascending"?"સંખ્યાઓને નાનાથી મોટા ચડતા ક્રમમાં ગોઠવો.":"સંખ્યાઓને મોટાથી નાના ઉતરતા ક્રમમાં ગોઠવો.";
+      renderPlayer(0);renderPlayer(1);updateScores();updateTimer();
+      timerId=setInterval(()=>{if(!running)return;timeLeft--;updateTimer();if(timeLeft<=0)finishGame("time");},1000);
     }
-
-
-    function showAnswerPopup(
-      type
-    ) {
-
-      clearTimeout(
-        popupTimer
-      );
-
-
-      hideAnswerPopups();
-
-
-      const popup =
-        type === "correct"
-          ? correctPopup
-          : wrongPopup;
-
-
-      void popup.offsetWidth;
-
-
-      popup.classList.add(
-        "show"
-      );
-
-
-      popupTimer =
-        setTimeout(
-          function () {
-
-            popup.classList.remove(
-              "show"
-            );
-
-          },
-
-          900
-        );
-
-    }
-
-
-    /* =========================
-       START NEW GAME
-    ========================== */
-
-    function startNewGame() {
-
-      clearTimeout(
-        popupTimer
-      );
-
-      clearTimeout(
-        nextRoundTimer
-      );
-
-
-      stopAllSounds();
-
-      hideAnswerPopups();
-
-
-      resultOverlay.classList.remove(
-        "show"
-      );
-
-
-      currentRound =
-        1;
-
-      correctCount =
-        0;
-
-      wrongCount =
-        0;
-
-      roundLocked =
-        false;
-
-
-      message.textContent =
-        "";
-
-      message.className =
-        "message";
-
-
-      createRound();
-
-    }
-
-
-    /* =========================
-       CREATE ROUND
-    ========================== */
-
-    function createRound() {
-
-      roundLocked =
-        false;
-
-      selectedNumbers =
-        [];
-
-
-      numberBoard.innerHTML =
-        "";
-
-      selectedOrder.innerHTML =
-        "";
-
-
-      message.textContent =
-        "";
-
-      message.className =
-        "message";
-
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      modeName.textContent =
-        data.name;
-
-      instruction.textContent =
-        data.instruction;
-
-
-      currentNumbers =
-        generateRoundNumbers();
-
-
-      if (
-        currentMode ===
-        "ascending"
-      ) {
-
-        correctOrder =
-          [...currentNumbers]
-            .sort(
-              function (
-                a,
-                b
-              ) {
-
-                return a - b;
-
-              }
-            );
-
-      }
-
-      else {
-
-        correctOrder =
-          [...currentNumbers]
-            .sort(
-              function (
-                a,
-                b
-              ) {
-
-                return b - a;
-
-              }
-            );
-
-      }
-
-
-      /* CREATE EMPTY SLOTS */
-
-      for (
-        let i = 0;
-
-        i < NUMBERS_PER_ROUND;
-
-        i++
-      ) {
-
-        const slot =
-          document.createElement(
-            "div"
-          );
-
-
-        slot.className =
-          "selected-slot";
-
-        slot.textContent =
-          "—";
-
-
-        selectedOrder.appendChild(
-          slot
-        );
-
-      }
-
-
-      /* CREATE NUMBER BUTTONS */
-
-      currentNumbers.forEach(
-        function (
-          number
-        ) {
-
-          const box =
-            document.createElement(
-              "button"
-            );
-
-
-          box.type =
-            "button";
-
-          box.className =
-            "number-box";
-
-          box.textContent =
-            toGujaratiNumber(
-              number
-            );
-
-
-          box.dataset.number =
-            number;
-
-
-          box.addEventListener(
-            "click",
-
-            function () {
-
-              selectNumber(
-                number,
-                box
-              );
-
-            }
-          );
-
-
-          numberBoard.appendChild(
-            box
-          );
-
-        }
-      );
-
-
-      updateGameInfo();
-
-    }
-
-
-    /* =========================
-       SELECT NUMBER
-    ========================== */
-
-    function selectNumber(
-      number,
-      box
-    ) {
-
-      if (
-        roundLocked
-      ) {
-        return;
-      }
-
-
-      if (
-        box.classList.contains(
-          "selected"
-        )
-      ) {
-        return;
-      }
-
-
-      const currentPosition =
-        selectedNumbers.length;
-
-
-      const expectedNumber =
-        correctOrder[
-          currentPosition
-        ];
-
-
-      /* WRONG NUMBER */
-
-      if (
-        number !==
-        expectedNumber
-      ) {
-
-        wrongCount++;
-
-
-        box.classList.add(
-          "wrong"
-        );
-
-
-        playAudio(
-          wrongSound
-        );
-
-
-        showAnswerPopup(
-          "wrong"
-        );
-
-
-        message.textContent =
-          currentMode ===
-          "ascending"
-
-            ? "હજુ નાની સંખ્યા શોધો."
-
-            : "હજુ મોટી સંખ્યા શોધો.";
-
-
-        message.className =
-          "message error";
-
-
-        updateGameInfo();
-
-
-        setTimeout(
-          function () {
-
-            box.classList.remove(
-              "wrong"
-            );
-
-          },
-
-          700
-        );
-
-
-        return;
-
-      }
-
-
-      /* CORRECT NEXT NUMBER */
-
-      selectedNumbers.push(
-        number
-      );
-
-
-      box.classList.add(
-        "selected"
-      );
-
-      box.disabled =
-        true;
-
-
-      const slots =
-        selectedOrder.querySelectorAll(
-          ".selected-slot"
-        );
-
-
-      const slot =
-        slots[
-          selectedNumbers.length - 1
-        ];
-
-
-      slot.textContent =
-        toGujaratiNumber(
-          number
-        );
-
-
-      slot.classList.add(
-        "filled"
-      );
-
-
-      message.textContent =
-        "સાચું, હવે આગળની સંખ્યા પસંદ કરો.";
-
-      message.className =
-        "message success";
-
-
-      /* ROUND COMPLETE */
-
-      if (
-        selectedNumbers.length ===
-        NUMBERS_PER_ROUND
-      ) {
-
-        roundLocked =
-          true;
-
-        correctCount++;
-
-
-        const allBoxes =
-          numberBoard.querySelectorAll(
-            ".number-box"
-          );
-
-
-        allBoxes.forEach(
-          function (
-            button
-          ) {
-
-            button.classList.remove(
-              "selected"
-            );
-
-            button.classList.add(
-              "correct"
-            );
-
-            button.disabled =
-              true;
-
-          }
-        );
-
-
-        playAudio(
-          correctSound
-        );
-
-
-        showAnswerPopup(
-          "correct"
-        );
-
-
-        message.textContent =
-          "ખૂબ સરસ! તમે સાચો ક્રમ બનાવ્યો.";
-
-        message.className =
-          "message success";
-
-
-        updateGameInfo();
-
-
-        if (
-          currentRound >=
-          TOTAL_ROUNDS
-        ) {
-
-          nextRoundTimer =
-            setTimeout(
-              showResult,
-
-              1200
-            );
-
-        }
-
-        else {
-
-          nextRoundTimer =
-            setTimeout(
-              function () {
-
-                currentRound++;
-
-                createRound();
-
-              },
-
-              1200
-            );
-
-        }
-
-      }
-
-    }
-
-
-    /* =========================
-       UPDATE GAME INFO
-    ========================== */
-
-    function updateGameInfo() {
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      modeName.textContent =
-        data.name;
-
-
-      roundScore.textContent =
-        toGujaratiNumber(
-          currentRound
-        ) +
-        " / " +
-        toGujaratiNumber(
-          TOTAL_ROUNDS
-        );
-
-
-      correctScore.textContent =
-        toGujaratiNumber(
-          correctCount
-        );
-
-
-      wrongScore.textContent =
-        toGujaratiNumber(
-          wrongCount
-        );
-
-
-      const completedRounds =
-        Math.max(
-          0,
-          currentRound - 1
-        );
-
-
-      progressText.textContent =
-        toGujaratiNumber(
-          completedRounds
-        ) +
-        " / " +
-        toGujaratiNumber(
-          TOTAL_ROUNDS
-        );
-
-
-      progressFill.style.width =
-        (
-          completedRounds /
-          TOTAL_ROUNDS *
-          100
-        ) +
-        "%";
-
-    }
-
-
-    /* =========================
-       SHOW RESULT
-    ========================== */
-
-    function showResult() {
-
-      hideAnswerPopups();
-
-
-      correctSound.pause();
-
-      correctSound.currentTime =
-        0;
-
-
-      const data =
-        modeData[
-          currentMode
-        ];
-
-
-      finalMode.textContent =
-        data.name;
-
-
-      finalCorrect.textContent =
-        toGujaratiNumber(
-          correctCount
-        );
-
-
-      finalWrong.textContent =
-        toGujaratiNumber(
-          wrongCount
-        );
-
-
-      progressText.textContent =
-        toGujaratiNumber(
-          TOTAL_ROUNDS
-        ) +
-        " / " +
-        toGujaratiNumber(
-          TOTAL_ROUNDS
-        );
-
-
-      progressFill.style.width =
-        "100%";
-
-
-      resultOverlay.classList.add(
-        "show"
-      );
-
-
-      playAudio(
-        completeSound
-      );
-
-    }
-
-
-    /* =========================
-       MODE BUTTONS
-    ========================== */
-
-    modeButtons.forEach(
-      function (
-        button
-      ) {
-
-        button.addEventListener(
-          "click",
-
-          function () {
-
-            modeButtons.forEach(
-              function (
-                btn
-              ) {
-
-                btn.classList.remove(
-                  "active"
-                );
-
-              }
-            );
-
-
-            button.classList.add(
-              "active"
-            );
-
-
-            currentMode =
-              button.dataset.mode;
-
-
-            startNewGame();
-
-          }
-        );
-
-      }
-    );
-
-
-    /* =========================
-       NEW GAME
-    ========================== */
-
-    document
-      .getElementById(
-        "newGameBtn"
-      )
-      .addEventListener(
-        "click",
-
-        function () {
-
-          startNewGame();
-
-        }
-      );
-
-
-    /* =========================
-       PLAY AGAIN
-    ========================== */
-
-    document
-      .getElementById(
-        "playAgainBtn"
-      )
-      .addEventListener(
-        "click",
-
-        function () {
-
-          startNewGame();
-
-        }
-      );
-
-
-    /* =========================
-       START
-    ========================== */
-
-    startNewGame();
-
+    playerButtons.forEach(b=>b.addEventListener("click",()=>{playerButtons.forEach(x=>x.classList.remove("active"));b.classList.add("active");playerCount=Number(b.dataset.players);startGame();}));
+    modeButtons.forEach(b=>b.addEventListener("click",()=>{modeButtons.forEach(x=>x.classList.remove("active"));b.classList.add("active");mode=b.dataset.mode;startGame();}));
+    $("newGameBtn").addEventListener("click",startGame);
+    players=[makePlayer(),makePlayer()];
+    renderPlayer(0);renderPlayer(1);updateScores();updateTimer();
+    $("playerPanel2").classList.toggle("hidden",playerCount===1);
+    $("score2Box").classList.toggle("hidden",playerCount===1);
+  })();
   </script>
 
 </body>
