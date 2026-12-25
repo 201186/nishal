@@ -729,8 +729,12 @@ h1 {
   }
 
   function showPopup(type) {
+    // Popups are intentionally not displayed in this game.
+    // Keep this function safe if popup elements are not present.
     const correct = $("correctPopup");
     const wrong = $("wrongPopup");
+
+    if (!correct || !wrong) return;
 
     correct.classList.remove("show");
     wrong.classList.remove("show");
