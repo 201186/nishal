@@ -243,6 +243,13 @@ export const gameData = [
   thumbnail: "",
   isActive: true,
 },
+{
+  title: "સરળ ગુણાકાર",
+  slug: "multiplication-quiz",
+  type: "interactive",
+  thumbnail: "",
+  isActive: true,
+},
   ],
 },
       {
