@@ -1,19 +1,20 @@
+
 const stats = [
   {
     value: "1–8",
     label: "ધોરણો",
     icon: "🎓",
-    card: "bg-blue-50 border-blue-100",
-    iconBg: "bg-blue-100",
-    valueColor: "text-blue-600",
+    card: "border-orange-200 bg-gradient-to-br from-orange-50 to-white",
+    iconBg: "bg-orange-100",
+    valueColor: "text-orange-600",
   },
   {
     value: "રમતો",
     label: "રમત દ્વારા શીખવું",
     icon: "🎮",
-    card: "bg-violet-50 border-violet-100",
-    iconBg: "bg-violet-100",
-    valueColor: "text-violet-600",
+    card: "border-purple-200 bg-gradient-to-br from-purple-50 to-white",
+    iconBg: "bg-purple-100",
+    valueColor: "text-purple-600",
   },
 ];
 
@@ -24,32 +25,18 @@ export default function HeroStats() {
         <div
           key={stat.label}
           className={`
-            group
-            rounded-2xl
-            border
-            ${stat.card}
-            p-4
-            shadow-sm
-            transition-all
-            duration-300
-            hover:-translate-y-1
-            hover:shadow-md
+            group rounded-2xl border ${stat.card}
+            p-3 shadow-sm
+            transition-[border-color,box-shadow]
+            duration-200 hover:shadow-md
             sm:p-5
           `}
         >
           <div
             className={`
-              flex
-              h-10
-              w-10
-              items-center
-              justify-center
-              rounded-xl
-              ${stat.iconBg}
-              text-xl
-              transition-transform
-              duration-300
-              group-hover:scale-110
+              flex h-10 w-10 items-center justify-center
+              rounded-xl ${stat.iconBg} text-xl
+              sm:h-11 sm:w-11
             `}
           >
             {stat.icon}
@@ -57,17 +44,14 @@ export default function HeroStats() {
 
           <h3
             className={`
-              mt-3
-              text-xl
-              font-black
-              ${stat.valueColor}
-              sm:text-2xl
+              mt-3 text-lg font-extrabold
+              ${stat.valueColor} sm:text-2xl
             `}
           >
             {stat.value}
           </h3>
 
-          <p className="mt-1 text-xs font-medium leading-5 text-slate-600 sm:text-sm">
+          <p className="mt-1 text-xs font-semibold leading-5 text-slate-600 sm:text-sm">
             {stat.label}
           </p>
         </div>

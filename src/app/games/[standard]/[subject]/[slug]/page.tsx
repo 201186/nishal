@@ -23,34 +23,25 @@ interface PageProps {
 ========================================================= */
 
 const subjectAliases: Record<string, string> = {
-  // Gujarati
   gujarati: "gujarati",
 
-  // Mathematics
   maths: "mathematics",
   math: "mathematics",
   mathematics: "mathematics",
 
-  // English
   english: "english",
-
-  // Hindi
   hindi: "hindi",
 
-  // Environment
   environment: "environment",
   environmental: "environment",
   "environmental-science": "environment",
 
-  // Science
   science: "science",
 
-  // Social Science
   "social-science": "social-science",
   socialscience: "social-science",
   "social-studies": "social-science",
 
-  // Sanskrit
   sanskrit: "sanskrit",
 };
 
@@ -92,11 +83,7 @@ function getGameData(
     (item) => item.slug === slug
   );
 
-  /*
-   * Only active games are publicly accessible.
-   * Inactive games should behave like unavailable routes.
-   */
-
+  // Only active games are publicly accessible.
   if (!game || !game.isActive) {
     return null;
   }
@@ -176,7 +163,7 @@ export async function generateMetadata({
 }
 
 /* =========================================================
-   PAGE
+   GAME PAGE
 ========================================================= */
 
 export default async function GamePage({
@@ -213,7 +200,8 @@ export default async function GamePage({
 
   return (
     <MainLayout>
-      <main className="min-h-screen bg-slate-50 py-6 sm:py-8 lg:py-10">
+      <main className="min-h-screen bg-[#FFF9F5] py-6 sm:py-8 lg:py-10">
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
           {/* =================================================
@@ -222,13 +210,13 @@ export default async function GamePage({
 
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 text-sm text-slate-500"
+            className="mb-5 text-xs text-slate-500 sm:text-sm"
           >
             <div className="flex flex-wrap items-center gap-1.5">
 
               <Link
                 href="/games"
-                className="font-medium transition hover:text-blue-600"
+                className="font-semibold transition-colors hover:text-purple-700 focus-visible:outline-none focus-visible:underline"
               >
                 Games
               </Link>
@@ -237,7 +225,7 @@ export default async function GamePage({
 
               <Link
                 href={`/games/${standardData.slug}`}
-                className="font-medium transition hover:text-blue-600"
+                className="font-semibold transition-colors hover:text-purple-700 focus-visible:outline-none focus-visible:underline"
               >
                 {standardData.title}
               </Link>
@@ -246,14 +234,17 @@ export default async function GamePage({
 
               <Link
                 href={`/games/${standardData.slug}/${subjectData.slug}`}
-                className="font-medium transition hover:text-blue-600"
+                className="font-semibold transition-colors hover:text-emerald-700 focus-visible:outline-none focus-visible:underline"
               >
                 {subjectData.title}
               </Link>
 
               <span aria-hidden="true">›</span>
 
-              <span className="text-slate-700">
+              <span
+                aria-current="page"
+                className="font-semibold text-slate-800"
+              >
                 {game.title}
               </span>
 
@@ -266,39 +257,45 @@ export default async function GamePage({
 
           <header className="mb-6">
 
+            {/* Badges */}
+
             <div className="mb-3 flex flex-wrap items-center gap-2">
 
-              <span className="rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700">
+              <span className="rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700">
                 {standardData.title}
               </span>
 
-              <span className="rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-700">
+              <span className="rounded-full border border-purple-200 bg-purple-50 px-3 py-1.5 text-xs font-bold text-purple-700">
                 {subjectData.title}
               </span>
 
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">
-                Educational Game
+              <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700">
+                🎮 Educational Game
               </span>
 
             </div>
 
-            <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">
+            {/* Heading */}
+
+            <h1 className="text-2xl font-black leading-snug tracking-tight text-slate-900 sm:text-3xl lg:text-4xl">
               {game.title}
             </h1>
 
-            <p className="mt-2 text-sm leading-6 text-slate-600 sm:text-base">
+            {/* Description */}
+
+            <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
               {standardData.title} • {subjectData.title}
             </p>
 
           </header>
 
           {/* =================================================
-              GAME
+              GAME PLAYER
           ================================================= */}
 
           <section
             aria-label={`${game.title} રમત`}
-            className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+            className="overflow-hidden rounded-2xl border border-purple-100 bg-white shadow-sm sm:rounded-3xl"
           >
 
             <iframe
@@ -329,52 +326,69 @@ export default async function GamePage({
               GAME INFORMATION
           ================================================= */}
 
-          <section className="mt-8">
-            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <section className="mt-7 sm:mt-8">
 
-              <h2 className="text-lg font-black text-slate-900 sm:text-xl">
-                {game.title} વિશે
-              </h2>
+            <div className="relative overflow-hidden rounded-2xl border border-orange-100 bg-gradient-to-br from-[#FFF8ED] via-white to-[#F5F0FF] p-5 shadow-sm sm:rounded-3xl sm:p-6">
 
-              <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
-                આ {standardData.title}ના{" "}
-                {subjectData.title} વિષય સાથે જોડાયેલી
-                interactive educational game છે. રમત દ્વારા
-                વિદ્યાર્થીઓ conceptsની practice કરી શકે છે
-                અને રમતાં રમતાં શીખી શકે છે.
-              </p>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full bg-purple-100/40"
+              />
 
+              <div className="relative">
+
+                <span className="inline-flex rounded-full bg-orange-100 px-3 py-1.5 text-xs font-bold text-orange-700">
+                  રમત વિશે
+                </span>
+
+                <h2 className="mt-3 text-lg font-black text-slate-900 sm:text-xl">
+                  {game.title} વિશે
+                </h2>
+
+                <p className="mt-2 text-sm leading-7 text-slate-600 sm:text-base">
+                  આ {standardData.title}ના{" "}
+                  {subjectData.title} વિષય સાથે જોડાયેલી
+                  interactive educational game છે. રમત દ્વારા
+                  વિદ્યાર્થીઓ conceptsની practice કરી શકે છે
+                  અને રમતાં રમતાં શીખી શકે છે.
+                </p>
+
+              </div>
             </div>
+
           </section>
 
           {/* =================================================
               NAVIGATION
           ================================================= */}
 
-          <div className="mt-8 flex flex-wrap gap-3">
+          <nav
+            aria-label="Game navigation"
+            className="mt-7 flex flex-wrap gap-3 sm:mt-8"
+          >
 
             <Link
               href={`/games/${standardData.slug}/${subjectData.slug}`}
-              className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-blue-200 hover:text-blue-600"
+              className="inline-flex min-h-11 items-center rounded-xl border border-rose-200 bg-white px-4 py-2.5 text-sm font-bold text-rose-700 shadow-sm transition-colors hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:ring-offset-2"
             >
               ← {subjectData.title}ની બધી Games
             </Link>
 
             <Link
               href={`/games/${standardData.slug}`}
-              className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-violet-200 hover:text-violet-600"
+              className="inline-flex min-h-11 items-center rounded-xl border border-purple-200 bg-white px-4 py-2.5 text-sm font-bold text-purple-700 shadow-sm transition-colors hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2"
             >
               {standardData.title}ના બધા Subjects
             </Link>
 
             <Link
               href="/games"
-              className="inline-flex items-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 shadow-sm transition hover:border-emerald-200 hover:text-emerald-600"
+              className="inline-flex min-h-11 items-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 shadow-sm transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
             >
               🎮 બધા Games
             </Link>
 
-          </div>
+          </nav>
 
         </div>
       </main>

@@ -1,3 +1,4 @@
+
 import Header from "./Header";
 import Footer from "./Footer";
 
@@ -7,12 +8,14 @@ interface Props {
 
 export default function MainLayout({ children }: Props) {
   return (
-    <>
+    <div className="min-h-screen overflow-hidden bg-[#F8FBFF]">
       <Header />
 
-      <main>{children}</main>
+      <main className="relative">
+        {children}
+      </main>
 
       <Footer />
-    </>
+    </div>
   );
 }

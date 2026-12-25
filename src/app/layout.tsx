@@ -1,12 +1,27 @@
-import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+
+import type { Metadata, Viewport } from "next";
+import { Geist, Noto_Sans_Gujarati } from "next/font/google";
 import "./globals.css";
 
 import StandardProvider from "@/providers/StandardProvider";
 
 const geist = Geist({
   subsets: ["latin"],
+  variable: "--font-geist-sans",
+  display: "swap",
 });
+
+const gujaratiFont = Noto_Sans_Gujarati({
+  subsets: ["gujarati"],
+  variable: "--font-gujarati",
+  display: "swap",
+});
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#EAF5FF",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://nishal.org"),
@@ -47,9 +62,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={geist.className}>
-        <StandardProvider>{children}</StandardProvider>
+    <html lang="gu">
+      <body
+        className={`${geist.variable} ${gujaratiFont.variable} ${geist.className}`}
+      >
+        <StandardProvider>
+          {children}
+        </StandardProvider>
       </body>
     </html>
   );

@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -54,15 +55,21 @@ const legalLinks = [
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t border-slate-200 bg-slate-50">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:py-16">
+    <footer className="relative overflow-hidden border-t border-emerald-200/80 bg-gradient-to-r from-emerald-100 via-teal-50 to-lime-50">
+
+      {/* Top Accent */}
+      <div className="h-1 w-full bg-gradient-to-r from-emerald-500 via-teal-400 to-lime-400" />
+
+      <div className="relative mx-auto max-w-7xl px-6 py-14 lg:py-20">
+
         {/* Main Footer */}
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+
           {/* Brand */}
           <div className="max-w-md">
-            <Logo className="text-3xl" />
+            <Logo />
 
-            <p className="mt-5 leading-7 text-slate-600">
+            <p className="mt-5 text-sm leading-8 text-slate-700 sm:text-base">
               નિશાળ એ ધોરણ 1 થી 8ના વિદ્યાર્થીઓ માટે Learning Activities,
               Educational Games અને ઉપયોગી શૈક્ષણિક સામગ્રી માટેનું
               શૈક્ષણિક પ્લેટફોર્મ છે.
@@ -71,25 +78,29 @@ export default function Footer() {
             {/* Contact */}
             <Link
               href="/contact"
-              className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700"
+              className="group mt-6 inline-flex items-center gap-2 rounded-xl border border-emerald-200 bg-white px-5 py-3 text-sm font-bold text-emerald-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-400 hover:bg-emerald-50 hover:shadow-md"
             >
               <Mail size={17} aria-hidden="true" />
+
               અમારો સંપર્ક કરો
+
               <ArrowUpRight
-                size={15}
+                size={16}
                 aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-0.5"
+                className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5"
               />
             </Link>
           </div>
 
           {/* Learning */}
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-extrabold text-slate-900">
               Learning
             </h2>
 
-            <ul className="mt-5 space-y-3">
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-emerald-500 to-teal-400" />
+
+            <ul className="mt-6 space-y-4">
               {learningLinks.map((item) => {
                 const Icon = item.icon;
 
@@ -97,12 +108,12 @@ export default function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="group inline-flex items-center gap-2 text-sm text-slate-600 transition-colors hover:text-blue-600"
+                      className="group inline-flex items-center gap-2 text-sm text-slate-700 transition-all duration-200 hover:translate-x-1 hover:text-emerald-700"
                     >
                       <Icon
-                        size={16}
+                        size={17}
                         aria-hidden="true"
-                        className="text-slate-400 transition-colors group-hover:text-blue-600"
+                        className="text-slate-500 transition-colors group-hover:text-emerald-600"
                       />
 
                       <span>{item.label}</span>
@@ -115,16 +126,18 @@ export default function Footer() {
 
           {/* Company */}
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-extrabold text-slate-900">
               Company
             </h2>
 
-            <ul className="mt-5 space-y-3">
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-teal-500 to-emerald-400" />
+
+            <ul className="mt-6 space-y-4">
               {companyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-slate-600 transition-colors hover:text-blue-600"
+                    className="inline-flex text-sm text-slate-700 transition-all duration-200 hover:translate-x-1 hover:text-emerald-700"
                   >
                     {item.label}
                   </Link>
@@ -135,16 +148,18 @@ export default function Footer() {
 
           {/* Legal */}
           <div>
-            <h2 className="text-base font-bold text-slate-900">
+            <h2 className="text-base font-extrabold text-slate-900">
               Legal
             </h2>
 
-            <ul className="mt-5 space-y-3">
+            <div className="mt-3 h-1 w-10 rounded-full bg-gradient-to-r from-lime-500 to-emerald-400" />
+
+            <ul className="mt-6 space-y-4">
               {legalLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="text-sm text-slate-600 transition-colors hover:text-blue-600"
+                    className="inline-flex text-sm text-slate-700 transition-all duration-200 hover:translate-x-1 hover:text-emerald-700"
                   >
                     {item.label}
                   </Link>
@@ -155,13 +170,13 @@ export default function Footer() {
         </div>
 
         {/* Bottom */}
-        <div className="mt-12 border-t border-slate-200 pt-6">
-          <div className="flex flex-col gap-3 text-sm text-slate-500 md:flex-row md:items-center md:justify-between">
+        <div className="mt-14 border-t border-emerald-200 pt-7">
+          <div className="flex flex-col items-center gap-4 text-center text-sm text-slate-600 md:flex-row md:justify-between md:text-left">
             <p>
               © {new Date().getFullYear()} Nishal. All Rights Reserved.
             </p>
 
-            <p className="text-center md:text-right">
+            <p className="font-medium">
               Made with ❤️ for Students, Teachers & Parents
             </p>
           </div>

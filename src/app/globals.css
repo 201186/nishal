@@ -1,31 +1,45 @@
+
 @import "tailwindcss";
 
-/* =========================
-   Design Tokens
-========================= */
+/* =====================================
+   NISHAL 2027 — DESIGN SYSTEM
+===================================== */
 
 :root {
-  /* Brand */
-  --primary: #2563eb;
-  --primary-light: #3b82f6;
-  --secondary: #0ea5e9;
-  --accent: #06b6d4;
+  /* Brand Colors */
+  --primary: #3978f6;
+  --primary-light: #60a5fa;
+  --secondary: #8b5cf6;
+  --accent: #f97316;
+
+  /* Kids Color Palette */
+  --sky: #38bdf8;
+  --orange: #fb923c;
+  --yellow: #facc15;
+  --purple: #a78bfa;
+  --green: #4ade80;
+  --pink: #f472b6;
 
   /* Background */
-  --background: #fcfdff;
+  --background: #f8fbff;
   --surface: #ffffff;
-  --surface-secondary: #f8fafc;
+  --surface-secondary: #f0f7ff;
+  --surface-blue: #eaf4ff;
+  --surface-yellow: #fff9e8;
+  --surface-purple: #f5f0ff;
+  --surface-green: #edfff3;
+  --surface-pink: #fff0f6;
 
   /* Text */
-  --heading: #0f172a;
+  --heading: #172554;
   --text: #475569;
-  --muted: #64748b;
+  --muted: #718096;
 
   /* Border */
   --border: #e2e8f0;
 
   /* Status */
-  --success: #22c55e;
+  --success: #16a34a;
   --warning: #f59e0b;
   --danger: #ef4444;
 
@@ -35,76 +49,251 @@
   --radius-lg: 24px;
   --radius-xl: 32px;
 
-  /* Shadow */
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 18px 50px rgba(15, 23, 42, 0.12);
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(37, 99, 235, 0.05);
+  --shadow-md: 0 6px 20px rgba(37, 99, 235, 0.07);
+  --shadow-lg: 0 12px 32px rgba(37, 99, 235, 0.10);
 
   /* Layout */
   --container: 1280px;
+  --container-wide: 1440px;
+
+  /* Animation */
+  --transition: 200ms ease;
 }
 
-/* =========================
-   Base
-========================= */
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--background);
-  color: var(--text);
-  font-family: var(--font-geist-sans);
-  overflow-x: hidden;
-}
+/* =====================================
+   BASE
+===================================== */
 
 * {
+  box-sizing: border-box;
   border-color: var(--border);
 }
 
-::selection {
-  background: var(--primary);
-  color: white;
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
-/* =========================
-   Utilities
-========================= */
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family:
+  var(--font-gujarati),
+  var(--font-geist-sans),
+  "Nirmala UI",
+  sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #bfdbfe;
+  color: #172554;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =====================================
+   CONTAINER
+===================================== */
 
 .container-custom {
-  width: min(100% - 32px, var(--container));
+  width: calc(100% - 32px);
+  max-width: var(--container);
   margin-inline: auto;
 }
 
 .section-padding {
-  padding-block: 96px;
+  padding-block: 64px;
 }
 
-.glass {
-  background: rgba(255,255,255,.75);
-  backdrop-filter: blur(20px);
+/* Large Desktop */
+@media (min-width: 1536px) {
+  .container-custom {
+    max-width: var(--container-wide);
+  }
+
+  .section-padding {
+    padding-block: 80px;
+  }
 }
+
+/* 4K and Large TV */
+@media (min-width: 1920px) {
+  .container-custom {
+    max-width: var(--container-wide);
+  }
+
+  .section-padding {
+    padding-block: 88px;
+  }
+}
+
+/* =====================================
+   GLASS
+===================================== */
+
+.glass {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* =====================================
+   CARD SYSTEM
+===================================== */
 
 .card-shadow {
   box-shadow: var(--shadow-md);
 }
 
+.kids-card {
+  background: var(--surface);
+  border: 1px solid #e7efff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .kids-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #bfdbfe;
+  }
+}
+
+/* =====================================
+   GRADIENTS
+===================================== */
+
 .gradient-primary {
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #0ea5e9,
-    #06b6d4
-  );
+  background: linear-gradient(135deg, #3978f6, #38bdf8);
+}
+
+.gradient-orange {
+  background: linear-gradient(135deg, #fb923c, #facc15);
+}
+
+.gradient-purple {
+  background: linear-gradient(135deg, #a78bfa, #ec4899);
+}
+
+.gradient-green {
+  background: linear-gradient(135deg, #4ade80, #22c55e);
+}
+
+.gradient-pink {
+  background: linear-gradient(135deg, #f472b6, #fb923c);
 }
 
 .text-gradient {
-  background: linear-gradient(
-    135deg,
-    #2563eb,
-    #0ea5e9
-  );
+  background: linear-gradient(135deg, #3978f6, #8b5cf6);
   -webkit-background-clip: text;
+  background-clip: text;
   color: transparent;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn-kids {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 14px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  transition: background var(--transition);
+  cursor: pointer;
+}
+
+.btn-kids:hover {
+  background: #2459d6;
+}
+
+/* =====================================
+   ANIMATIONS
+===================================== */
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes soft-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-soft-bounce {
+  animation: soft-bounce 2s ease-in-out infinite;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 767px) {
+  .container-custom {
+    width: calc(100% - 24px);
+  }
+
+  .section-padding {
+    padding-block: 44px;
+  }
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container-custom {
+    width: calc(100% - 40px);
+  }
+
+  .section-padding {
+    padding-block: 56px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

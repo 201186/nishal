@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 
 import { MainLayout } from "@/components/layout";
@@ -31,12 +32,9 @@ export const metadata: Metadata = {
 export default function GamesPage() {
   return (
     <MainLayout>
-      <main className="min-h-screen bg-slate-50">
+      <main className="min-h-screen bg-[#FFF9F5]">
         <Hero />
-
-        <section className="relative">
-          <Standards />
-        </section>
+        <Standards />
       </main>
     </MainLayout>
   );
